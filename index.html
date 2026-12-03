@@ -1,0 +1,215 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Atelier communication digitale : cas d'école</title>
+<style>
+/* Plan : outil de formation sur téléphone. Orange, gris, blanc, noir. Une vue par exercice, choisie par l'ancre de l'adresse. */
+:root{--or:#F07D00;--ord:#B55A00;--ink:#111;--grey:#6B6B6B;--line:#D9D9D6;--paper:#F4F4F2;--tint:#FFF1E0;--ok:#2E7D32;--ko:#C62828;--bg:#fff}
+@media (prefers-color-scheme:dark){:root{--ink:#F2F2F2;--grey:#B9B9B9;--line:#444;--paper:#1E1E1E;--tint:#3A2A14;--bg:#121212;--ord:#FFA640}}
+*{box-sizing:border-box}body{margin:0;font-family:Arial,Helvetica,sans-serif;color:var(--ink);background:var(--bg);line-height:1.45}
+main{max-width:760px;margin:0 auto;padding:14px 14px 60px}h1{font-size:1.35rem;margin:.2em 0}h2{font-size:1.1rem;margin:1em 0 .4em}
+button,input,select,textarea{font:inherit;color:inherit}button{cursor:pointer;border:1px solid var(--line);background:var(--paper);border-radius:10px;padding:10px 12px}
+.pri{background:var(--or);border-color:var(--or);color:#111;font-weight:700}.card{border:1px solid var(--line);border-radius:12px;padding:12px;margin:10px 0;background:var(--bg)}
+.tag{font-size:.72rem;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--ord)}.mut{color:var(--grey);font-size:.9rem}
+input,textarea,select{width:100%;border:1px solid var(--line);border-radius:8px;padding:9px;background:var(--bg)}label{display:block;font-weight:700;margin:.7em 0 .25em;font-size:.92rem}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<style>
+header{background:var(--or);color:#111;padding:10px 14px;display:flex;gap:10px;align-items:center;justify-content:space-between}
+header b{font-size:1rem}header a{color:#111;font-weight:700;text-decoration:none;border:2px solid #111;border-radius:999px;padding:4px 12px;font-size:.85rem}
+</style>
+<header><b>Atelier communication digitale</b><a href="#accueil">Menu</a></header>
+<main>
+
+<style>.menu{display:grid;grid-template-columns:1fr 1fr;gap:10px}.menu a{display:block;border:1px solid var(--line);border-radius:12px;padding:12px;text-decoration:none;color:var(--ink);background:var(--paper)}.menu a b{display:block}.menu a span{font-size:.82rem;color:var(--grey)}@media(max-width:480px){.menu{grid-template-columns:1fr}}</style>
+<section id="v-accueil">
+<p class="tag">Cas d'école fictifs</p><h1>Vos exercices</h1>
+<p class="mut">La Ville de Sanaboro et la marque Maison Kalao n'existent pas : elles ont été inventées pour s'exercer.</p>
+<div class="menu">
+<a href="#sanaboro"><b>1 · Le site de Sanaboro</b><span>Faites le parcours du citoyen, trouvez les six défauts.</span></a>
+<a href="#publication"><b>3 · Simulateur de publication</b><span>Écrivez, voyez l'aperçu, comptez les caractères.</span></a>
+<a href="#commentaires"><b>4 · Les commentaires</b><span>Répondre, remercier, masquer ou surveiller ?</span></a>
+<a href="#mesure"><b>5 · Mesure</b><span>Taux d'engagement, taux de clic, lien tracé.</span></a>
+<a href="#quiz"><b>Quiz</b><span>Trois quiz avec correction immédiate.</span></a>
+<a href="#consigne"><b>6 · Banc d'essai de consigne IA</b><span>Cinq blocs, un test, une vérification.</span></a>
+<a href="#carton"><b>Carton de vote</b><span>Affichez votre réponse en grand.</span></a>
+<a href="#tableau"><b>Tableau des votes</b><span>Pour le formateur, à projeter.</span></a>
+</div></section>
+
+<style>
+.site{border:2px solid var(--line);border-radius:12px;overflow:hidden}.site .top{background:#0E4D6B;color:#fff;padding:10px;display:flex;align-items:center;gap:10px}
+.logo{width:38px;height:38px;border-radius:50%;background:#F2B705;color:#111;font-weight:700;display:grid;place-items:center}.logo.sq{border-radius:6px;background:#7A1F5C;color:#fff}.logo.tri{background:#1F7A4D;color:#fff;border-radius:4px 18px}
+.site nav{display:flex;flex-wrap:wrap;background:var(--paper)}.site nav button{border:0;border-radius:0;background:none;border-bottom:3px solid transparent}.site nav button[aria-pressed=true]{border-color:#0E4D6B;font-weight:700}
+.site .pg{padding:12px}.d{cursor:pointer;border-bottom:1px dashed transparent}.d.found{background:var(--tint);outline:2px solid var(--or);border-radius:4px}.news li{margin:.35em 0}
+.site footer{background:#222;color:#eee;padding:10px;font-size:.85rem;display:flex;gap:10px;align-items:center;flex-wrap:wrap}.site footer .d{color:#fff}
+#sanScore{position:sticky;bottom:0;background:var(--bg);border-top:1px solid var(--line);padding:8px 0;font-weight:700}
+</style>
+<section id="v-sanaboro" hidden>
+<p class="tag">Atelier 1 · site fictif</p><h1>Le site de la Ville de Sanaboro</h1>
+<p class="mut">Naviguez comme un habitant. Touchez chaque détail qui vous semble être un défaut : six sont cachés.</p>
+<div class="site">
+ <div class="top"><div class="logo">S</div><div><b>Ville de Sanaboro</b><br><small>Mairie · Tél. 01 22 33 44 01</small></div></div>
+ <nav id="sanNav"><button data-p="acc" aria-pressed="true">Accueil</button><button data-p="act">Actualités</button><button data-p="dem">Démarches</button><button data-p="con">Contact</button></nav>
+ <div class="pg" data-pg="acc"><h2>Bienvenue à Sanaboro</h2><p>180 000 habitants, douze quartiers, un nouveau marché central en janvier.</p>
+  <p>Suivez la mairie : <span>Facebook « Mairie de Sanaboro »</span> · <span class="d" data-d="fb">Facebook « Mairie Sanaboro Officiel » (ancienne page)</span> · <span class="d" data-d="ig">Instagram (dernière publication : il y a 8 mois)</span></p></div>
+ <div class="pg" data-pg="act" hidden><h2>Actualités</h2><ul class="news"><li>2 décembre · Dix publications le même jour : conseil, voirie, sport, culture…</li><li>1er décembre · Sept publications le même jour</li><li class="d" data-d="rythme">Avant cela : aucune publication pendant trois semaines</li></ul></div>
+ <div class="pg" data-pg="dem" hidden><h2>Démarches</h2><p class="d" data-d="dem">Rubrique introuvable. Aucune information sur l'état civil, les marchés ou l'urbanisme.</p></div>
+ <div class="pg" data-pg="con" hidden><h2>Contact</h2><p>Accueil de la mairie : <span class="d" data-d="tel">01 22 33 44 15</span></p><p>Vous avez une question ? Écrivez-nous sur Facebook.</p></div>
+ <footer><div class="logo sq d" data-d="logo">VS</div><span>Mairie de Sanaboro · Standard : 01 22 33 44 01</span></footer>
+</div>
+<div id="sanScore">0 défaut trouvé sur 6</div>
+<button id="sanRep">Voir les six défauts</button>
+<div class="card" id="sanList" hidden><ol><li>Deux numéros de téléphone différents (en-tête et page Contact).</li><li>Une ancienne page Facebook jamais fermée, à côté de la page officielle.</li><li>Un compte Instagram muet depuis huit mois.</li><li>Un logo différent en bas de page.</li><li>Une rubrique « Démarches » vide.</li><li>Un rythme irrégulier : dix-sept publications en deux jours, puis rien pendant trois semaines.</li></ol></div>
+</section>
+
+<style>
+.post{border:1px solid var(--line);border-radius:12px;padding:12px;background:var(--bg)}.post .who{display:flex;gap:8px;align-items:center;font-weight:700}.av{width:34px;height:34px;border-radius:50%;background:#0E4D6B}
+.post .txt{white-space:pre-wrap;margin:.6em 0;word-break:break-word}.vis{background:var(--or);color:#111;font-weight:700;border-radius:8px;padding:22px 10px;text-align:center}
+.cnt{font-weight:700}.cnt.bad{color:var(--ko)}.chk label{font-weight:400;display:flex;gap:8px;align-items:center;margin:.3em 0}.chk input{width:auto}
+</style>
+<section id="v-publication" hidden>
+<p class="tag">Atelier 3 · simulateur</p><h1>Du communiqué à la publication</h1>
+<div class="card"><b>Le communiqué (fictif)</b><p class="mut" id="comm">La Ville de Sanaboro informe les populations que le nouveau marché central ouvrira ses portes le 15 janvier, au terme de 18 mois de travaux. 1 200 places de commerçants. 3,2 milliards FCFA investis, dont 60 % par la commune et 40 % par un partenaire. 400 emplois pendant le chantier. Ouvert tous les jours de 6 h à 19 h. Inscriptions en mairie ou sur le site de la ville.</p></div>
+<label for="pA">1 · Accroche</label><textarea id="pA" rows="2" placeholder="Une phrase, un chiffre ou une question"></textarea>
+<label for="pB">2 · Information clé</label><textarea id="pB" rows="3" placeholder="Le fait exact et sa source"></textarea>
+<label for="pC">3 · Détail</label><textarea id="pC" rows="2" placeholder="Deux lignes au maximum"></textarea>
+<label for="pD">4 · Appel à l'action et lien</label><input id="pD" placeholder="Par exemple : Inscriptions : ville-sanaboro.example">
+<label for="pV">Le chiffre du visuel</label><input id="pV" placeholder="Par exemple : 1 200 places">
+<h2>Aperçu</h2>
+<div class="post"><div class="who"><span class="av"></span><span>Ville de Sanaboro</span></div><div class="txt" id="pOut"></div><div class="vis" id="pVis" hidden></div></div>
+<p>Longueur : <span class="cnt" id="pLen">0</span> caractères · message court (280 max) : <span class="cnt" id="pShort"></span></p>
+<p class="mut" id="pFold"></p>
+<div class="card chk"><b>Le test des cinq oui</b>
+<label><input type="checkbox"> Un seul message ?</label><label><input type="checkbox"> Un chiffre, avec sa source ?</label><label><input type="checkbox"> Compris par un lycéen ?</label><label><input type="checkbox"> Un lien vers le site ?</label><label><input type="checkbox"> Lisible sur un téléphone ?</label>
+<p id="pNum" class="mut"></p></div>
+</section>
+
+<style>.com{border:1px solid var(--line);border-radius:12px;padding:10px;margin:10px 0}.com .qt{font-style:italic;display:block;margin-bottom:8px}.com .ch{display:grid;grid-template-columns:1fr 1fr;gap:6px}.com button.sel{outline:3px solid var(--ink)}.com .fb{margin-top:8px;font-size:.92rem}.good{color:var(--ok);font-weight:700}.bad{color:var(--ko);font-weight:700}</style>
+<section id="v-commentaires" hidden>
+<p class="tag">Atelier 4 · commentaires fictifs</p><h1>Sous l'annonce du marché de Sanaboro</h1>
+<p class="mut">Pour chaque commentaire, choisissez votre réflexe.</p>
+<div id="comList"></div>
+<p><b id="comScore"></b></p>
+<label for="comRep">Votre réponse au commentaire 3, en trois lignes</label><textarea id="comRep" rows="4"></textarea>
+<button id="comMod">Voir une réponse modèle</button>
+<div class="card" id="comModel" hidden><i>« Merci pour votre message. Dites-nous de quelle rue il s'agit : nous transmettons au service de la voirie et nous revenons vers vous. Le programme des travaux est sur le site de la ville. »</i><p class="mut">Ni justification, ni débat ; une demande précise ; une promesse de retour, tenue.</p></div>
+</section>
+
+<style>.row2{display:grid;grid-template-columns:1fr 1fr;gap:10px}.res{font-size:1.8rem;font-weight:700;color:var(--ord)}.out{border:1px dashed var(--or);border-radius:8px;padding:10px;word-break:break-all;background:var(--tint)}table{width:100%;border-collapse:collapse;font-size:.92rem}td,th{border-bottom:1px solid var(--line);padding:6px;text-align:right}td:first-child,th:first-child{text-align:left}</style>
+<section id="v-mesure" hidden>
+<p class="tag">Axe 5 · calculateurs</p><h1>Mesurer</h1>
+<div class="card"><h2>Taux d'engagement</h2><div class="row2"><div><label for="eR">Réactions</label><input id="eR" type="number" min="0" inputmode="numeric"></div><div><label for="eC">Commentaires</label><input id="eC" type="number" min="0" inputmode="numeric"></div><div><label for="eP">Partages</label><input id="eP" type="number" min="0" inputmode="numeric"></div><div><label for="eA">Abonnés</label><input id="eA" type="number" min="1" inputmode="numeric"></div></div><p class="res" id="eOut">–</p><p class="mut">(réactions + commentaires + partages) ÷ abonnés × 100</p></div>
+<div class="card"><h2>Maison Kalao : deux campagnes</h2><p class="mut">Marque et données fictives. Objectif : faire lire la fiche du nouveau savon.</p>
+<table><tr><th></th><th>A</th><th>B</th></tr><tr><td>Publications</td><td>24</td><td>9</td></tr><tr><td>Personnes touchées</td><td>420 000</td><td>150 000</td></tr><tr><td>Clics vers le site</td><td>2 100</td><td>6 000</td></tr><tr><td>Fiches consultées</td><td>1 500</td><td>4 800</td></tr></table>
+<div class="row2"><div><label for="kA">Taux de clic de A (%)</label><input id="kA" inputmode="decimal"></div><div><label for="kB">Taux de clic de B (%)</label><input id="kB" inputmode="decimal"></div></div><button class="pri" id="kGo" style="margin-top:10px">Vérifier</button><p id="kOut"></p></div>
+<div class="card"><h2>Générateur de lien tracé</h2><label for="uU">Adresse de la page</label><input id="uU" value="https://ville-sanaboro.example/marche"><div class="row2"><div><label for="uS">Réseau</label><select id="uS"><option>facebook</option><option>linkedin</option><option>x</option><option>youtube</option><option>whatsapp</option></select></div><div><label for="uC">Campagne</label><input id="uC" value="marche-central"></div></div><p class="out" id="uOut"></p><button id="uCopy">Copier le lien</button> <span class="mut" id="uMsg"></span></div>
+</section>
+
+<style>.qz button{display:block;width:100%;text-align:left;margin:6px 0}.qz button.ok{background:#DDF3DF;border-color:var(--ok);color:#111}.qz button.ko{background:#F9DEDE;border-color:var(--ko);color:#111}.qz .ex{font-size:.9rem;color:var(--grey)}.seg{cursor:pointer;border-radius:4px;padding:0 2px}.seg.hit{background:#DDF3DF;color:#111}.seg.miss{background:#F9DEDE;color:#111}</style>
+<section id="v-quiz" hidden>
+<p class="tag">Quiz · correction immédiate</p><h1>Trois quiz</h1>
+<div id="quizBox"></div>
+<div class="card"><h2>Quiz 3 · Trouvez les erreurs</h2><p class="mut">Texte généré par une IA, faux à dessein. Touchez les quatre passages erronés. Source : le communiqué de Sanaboro (exercice 3).</p>
+<p id="errTxt" style="font-size:1.05rem"></p><p><b id="errScore"></b></p><div id="errExp" class="mut"></div></div>
+<p><b id="quizScore"></b></p>
+</section>
+
+<style>#iaOut{white-space:pre-wrap;min-height:60px}.flag{background:#F9DEDE;color:#111;border-radius:4px;padding:0 4px;margin:0 2px;display:inline-block}</style>
+<section id="v-consigne" hidden>
+<p class="tag">Atelier 5 · banc d'essai</p><h1>Votre consigne en cinq blocs</h1>
+<p class="mut">Source unique : le communiqué fictif de Sanaboro. N'y collez jamais un document non public.</p>
+<label for="i1">1 · Rôle</label><input id="i1" value="Tu es chargé de communication d'une mairie.">
+<label for="i2">2 · Source</label><textarea id="i2" rows="5"></textarea>
+<label for="i3">3 · Tâche</label><input id="i3" value="Rédige une publication Facebook de cinq lignes pour les commerçants.">
+<label for="i4">4 · Format</label><input id="i4" value="Une accroche, le fait, un détail, un lien vers le site de la ville.">
+<label for="i5">5 · Garde-fous</label><input id="i5" value="N'ajoute aucun chiffre ni aucune citation qui ne figure pas dans le texte.">
+<h2>La consigne assemblée</h2><p class="out" id="iPrompt" style="word-break:normal;white-space:pre-wrap"></p>
+<button id="iCopy">Copier la consigne</button> <button class="pri" id="iRun" hidden>Tester avec Claude</button> <span class="mut" id="iMsg"></span>
+<p class="mut" id="iHint">Collez la consigne dans l'assistant IA de votre téléphone, puis collez sa réponse ci-dessous pour la vérifier.</p>
+<label for="iAns">La réponse de l'IA</label><textarea id="iAns" rows="6" placeholder="Collez ici la réponse obtenue"></textarea>
+<button class="pri" id="iChk" style="margin-top:10px">Vérifier les chiffres</button>
+<div class="card"><b>Vérification automatique des chiffres</b><p id="iRes" class="mut">Chaque nombre de la réponse est comparé au texte source.</p></div>
+<div class="card chk"><b>Avant publication</b><label><input type="checkbox"> Chaque nom et chaque fonction vérifiés</label><label><input type="checkbox"> Aucune citation absente du texte officiel</label><label><input type="checkbox"> Mention ajoutée : « préparé avec l'aide d'une IA, vérifié et validé par… »</label></div>
+</section>
+
+<style>#cartonBig{display:grid;place-items:center;min-height:55vh;border-radius:16px;font-size:9rem;font-weight:700;color:#111;background:var(--paper)}.pick{display:grid;grid-template-columns:repeat(4,1fr);gap:8px}.pick button{font-size:1.4rem;font-weight:700;padding:14px 0}</style>
+<section id="v-carton" hidden>
+<p class="tag">Vote collectif</p><h1>Votre carton de vote</h1><p class="mut">Choisissez votre réponse, puis levez votre téléphone vers le formateur.</p>
+<div class="pick" id="cartonPick"></div><div id="cartonBig" style="margin-top:12px">?</div>
+</section>
+
+<style>.bar{display:grid;grid-template-columns:44px 1fr 150px;gap:8px;align-items:center;margin:10px 0}.bar .t{height:34px;background:var(--paper);border-radius:8px;overflow:hidden}.bar .f{height:100%;background:var(--or);width:0;transition:width .25s}.bar b{font-size:1.4rem}.bar .ctl{display:flex;gap:6px;align-items:center;justify-content:flex-end}.bar .ctl button{width:44px;font-weight:700;font-size:1.2rem;padding:6px 0}</style>
+<section id="v-tableau" hidden>
+<p class="tag">Pour le formateur · à projeter</p><h1>Tableau des votes</h1>
+<p class="mut">Comptez les cartons levés et saisissez les totaux : le graphique se met à jour pour toute la salle.</p>
+<label for="tQ">Question</label><input id="tQ" placeholder="Par exemple : Qui publie le rapport d'exécution ?">
+<div id="tBars"></div><p><b id="tTot"></b></p><button id="tReset">Remettre à zéro</button>
+</section>
+
+</main>
+<script>
+const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
+const el=(t,p={},...k)=>{const e=document.createElement(t);for(const a in p){if(a==='text')e.textContent=p[a];else if(a==='cls')e.className=p[a];else e.setAttribute(a,p[a]);}k.forEach(c=>e.append(c));return e;};
+const SRC=$('#comm').textContent;
+// ---- navigation
+const VIEWS=['accueil','sanaboro','publication','commentaires','mesure','quiz','consigne','carton','tableau'];
+function route(){const h=(location.hash||'#accueil').slice(1);const v=VIEWS.includes(h)?h:'accueil';VIEWS.forEach(n=>$('#v-'+n).hidden=n!==v);window.scrollTo(0,0);}
+addEventListener('hashchange',route);route();
+// ---- 1 site de Sanaboro
+$('#sanNav').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;$$('#sanNav button').forEach(x=>x.setAttribute('aria-pressed',x===b));$$('.site .pg').forEach(p=>p.hidden=p.dataset.pg!==b.dataset.p);});
+const found=new Set();
+$$('.d').forEach(d=>d.addEventListener('click',()=>{d.classList.add('found');found.add(d.dataset.d);const n=found.size;$('#sanScore').textContent=n+(n>1?' défauts trouvés':' défaut trouvé')+' sur 6'+(n===6?' : bravo !':'');}));
+$('#sanRep').addEventListener('click',()=>{$('#sanList').hidden=false;});
+// ---- 3 simulateur
+function pub(){const parts=['#pA','#pB','#pC','#pD'].map(s=>$(s).value.trim()).filter(Boolean);const t=parts.join('\n\n');$('#pOut').textContent=t||'Votre publication apparaît ici.';
+ $('#pLen').textContent=t.length;const sh=[$('#pA').value.trim(),$('#pD').value.trim()].filter(Boolean).join(' ');$('#pShort').textContent=sh.length+' / 280';$('#pShort').classList.toggle('bad',sh.length>280);
+ const a=$('#pA').value.trim();$('#pFold').textContent=a.length>140?'Attention : votre accroche dépasse 140 caractères, elle risque d\'être coupée par « Voir plus ».':(a?'Votre accroche tient avant « Voir plus » (repère indicatif : 140 caractères).':'');
+ const v=$('#pV').value.trim();$('#pVis').hidden=!v;$('#pVis').textContent=v;
+ const bad=nums(t).filter(n=>!nums(SRC).includes(n));$('#pNum').textContent=t?(bad.length?'Chiffres absents du communiqué : '+bad.join(', ')+'. À vérifier.':'Tous les chiffres de votre texte figurent dans le communiqué.'):'';}
+function nums(s){return (s.match(/\d[\d\s  .,]*\d|\d/g)||[]).map(x=>x.replace(/[\s  ]/g,'').replace(/[.,]$/,''));}
+['#pA','#pB','#pC','#pD','#pV'].forEach(s=>$(s).addEventListener('input',pub));pub();
+// ---- 4 commentaires
+const COM=[['« Comment obtenir une place au nouveau marché ? »',0,'Une question : on répond sous 24 heures, avec le lien vers les inscriptions.'],['« Bravo à la mairie, il était temps ! »',1,'Un remerciement suffit.'],['« Encore un chantier. Et nos routes, on les répare quand ? »',0,'Une critique argumentée : on répond une fois, par du concret, sans débattre.'],['« Gagnez de l\'argent facilement, cliquez ici… »',2,'Publicité : on masque, selon la charte affichée.'],['« Il paraît que les places sont déjà toutes attribuées. »',3,'Une rumeur naissante : on corrige par le fait exact (les inscriptions ouvrent jeudi) et on surveille.']];
+const CH=['Répondre','Remercier','Masquer','Corriger et surveiller'];const comOk={};
+COM.forEach((c,i)=>{const fb=el('div',{cls:'fb'});const ch=el('div',{cls:'ch'});CH.forEach((t,k)=>{const b=el('button',{text:t});b.addEventListener('click',()=>{[...ch.children].forEach(x=>x.classList.remove('sel'));b.classList.add('sel');const ok=k===c[1];comOk[i]=ok;fb.textContent='';fb.append(el('span',{cls:ok?'good':'bad',text:ok?'Oui. ':'Pas tout à fait. '}),c[2]);const n=Object.values(comOk).filter(Boolean).length;$('#comScore').textContent=n+' bonne'+(n>1?'s':'')+' réponse'+(n>1?'s':'')+' sur 5';});ch.append(b);});
+ $('#comList').append(el('div',{cls:'com'},el('div',{cls:'qt',text:(i+1)+'. '+c[0]}),ch,fb));});
+$('#comMod').addEventListener('click',()=>{$('#comModel').hidden=false;});
+// ---- 5 mesure
+function eng(){const v=['#eR','#eC','#eP','#eA'].map(s=>parseFloat($(s).value)||0);$('#eOut').textContent=v[3]>0?((v[0]+v[1]+v[2])/v[3]*100).toFixed(2).replace('.',',')+' %':'–';}
+['#eR','#eC','#eP','#eA'].forEach(s=>$(s).addEventListener('input',eng));
+$('#kGo').addEventListener('click',()=>{const a=parseFloat($('#kA').value.replace(',','.')),b=parseFloat($('#kB').value.replace(',','.'));const ok=Math.abs(a-0.5)<0.06&&Math.abs(b-4)<0.06;$('#kOut').textContent=ok?'Exact : 0,5 % pour A, 4 % pour B. B touche moins de monde mais fait lire huit fois plus souvent : elle a atteint l\'objectif.':'À revoir : 2 100 ÷ 420 000 × 100 pour A, 6 000 ÷ 150 000 × 100 pour B.';$('#kOut').className=ok?'good':'bad';});
+function utm(){const u=$('#uU').value.trim();const c=$('#uC').value.trim().toLowerCase().replace(/[^a-z0-9-]+/g,'-');$('#uOut').textContent=u+(u.includes('?')?'&':'?')+'utm_source='+$('#uS').value+'&utm_medium=social'+(c?'&utm_campaign='+c:'');}
+['#uU','#uS','#uC'].forEach(s=>$(s).addEventListener('input',utm));utm();
+function copy(txt,msg){try{navigator.clipboard.writeText(txt).then(()=>{msg.textContent='Copié.';},()=>{msg.textContent='Sélectionnez le texte pour le copier.';});}catch(e){msg.textContent='Sélectionnez le texte pour le copier.';}}
+$('#uCopy').addEventListener('click',()=>copy($('#uOut').textContent,$('#uMsg')));
+// ---- quiz
+const QZ=[['Quiz 1 · Le pays en chiffres',[['Sur 10 Ivoiriens, combien utilisent Internet ?',['2','4','6','8'],1,'13,4 millions d\'internautes, soit 40,7 % de la population (DataReportal, Digital 2026).'],['Quel est l\'âge médian de la population ?',['18 ans','24 ans','30 ans'],0,'18,3 ans.'],['Quel réseau compte le plus de profils dans le pays ?',['Facebook','Instagram','LinkedIn','X'],0,'Facebook : 8,4 millions, en audience publicitaire.']]],
+['Quiz 2 · Qui publie ? (cas fictifs)',[['Le rapport d\'exécution d\'un plan national est publié.',['L\'institution','Le dirigeant','Ni l\'un ni l\'autre'],0,'Le fait d\'abord : l\'institution publie, le dirigeant relaie.'],['« Je suis fier du travail des équipes. »',['L\'institution','Le dirigeant','Ni l\'un ni l\'autre'],1,'Parole personnelle : le dirigeant publie, l\'institution relaie.'],['Avis de recrutement d\'un comptable.',['L\'institution','Le dirigeant','Ni l\'un ni l\'autre'],0,'Service au public : l\'institution seule.'],['Inauguration d\'un marché, en qualité de maire d\'une commune.',['L\'institution','Le dirigeant','Ni l\'un ni l\'autre'],2,'C\'est le maire qui agit : compte personnel de l\'élu.'],['Tribune : « Ma vision du pays en 2030 ».',['L\'institution','Le dirigeant','Ni l\'un ni l\'autre'],1,'Le dirigeant signe ; l\'institution met un lien.'],['Signature d\'un accord, montant à l\'appui.',['L\'institution','Le dirigeant','Ni l\'un ni l\'autre'],0,'Le fait et le montant par l\'institution, puis le sens par le dirigeant.']]]];
+let qGood=0,qDone=0;
+QZ.forEach(q=>{const card=el('div',{cls:'card qz'},el('h2',{text:q[0]}));q[1].forEach(it=>{const ex=el('div',{cls:'ex'});const box=el('div',{},el('p',{},el('b',{text:it[0]})));it[1].forEach((o,k)=>{const b=el('button',{text:o});b.addEventListener('click',()=>{if(box.dataset.done)return;box.dataset.done=1;qDone++;if(k===it[2])qGood++;[...box.querySelectorAll('button')].forEach((x,j)=>{if(j===it[2])x.classList.add('ok');else if(x===b)x.classList.add('ko');});ex.textContent=it[3];$('#quizScore').textContent='Score des quiz 1 et 2 : '+qGood+' sur '+qDone;});box.append(b);});box.append(ex);card.append(box);});$('#quizBox').append(card);});
+const ERR=[['Le nouveau marché central de Sanaboro, d\'un coût de ',0],['5 milliards FCFA',1,'3,2 milliards FCFA'],[', offrira ',0],['2 000 places',1,'1 200 places'],[' et ouvrira le ',0],['15 février',1,'15 janvier'],['. « C\'est le plus beau marché du pays », ',0],['a déclaré un urbaniste de renom',1,'citation sans source, à supprimer'],['.',0]];
+let eHit=0;ERR.forEach(p=>{const s=el('span',{cls:'seg',text:p[0]});s.addEventListener('click',()=>{if(s.dataset.done)return;s.dataset.done=1;if(p[1]){s.classList.add('hit');eHit++;$('#errExp').append(el('div',{text:'« '+p[0]+' » → '+p[2]}));}else s.classList.add('miss');$('#errScore').textContent=eHit+' erreur'+(eHit>1?'s':'')+' trouvée'+(eHit>1?'s':'')+' sur 4';});$('#errTxt').append(s);});
+// ---- 6 consigne IA
+$('#i2').value='Voici le texte officiel : '+SRC;
+function prompt5(){const t=['#i1','#i2','#i3','#i4','#i5'].map(s=>$(s).value.trim()).filter(Boolean).join('\n\n');$('#iPrompt').textContent=t;return t;}
+['#i1','#i2','#i3','#i4','#i5'].forEach(s=>$(s).addEventListener('input',prompt5));prompt5();
+$('#iCopy').addEventListener('click',()=>copy(prompt5(),$('#iMsg')));
+function check(){const ans=$('#iAns').value;const res=$('#iRes');res.textContent='';if(!ans.trim()){res.textContent='Collez d\'abord une réponse.';return;}const src=nums($('#i2').value);const bad=[...new Set(nums(ans).filter(n=>!src.includes(n)))];
+ if(!bad.length)res.textContent='Tous les nombres de la réponse figurent dans le texte source. Vérifiez encore les noms et les citations.';else{res.append('Nombres absents du texte source, à vérifier ou à supprimer : ');bad.forEach(b=>res.append(el('span',{cls:'flag',text:b})));}}
+$('#iChk').addEventListener('click',check);
+(async()=>{let sample=null;try{if(window.claude&&claude.use)sample=await claude.use('sample');}catch(e){}if(!sample)return;const b=$('#iRun');b.hidden=false;$('#iHint').textContent='Vous pouvez tester directement ici, ou coller la réponse d\'un autre assistant.';
+ b.addEventListener('click',async()=>{b.disabled=true;$('#iMsg').textContent='Rédaction en cours…';try{const r=await sample(prompt5(),{onText:({text})=>{$('#iAns').value=text;},cache:false});$('#iAns').value=r.text;$('#iMsg').textContent='';check();}catch(e){$('#iMsg').textContent=e&&e.code==='rate_limited'?'Trop de demandes : réessayez dans un instant.':'Test indisponible ici : copiez la consigne dans votre assistant.';if(e&&e.code==='not_granted')b.hidden=true;}b.disabled=false;});})();
+// ---- carton de vote
+const COL={A:'#F07D00',B:'#4A4A4A',C:'#2E7D32',D:'#C62828'};
+Object.keys(COL).forEach(k=>{const b=el('button',{text:k});b.addEventListener('click',()=>{const g=$('#cartonBig');g.textContent=k;g.style.background=COL[k];g.style.color='#fff';});$('#cartonPick').append(b);});
+// ---- tableau des votes (saisie du formateur)
+const votes={A:0,B:0,C:0,D:0};
+function bars(){const tot=Object.values(votes).reduce((a,b)=>a+b,0);const mx=Math.max(1,...Object.values(votes));const box=$('#tBars');box.textContent='';Object.keys(votes).forEach(k=>{const f=el('div',{cls:'f'});f.style.width=(votes[k]/mx*100)+'%';f.style.background=COL[k];const m=el('button',{text:'−','aria-label':'Retirer un vote '+k}),p=el('button',{text:'+','aria-label':'Ajouter un vote '+k});m.addEventListener('click',()=>{votes[k]=Math.max(0,votes[k]-1);bars();});p.addEventListener('click',()=>{votes[k]++;bars();});box.append(el('div',{cls:'bar'},el('b',{text:k}),el('div',{cls:'t'},f),el('div',{cls:'ctl'},m,el('b',{text:String(votes[k])}),p)));});$('#tTot').textContent=tot+' vote'+(tot>1?'s':'')+(tot?' · '+Object.keys(votes).map(k=>k+' '+Math.round(votes[k]/tot*100)+' %').join(' · '):'');}
+$('#tReset').addEventListener('click',()=>{Object.keys(votes).forEach(k=>votes[k]=0);bars();});bars();
+</script>
+</body>
+</html>
