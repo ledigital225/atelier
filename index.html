@@ -28,14 +28,14 @@ header b{font-size:1rem}header a{color:#111;font-weight:700;text-decoration:none
 <style>.menu{display:grid;grid-template-columns:1fr 1fr;gap:10px}.menu a{display:block;border:1px solid var(--line);border-radius:12px;padding:12px;text-decoration:none;color:var(--ink);background:var(--paper)}.menu a b{display:block}.menu a span{font-size:.82rem;color:var(--grey)}@media(max-width:480px){.menu{grid-template-columns:1fr}}
 .cnt{font-weight:700}.cnt.bad{color:var(--ko)}.good{color:var(--ok);font-weight:700}.bad{color:var(--ko);font-weight:700}.row2{display:grid;grid-template-columns:1fr 1fr;gap:10px}.row3{display:grid;grid-template-columns:1fr 1fr 1fr;gap:8px}@media(max-width:480px){.row3{grid-template-columns:1fr}}
 .chk label{font-weight:400;display:flex;gap:8px;align-items:center;margin:.3em 0}.chk input{width:auto}table{width:100%;border-collapse:collapse;font-size:.92rem}td,th{border-bottom:1px solid var(--line);padding:6px;text-align:right}td:first-child,th:first-child{text-align:left}.out{border:1px dashed var(--or);border-radius:8px;padding:10px;word-break:break-all;background:var(--tint)}
-.seg2{display:flex;gap:6px;flex-wrap:wrap}.seg2 button{flex:1;padding:8px 6px;font-size:.9rem}.seg2 button.sel{outline:3px solid var(--ink);font-weight:700}</style>
+.seg2{display:flex;gap:6px;flex-wrap:wrap}.seg2 button{flex:1;padding:8px 6px;font-size:.9rem}.seg2 button.sel{outline:3px solid var(--ink);font-weight:700}.lec{margin-top:10px;border-top:1px solid var(--line);padding-top:8px}.lec ol{padding-left:1.2em;margin:.4em 0}.lec li{margin:.35em 0}.lec .er{background:var(--tint);border-radius:8px;padding:8px;margin:.5em 0}</style>
 <section id="v-accueil">
 <p class="tag">Cas d'école fictifs</p><h1>Vos exercices</h1>
 <p class="mut">La Ville de Sanaboro et la marque Maison Kalao n'existent pas : elles ont été inventées pour s'exercer. Chaque exercice reprend la consigne et la fiche de travail projetées en salle.</p>
 <div class="menu">
-<a href="#sanaboro"><b>Atelier 1 · Le diagnostic de Sanaboro</b><span>Explorez le site, remplissez la grille, formulez trois recommandations.</span></a>
+<a href="#sanaboro"><b>Atelier 1 · Le diagnostic de Sanaboro</b><span>Explorez le site, votez sur la grille, formulez trois recommandations.</span></a>
 <a href="#semaine"><b>Atelier 2 · La semaine de Sanaboro</b><span>Cinq jours, cinq titres, un canal et un relais par jour.</span></a>
-<a href="#publication"><b>Atelier 3 · Du communiqué à la publication</b><span>Trois questions, puis trois versions et un visuel.</span></a>
+<a href="#publication"><b>Atelier 3 · Du communiqué à la publication</b><span>Trois questions, puis deux versions et un visuel.</span></a>
 <a href="#commentaires"><b>Atelier 4 · Répondre, laisser ou alerter ?</b><span>Une couleur et un réflexe par commentaire.</span></a>
 <a href="#mesure"><b>Cas pratique · Maison Kalao : deux campagnes</b><span>Deux taux de clic, une décision, un tableau de bord.</span></a>
 <a href="#consigne"><b>Atelier 5 · Écrivez, testez, vérifiez</b><span>La consigne IA en cinq blocs et sa vérification.</span></a>
@@ -53,8 +53,8 @@ header b{font-size:1rem}header a{color:#111;font-weight:700;text-decoration:none
 #sanScore{font-weight:700;margin:.6em 0}.gq{border-bottom:1px solid var(--line);padding:8px 0}.gq p{margin:0 0 6px}
 </style>
 <section id="v-sanaboro" hidden>
-<p class="tag">Atelier 1 · en binôme · 8 minutes</p><h1>Le diagnostic de Sanaboro</h1>
-<p class="mut">Vous êtes consultants. Naviguez comme un habitant et touchez chaque détail qui pose problème : sept indices du dossier sont cachés dans le site. Puis remplissez la grille.</p>
+<p class="tag">Atelier 1 · toute la salle · 4 minutes</p><h1>Le diagnostic de Sanaboro</h1>
+<p class="mut">Vous êtes consultants. Naviguez comme un habitant et touchez chaque détail qui pose problème : sept indices du dossier sont cachés dans le site. Puis votez avec la salle sur chaque question de la grille.</p>
 <div class="site">
  <div class="top"><div class="logo">S</div><div><b>Ville de Sanaboro</b><br><small>Mairie · Tél. 01 22 33 44 01</small></div></div>
  <nav id="sanNav"><button data-p="acc" aria-pressed="true">Accueil</button><button data-p="act">Actualités</button><button data-p="dem">Démarches</button><button data-p="con">Contact</button></nav>
@@ -73,11 +73,12 @@ header b{font-size:1rem}header a{color:#111;font-weight:700;text-decoration:none
 <div id="sanGrid"></div>
 <h2>Nos trois recommandations prioritaires au maire</h2>
 <label for="r1">1.</label><input id="r1"><label for="r2">2.</label><input id="r2"><label for="r3">3.</label><input id="r3">
+<button id="sanLec" style="margin-top:12px">Voir le corrigé commenté</button><div id="sanLecon" hidden></div>
 </section>
 
 <style>.jr{border:1px solid var(--line);border-radius:12px;padding:10px;margin:10px 0}.jr b.j{color:var(--ord)}</style>
 <section id="v-semaine" hidden>
-<p class="tag">Atelier 2 · par groupes de 3 · 18 minutes</p><h1>La semaine de Sanaboro</h1>
+<p class="tag">Atelier 2 · par groupes de 3 · 14 minutes</p><h1>La semaine de Sanaboro</h1>
 <p class="mut">Vous êtes l'équipe de communication de la mairie. Un titre = sujet + fait + chiffre ou date.</p>
 <div class="card"><b>L'agenda de la mairie (fictif)</b><p class="mut">Lundi : conseil municipal, vote du budget. Mercredi : début de la campagne de vaccination. Jeudi : ouverture des inscriptions au marché central. Samedi : journée citoyenne de propreté.</p></div>
 <div id="semList"></div>
@@ -89,7 +90,7 @@ header b{font-size:1rem}header a{color:#111;font-weight:700;text-decoration:none
 <tr><td>Mardi</td><td style="text-align:left">Budget voté : les trois priorités de l'année</td><td>Facebook</td><td>Les élus</td></tr>
 <tr><td>Mercredi</td><td style="text-align:left">Vaccination : douze centres ouverts dès aujourd'hui</td><td>Facebook, vidéo</td><td>Centres de santé</td></tr>
 <tr><td>Jeudi</td><td style="text-align:left">Marché central : les inscriptions ouvrent ce matin</td><td>Facebook, site</td><td>Commerçants</td></tr>
-<tr><td>Vendredi</td><td style="text-align:left">Samedi, on nettoie ensemble : rendez-vous à 7 h</td><td>Facebook, Instagram</td><td>Associations</td></tr></table><p class="mut">Une version possible, proposée par le formateur. Le vendredi, sans événement, sert à annoncer le samedi.</p></div>
+<tr><td>Vendredi</td><td style="text-align:left">Samedi, on nettoie ensemble : rendez-vous à 7 h</td><td>Facebook, Instagram</td><td>Associations</td></tr></table><p class="mut">Une version possible, proposée par le formateur. Le vendredi, sans événement, sert à annoncer le samedi.</p><div id="semLecon"></div></div>
 </section>
 
 <style>
@@ -97,20 +98,20 @@ header b{font-size:1rem}header a{color:#111;font-weight:700;text-decoration:none
 .post .txt{white-space:pre-wrap;margin:.6em 0;word-break:break-word}.vis{background:var(--or);color:#111;font-weight:700;border-radius:8px;padding:22px 10px;text-align:center}
 </style>
 <section id="v-publication" hidden>
-<p class="tag">Atelier 3 · par groupes de 3 · 25 minutes</p><h1>Du communiqué à la publication</h1>
+<p class="tag">Atelier 3 · par groupes de 3 · 17 minutes</p><h1>Du communiqué à la publication</h1>
 <div class="card"><b>Le communiqué de la Ville de Sanaboro (fictif)</b><p class="mut" id="comm">La Ville de Sanaboro informe les populations que le nouveau marché central ouvrira ses portes le 15 janvier, au terme de 18 mois de travaux. 1 200 places de commerçants. 3,2 milliards FCFA investis, dont 60 % par la commune et 40 % par un partenaire. 400 emplois pendant le chantier. Ouvert tous les jours de 6 h à 19 h. Inscriptions en mairie ou sur le site de la ville.</p></div>
 <h2>1 · Répondez aux trois questions</h2>
 <label for="q1">Le fait : que s'est-il passé ?</label><textarea id="q1" rows="2"></textarea>
 <label for="q2">La signification : qu'est-ce que cela veut dire ?</label><textarea id="q2" rows="2"></textarea>
 <label for="q3">L'impact : qu'est-ce que cela change, et pour qui ?</label><textarea id="q3" rows="2"></textarea>
-<h2>2 · Rédigez trois versions</h2>
+<h2>2 · Rédigez deux versions</h2>
 <label for="pT">Notre titre pour le site de la ville</label><input id="pT">
 <p class="mut" style="margin:.8em 0 0"><b>Notre publication Facebook en quatre temps</b></p>
 <label for="pA">Accroche</label><textarea id="pA" rows="2" placeholder="Une phrase, un chiffre ou une question"></textarea>
 <label for="pB">Information clé</label><textarea id="pB" rows="3" placeholder="Le fait exact et sa source"></textarea>
 <label for="pC">Détail</label><textarea id="pC" rows="2" placeholder="Deux lignes au maximum"></textarea>
 <label for="pD">Appel à l'action et lien</label><input id="pD" placeholder="Un seul lien, vers le site de la ville">
-<label for="pX">Notre message court pour X (moins de 280 caractères)</label><textarea id="pX" rows="3"></textarea><p><span class="cnt" id="pShort">0 / 280</span></p>
+<label for="pX">S'il reste du temps : notre message court pour X (moins de 280 caractères)</label><textarea id="pX" rows="3"></textarea><p><span class="cnt" id="pShort">0 / 280</span></p>
 <h2>3 · Décrivez le visuel ou la vidéo en une phrase</h2>
 <label for="pV">Lisible sur un téléphone, sans texte minuscule</label><input id="pV" placeholder="Par exemple : le chiffre en grand, la date, une photo de fond">
 <h2>Aperçu de la publication Facebook</h2>
@@ -121,31 +122,32 @@ header b{font-size:1rem}header a{color:#111;font-weight:700;text-decoration:none
 <label><input type="checkbox"> Un seul message ?</label><label><input type="checkbox"> Un chiffre, avec sa source ?</label><label><input type="checkbox"> Compris par un lycéen ?</label><label><input type="checkbox"> Un lien vers le site ?</label><label><input type="checkbox"> Lisible sur un téléphone ?</label>
 <p id="pNum" class="mut"></p></div>
 <button id="pubMod">Voir une version possible</button>
-<div class="card" id="pubModel" hidden><p><b>Titre sur le site.</b> Marché central : ouverture le 15 janvier, 1 200 places pour les commerçants</p><p><b>Publication Facebook.</b> Commerçants : 1 200 places vous attendent dès le 15 janvier.<br>Le nouveau marché central ouvre après 18 mois de travaux. Il sera ouvert tous les jours, de 6 h à 19 h.<br>Comment obtenir une place : sur le site de la ville</p><p><b>Message court.</b> Sanaboro : le marché central ouvre le 15 janvier. 1 200 places, 3,2 Mds FCFA investis. Inscriptions sur le site de la ville.</p><p><b>Le visuel, en une phrase.</b> Le chiffre en grand, la date, le marché en photo de fond.</p><p class="mut">Une version possible, pas la seule. Aucune des trois versions n'ajoute un chiffre absent du communiqué.</p></div>
+<div class="card" id="pubModel" hidden><p><b>Titre sur le site.</b> Marché central : ouverture le 15 janvier, 1 200 places pour les commerçants</p><p><b>Publication Facebook.</b> Commerçants : 1 200 places vous attendent dès le 15 janvier.<br>Le nouveau marché central ouvre après 18 mois de travaux. Il sera ouvert tous les jours, de 6 h à 19 h.<br>Comment obtenir une place : sur le site de la ville</p><p><b>Message court.</b> Sanaboro : le marché central ouvre le 15 janvier. 1 200 places, 3,2 Mds FCFA investis. Inscriptions sur le site de la ville.</p><p><b>Le visuel, en une phrase.</b> Le chiffre en grand, la date, le marché en photo de fond.</p><p class="mut">Une version possible, pas la seule. Aucune des trois versions n'ajoute un chiffre absent du communiqué.</p><div id="pubLecon"></div></div>
 </section>
 
 <style>.com{border:1px solid var(--line);border-radius:12px;padding:10px;margin:10px 0}.com .qt{font-style:italic;display:block;margin-bottom:8px}.com .lb{font-size:.78rem;font-weight:700;color:var(--grey);margin:8px 0 4px;text-transform:uppercase;letter-spacing:.05em}.com .fb{margin-top:8px;font-size:.92rem}.dot{display:inline-block;width:12px;height:12px;border-radius:50%;margin-right:6px;vertical-align:-1px}</style>
 <section id="v-commentaires" hidden>
-<p class="tag">Atelier 4 · en binôme · 14 minutes</p><h1>Répondre, laisser ou alerter ?</h1>
+<p class="tag">Atelier 4 · en binôme · 11 minutes</p><h1>Répondre, laisser ou alerter ?</h1>
 <p class="mut">Sanaboro a publié l'annonce du marché. Voici cinq commentaires fictifs. Pour chacun : une couleur et un réflexe. Vert : on note. Orange : on prépare ou on répond. Rouge : on alerte.</p>
 <div id="comList"></div>
 <p><b id="comScore"></b></p>
 <label for="comRep">Notre réponse au commentaire 3, en trois lignes</label><textarea id="comRep" rows="4"></textarea>
 <button id="comMod" style="margin-top:10px">Voir la réponse modèle</button>
-<div class="card" id="comModel" hidden><i>« Merci pour votre message. Dites-nous de quelle rue il s'agit : nous transmettons au service de la voirie et nous revenons vers vous. Le programme des travaux est sur le site de la ville. »</i><p class="mut">Ni justification, ni débat ; une demande précise ; une promesse de retour, tenue.</p></div>
+<div class="card" id="comModel" hidden><i>« Merci pour votre message. Dites-nous de quelle rue il s'agit : nous transmettons au service de la voirie et nous revenons vers vous. Le programme des travaux est sur le site de la ville. »</i><p class="mut">Ni justification, ni débat ; une demande précise ; une promesse de retour, tenue.</p><div id="comLecon"></div></div>
 <h2>La note d'alerte en cinq lignes</h2><p class="mut">À rédiger si la rumeur du commentaire 5 s'étendait.</p>
 <label for="n1">Quoi</label><input id="n1"><label for="n2">Où</label><input id="n2"><label for="n3">Ampleur</label><input id="n3"><label for="n4">Risque</label><input id="n4"><label for="n5">Proposition</label><input id="n5">
 </section>
 
 <style>.res{font-size:1.8rem;font-weight:700;color:var(--ord)}#tdb input{padding:5px;text-align:right}#tdb td:nth-child(2),#tdb th:nth-child(2){text-align:left}#tdb input{min-width:40px}</style>
 <section id="v-mesure" hidden>
-<p class="tag">Cas pratique · en binôme · 10 minutes</p><h1>Maison Kalao : deux campagnes</h1>
+<p class="tag">Cas pratique · en binôme · 6 minutes</p><h1>Maison Kalao : deux campagnes</h1>
 <p class="mut">Maison Kalao est une marque fictive de cosmétiques. Objectif des deux campagnes : faire lire la fiche du nouveau savon.</p>
 <div class="card"><table><tr><th></th><th>Campagne A</th><th>Campagne B</th></tr><tr><td>Publications</td><td>24</td><td>9</td></tr><tr><td>Personnes touchées</td><td>420 000</td><td>150 000</td></tr><tr><td>Interactions</td><td>18 900</td><td>9 000</td></tr><tr><td>Clics vers le site</td><td>2 100</td><td>6 000</td></tr><tr><td>Fiches produit consultées</td><td>1 500</td><td>4 800</td></tr></table></div>
 <h2>1 · Calculez les deux taux de clic</h2><p class="out" style="word-break:normal"><b>Taux de clic = clics vers le site ÷ personnes touchées × 100</b></p>
 <div class="row2"><div><label for="kA">Taux de clic de A (%)</label><input id="kA" inputmode="decimal"></div><div><label for="kB">Taux de clic de B (%)</label><input id="kB" inputmode="decimal"></div></div><button class="pri" id="kGo" style="margin-top:10px">Vérifier</button><p id="kOut"></p>
 <h2>2 · Décidez</h2><p>Quelle campagne a réussi ?</p><div class="seg2" id="kDec"><button data-k="A">Campagne A</button><button data-k="B">Campagne B</button></div><p id="kDecOut"></p>
 <label for="kWhy">Pourquoi ?</label><textarea id="kWhy" rows="2"></textarea>
+<div id="kLecon" hidden></div>
 <h2>Un tableau de bord mensuel type : cinq chiffres</h2>
 <table id="tdb"><tr><th>Indicateur</th><th>Où le trouver</th><th>Mois 1</th><th>Mois 2</th><th>Mois 3</th></tr></table>
 <h2>Pour aller plus loin</h2>
@@ -165,7 +167,7 @@ header b{font-size:1rem}header a{color:#111;font-weight:700;text-decoration:none
 
 <style>#iAns{min-height:60px}.flag{background:#F9DEDE;color:#111;border-radius:4px;padding:0 4px;margin:0 2px;display:inline-block}</style>
 <section id="v-consigne" hidden>
-<p class="tag">Atelier 5 · en binôme · 15 minutes</p><h1>Écrivez, testez, vérifiez</h1>
+<p class="tag">Atelier 5 · en binôme · 12 minutes</p><h1>Écrivez, testez, vérifiez</h1>
 <p class="mut">Source unique : le communiqué fictif de la Ville de Sanaboro. Jamais de document non public dans un outil grand public.</p>
 <h2>1 · Écrivez votre consigne en cinq blocs</h2>
 <label for="i1">1 · Rôle</label><input id="i1" value="Tu es chargé de communication d'une mairie.">
@@ -227,7 +229,7 @@ function pub(){const parts=['#pA','#pB','#pC','#pD'].map(s=>$(s).value.trim()).f
  $('#pLen').textContent=t.length;const x=$('#pX').value.trim().length;$('#pShort').textContent=x+' / 280';$('#pShort').classList.toggle('bad',x>280);
  const a=$('#pA').value.trim();$('#pFold').textContent=a.length>140?'Attention : votre accroche dépasse 140 caractères, elle risque d\'être coupée par « Voir plus ».':(a?'Votre accroche tient avant « Voir plus » (repère indicatif : 140 caractères).':'');
  const v=$('#pV').value.trim();$('#pVis').hidden=!v;$('#pVis').textContent=v?'Visuel : '+v:'';
- const all=[t,$('#pT').value,$('#pX').value].join(' ');const bad=[...new Set(nums(all).filter(n=>!nums(SRC).includes(n)))];$('#pNum').textContent=all.trim()?(bad.length?'Chiffres absents du communiqué : '+bad.join(', ')+'. À vérifier.':'Tous les chiffres de vos trois versions figurent dans le communiqué.'):'';}
+ const all=[t,$('#pT').value,$('#pX').value].join(' ');const bad=[...new Set(nums(all).filter(n=>!nums(SRC).includes(n)))];$('#pNum').textContent=all.trim()?(bad.length?'Chiffres absents du communiqué : '+bad.join(', ')+'. À vérifier.':'Tous les chiffres de vos versions figurent dans le communiqué.'):'';}
 ['#pT','#pA','#pB','#pC','#pD','#pX','#pV'].forEach(s=>$(s).addEventListener('input',pub));pub();
 $('#pubMod').addEventListener('click',()=>{$('#pubModel').hidden=false;});
 // ---- atelier 4
@@ -241,7 +243,7 @@ COM.forEach((c,i)=>{const fb=el('div',{cls:'fb'});const upd=()=>{const s=st[i];i
 $('#comMod').addEventListener('click',()=>{$('#comModel').hidden=false;});
 // ---- cas pratique
 $('#kGo').addEventListener('click',()=>{const a=parseFloat($('#kA').value.replace(',','.')),b=parseFloat($('#kB').value.replace(',','.'));const ok=Math.abs(a-0.5)<0.06&&Math.abs(b-4)<0.06;$('#kOut').textContent=ok?'Exact : 0,5 % pour A, 4 % pour B.':'À revoir : 2 100 ÷ 420 000 × 100 pour A, 6 000 ÷ 150 000 × 100 pour B.';$('#kOut').className=ok?'good':'bad';});
-$('#kDec').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;$$('#kDec button').forEach(x=>x.classList.toggle('sel',x===b));const ok=b.dataset.k==='B';$('#kDecOut').textContent=ok?'Oui. La campagne B touche moins de monde mais fait lire davantage : l\'objectif était de faire lire la fiche produit, B l\'emporte avec 9 publications au lieu de 24.':'À revoir. A touche plus de monde, mais l\'objectif était de faire lire la fiche produit : 1 500 fiches consultées pour A, 4 800 pour B.';$('#kDecOut').className=ok?'good':'bad';});
+$('#kDec').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;$$('#kDec button').forEach(x=>x.classList.toggle('sel',x===b));const ok=b.dataset.k==='B';$('#kDecOut').textContent=ok?'Oui. La campagne B touche moins de monde mais fait lire davantage : l\'objectif était de faire lire la fiche produit, B l\'emporte avec 9 publications au lieu de 24.':'À revoir. A touche plus de monde, mais l\'objectif était de faire lire la fiche produit : 1 500 fiches consultées pour A, 4 800 pour B.';$('#kDecOut').className=ok?'good':'bad';lecon('#kLecon','k');});
 [['Abonnés, par compte','Pages et comptes'],['Taux d\'engagement moyen','Statistiques des plateformes'],['Clics vers le site','Statistiques du site'],['Documents téléchargés','Statistiques du site'],['Questions reçues et délai de réponse','Messageries et commentaires']].forEach(r=>{const tr=el('tr',{},el('td',{text:r[0]}),el('td',{text:r[1]}));for(let k=1;k<=3;k++)tr.append(el('td',{},el('input',{inputmode:'decimal','aria-label':r[0]+', mois '+k})));$('#tdb').append(tr);});
 function eng(){const v=['#eR','#eC','#eP','#eA'].map(s=>parseFloat($(s).value)||0);$('#eOut').textContent=v[3]>0?((v[0]+v[1]+v[2])/v[3]*100).toFixed(2).replace('.',',')+' %':'–';}
 ['#eR','#eC','#eP','#eA'].forEach(s=>$(s).addEventListener('input',eng));
@@ -268,6 +270,15 @@ function check(){const ans=$('#iAns').value;const res=$('#iRes');res.textContent
 $('#iChk').addEventListener('click',check);
 (async()=>{let sample=null;try{if(window.claude&&claude.use)sample=await claude.use('sample');}catch(e){}if(!sample)return;const b=$('#iRun');b.hidden=false;$('#iHint').textContent='Vous pouvez tester directement ici, ou coller la réponse d\'un autre assistant.';
  b.addEventListener('click',async()=>{b.disabled=true;$('#iMsg').textContent='Rédaction en cours…';try{const r=await sample(prompt5(),{onText:({text})=>{$('#iAns').value=text;},cache:false});$('#iAns').value=r.text;$('#iMsg').textContent='';check();}catch(e){$('#iMsg').textContent=e&&e.code==='rate_limited'?'Trop de demandes : réessayez dans un instant.':'Test indisponible ici : copiez la consigne dans votre assistant.';if(e&&e.code==='not_granted')b.hidden=true;}b.disabled=false;});})();
+// ---- corrigés commentés (mêmes critères que les diapositives)
+const LEC={san:['Derrière les huit questions : être reconnu, trouvé, utile',[['Un seul visage','Un compte par réseau, un nom, un logo, des coordonnées identiques. Sanaboro : deux pages, trois logos, trois numéros.'],['Des chemins dans les deux sens, et un rythme tenu','Le site mène aux comptes, les comptes au site. Sanaboro : dix publications en deux jours, puis trois semaines de silence.'],['Un service rendu','Des titres qui disent le fait, une réponse à chaque question. Sanaboro : 14 questions en attente, pas de rubrique « Démarches ».']],'Juger une présence numérique à son nombre d\'abonnés.','12 400 abonnés ne disent rien de l\'effet produit. On regarde d\'abord si un habitant trouve, comprend et obtient une réponse.'],
+sem:['Une bonne semaine : un fait, une destination, un relais',[['Chaque titre dit le fait','Sujet, fait, chiffre ou date. Le lecteur sait avant de cliquer.'],['Chaque publication a une destination','Une page du site de la ville, où se trouve l\'information complète.'],['Chaque jour a un relais désigné','Celui que le sujet concerne, prévenu à l\'avance.']],'Remplir le calendrier avec l\'agenda interne : ce que l\'institution fait, et non ce que le public attend.','Partir de la question de l\'habitant : qu\'est-ce que cela change pour moi cette semaine ?'],
+pub:['Pourquoi cette version fonctionne : le lecteur d\'abord, puis le tri',[['Le lecteur d\'abord','La première ligne nomme à qui l\'on parle et ce qu\'il y gagne.'],['Trier, pas résumer','Le communiqué donne sept données. La publication ne garde que celles qui servent le commerçant : les places, la date, les horaires.'],['Une action, un seul lien','Le lecteur sait quoi faire ensuite : obtenir une place, sur le site de la ville.']],'Recopier la première phrase du communiqué : « La Ville informe les populations que… ».','L\'institution y parle d\'elle-même. Commencer par le lecteur et par ce qui change pour lui.'],
+com:['Une bonne réponse : le problème, une fois, une promesse tenue',[['Répondre au problème, pas au ton','On traite la demande ; on laisse le ton de côté.'],['Une réponse, pas un échange','On répond une fois, en public, par du concret. La suite se traite en message privé ou sur le site.'],['Tenir la promesse','Un retour annoncé et non fait coûte plus cher que le silence.']],'Se justifier longuement, ou supprimer une critique argumentée.','La critique reste visible et reçoit une réponse. Seules l\'insulte, la publicité et les données personnelles sont masquées, selon la charte affichée.'],
+k:['Ce que le cas enseigne : l\'objectif choisit le chiffre à regarder',[['L\'objectif choisit l\'indicateur','Il fallait faire lire la fiche produit : on regarde les clics et les fiches consultées, pas les personnes touchées.'],['Un taux, pas un total','Comparer deux campagnes de taille différente demande un pourcentage : 0,5 % pour A, 4 % pour B.'],['Compter aussi l\'effort','B obtient davantage avec 9 publications au lieu de 24.']],'Présenter le chiffre le plus élevé : « 420 000 personnes touchées ».','Ouvrir le compte rendu par l\'objectif fixé, puis donner le seul chiffre qui y répond.']};
+function lecon(id,k){const L=LEC[k];const ol=el('ol');L[1].forEach(c=>ol.append(el('li',{},el('b',{text:c[0]+'. '}),c[1])));const box=$(id);box.textContent='';box.append(el('div',{cls:'lec'},el('p',{},el('b',{text:'Corrigé commenté · '+L[0]})),ol,el('div',{cls:'er'},el('b',{text:'L\'erreur la plus fréquente. '}),L[2]),el('p',{},el('b',{text:'Le bon réflexe. '}),L[3])));box.hidden=false;}
+lecon('#semLecon','sem');lecon('#pubLecon','pub');lecon('#comLecon','com');
+$('#sanLec').addEventListener('click',()=>lecon('#sanLecon','san'));
 // ---- carton de vote
 const COL={A:'#F07D00',B:'#4A4A4A',C:'#2E7D32',D:'#C62828'};
 Object.keys(COL).forEach(k=>{const b=el('button',{text:k});b.addEventListener('click',()=>{const g=$('#cartonBig');g.textContent=k;g.style.background=COL[k];g.style.color='#fff';});$('#cartonPick').append(b);});
