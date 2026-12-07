@@ -94,6 +94,15 @@ window.ATELIER_API=window.ATELIER_API||"https://script.google.com/macros/s/AKfyc
 .pj-body{max-width:1100px;margin:0 auto;padding:28px 32px}#pjWho{font-size:clamp(1.3rem,2.2vw,2rem);margin:0 0 22px}
 #pjDl{margin:0}#pjDl dt{font-size:clamp(.95rem,1.3vw,1.2rem);font-weight:700;color:var(--ord);margin-top:20px}#pjDl dd{margin:6px 0 0;font-size:clamp(1.3rem,2.6vw,2.3rem);line-height:1.3;white-space:pre-wrap;overflow-wrap:anywhere}
 </style>
+<style id="ui12">
+.fm-tr{border:1.5px solid var(--or)}.fm-trh{display:flex;gap:10px;align-items:center;margin-bottom:6px}.fm-trh h3{margin:0}
+.tr-q{padding:10px 0;border-top:1px solid var(--line)}.tr-k{display:flex;flex-wrap:wrap;gap:4px 12px;align-items:baseline;margin:0 0 6px}.tr-k small{color:var(--grey)}
+.tr-r{display:grid;grid-template-columns:minmax(120px,38%) 1fr auto;gap:6px 12px;align-items:center;margin:4px 0}.tr-v{font-size:.9rem;overflow-wrap:anywhere}
+.tr-b{height:16px;background:var(--bg);border:1px solid var(--line);border-radius:8px;overflow:hidden}.tr-b i{display:block;height:100%}.tr-b i.g{background:var(--ok)}.tr-b i.r{background:var(--ko)}.tr-b i.n{background:var(--or)}
+.tr-r>b{font-size:.85rem;white-space:nowrap;font-variant-numeric:tabular-nums;min-width:74px;text-align:right}.tr-l{margin:10px 0 0}
+@media (max-width:640px){.tr-r{grid-template-columns:1fr auto}.tr-b{grid-column:1/-1;order:3}}
+#pjBox.tr .tr-k b{font-size:clamp(1.1rem,1.9vw,1.7rem)}#pjBox.tr .tr-k small{font-size:clamp(.9rem,1.2vw,1.1rem)}#pjBox.tr .tr-v{font-size:clamp(1rem,1.6vw,1.45rem)}#pjBox.tr .tr-b{height:26px;border-radius:13px}#pjBox.tr .tr-r>b{font-size:clamp(1rem,1.5vw,1.35rem);min-width:120px}#pjBox.tr .tr-q{padding:18px 0}#pjBox.tr .tr-l{font-size:1.05rem}
+</style>
 </head>
 <body>
 <style>
@@ -129,7 +138,7 @@ header b{font-size:1rem}header a{color:#111;font-weight:700;text-decoration:none
 
 <style>#tsCard{min-height:300px}.cbig{display:grid;place-items:center;min-height:38vh;border-radius:16px;font-size:8rem;font-weight:700;color:#111;background:var(--paper)}#tsCard .big{background:var(--or);color:#111;font-weight:700;font-size:2rem;border-radius:8px;padding:34px 10px;text-align:center;margin-top:14px}#tsLet{font-size:2.2rem;font-weight:700;color:var(--ord)}</style>
 <section id="v-test" hidden>
-<p class="tag">Brise-glace · toute la salle · 4 minutes</p><h1>Le test des trois secondes</h1>
+<p class="tag">Brise-glace · individuel · 4 minutes</p><h1>Le test des trois secondes</h1>
 <p class="mut">Regardez l'écran de la salle : quatre publications fictives de la Ville de Sanaboro défilent, trois secondes chacune. Ne notez rien. Puis votez ici : de laquelle vous souvenez-vous ?</p>
 <div class="pick" data-carton="ABCD" data-res="#tsRes"></div><div class="cbig">?</div>
 <div id="tsRes" hidden></div>
@@ -147,7 +156,7 @@ header b{font-size:1rem}header a{color:#111;font-weight:700;text-decoration:none
 #sanScore{font-weight:700;margin:.6em 0}.gq{border-bottom:1px solid var(--line);padding:8px 0}.gq p{margin:0 0 6px}
 </style>
 <section id="v-sanaboro" hidden>
-<p class="tag">Atelier 1 · toute la salle · 5 minutes</p><h1>Le diagnostic de Sanaboro</h1>
+<p class="tag">Atelier 1 · individuel · 5 minutes</p><h1>Le diagnostic de Sanaboro</h1>
 <p class="mut">Vous êtes consultants. Naviguez sur le site de la mairie comme un habitant et touchez chaque détail qui pose problème : sept indices du dossier y sont cachés. Puis votez avec la salle sur chaque question de la grille.</p>
 <div class="demo-row"><button type="button" class="tourbtn" data-tour="sanaboro">Visite guidée</button></div>
 <div class="audit" aria-live="polite"><div class="audit-h"><b>Rapport d'audit</b><span id="sanScore">0 indice trouvé sur 7</span></div><div class="audit-bar"><i id="sanBar"></i></div><ul id="sanFound"></ul></div>
@@ -184,8 +193,8 @@ header b{font-size:1rem}header a{color:#111;font-weight:700;text-decoration:none
 
 <style>.jr{border:1px solid var(--line);border-radius:12px;padding:10px;margin:10px 0}.jr b.j{color:var(--ord)}</style>
 <section id="v-semaine" hidden>
-<p class="tag">Atelier 2 · par groupes de 3 · 18 minutes</p><h1>La semaine de Sanaboro</h1>
-<p class="mut">Vous êtes l'équipe de communication de la mairie. Dans le planificateur, programmez une publication par jour : un titre qui dit le fait (sujet + fait + chiffre ou date), un canal, un relais, une page du site.</p>
+<p class="tag">Atelier 2 · individuel · 18 minutes</p><h1>La semaine de Sanaboro</h1>
+<p class="mut">Vous êtes chargé de communication à la mairie. Dans le planificateur, programmez une publication par jour : un titre qui dit le fait (sujet + fait + chiffre ou date), un canal, un relais, une page du site.</p>
 <div class="app"><div class="appchrome" data-tab="plan" data-ws="Ville de Sanaboro"></div><div class="appbody">
 <div class="plan-top"><div><b>Semaine type</b><small id="planN">0 publication planifiée sur 5</small></div><span class="pbtns"><button id="semDemo">Voir la démonstration</button><button id="semMod">Voir une version possible</button></span></div>
 <div class="agenda"><b>Agenda de la mairie</b><span>Lundi : conseil municipal, vote du budget</span><span>Mercredi : début de la campagne de vaccination</span><span>Jeudi : ouverture des inscriptions au marché central</span><span>Samedi : journée citoyenne de propreté</span></div>
@@ -208,7 +217,7 @@ header b{font-size:1rem}header a{color:#111;font-weight:700;text-decoration:none
 .post .txt{white-space:pre-wrap;margin:.6em 0;word-break:break-word}.vis{background:var(--or);color:#111;font-weight:700;border-radius:8px;padding:22px 10px;text-align:center}
 </style>
 <section id="v-publication" hidden>
-<p class="tag">Atelier 3 · par groupes de 3 · 22 minutes</p><h1>Du communiqué à la publication</h1>
+<p class="tag">Atelier 3 · individuel · 22 minutes</p><h1>Du communiqué à la publication</h1>
 <div class="app"><div class="appchrome" data-tab="compose" data-ws="Ville de Sanaboro"></div><div class="appbody">
 <div class="demo-row"><span>Première fois ? Regardez l'outil faire, puis effacez et écrivez votre version.</span><button id="pubDemo">Voir la démonstration</button></div>
 <details class="srcdoc" open><summary><b>Document source</b><span>Communiqué de la Ville de Sanaboro (fictif)</span></summary><p id="comm">La Ville de Sanaboro informe les populations que le nouveau marché central ouvrira ses portes le 15 janvier, au terme de 18 mois de travaux. 1 200 places de commerçants. 3,2 milliards FCFA investis, dont 60 % par la commune et 40 % par un partenaire. 400 emplois pendant le chantier. Ouvert tous les jours de 6 h à 19 h. Inscriptions en mairie ou sur le site de la ville.</p></details>
@@ -243,7 +252,7 @@ header b{font-size:1rem}header a{color:#111;font-weight:700;text-decoration:none
 
 <style>.com{border:1px solid var(--line);border-radius:12px;padding:10px;margin:10px 0}.com .qt{font-style:italic;display:block;margin-bottom:8px}.com .lb{font-size:.78rem;font-weight:700;color:var(--grey);margin:8px 0 4px;text-transform:uppercase;letter-spacing:.05em}.com .fb{margin-top:8px;font-size:.92rem}.dot{display:inline-block;width:12px;height:12px;border-radius:50%;margin-right:6px;vertical-align:-1px}</style>
 <section id="v-commentaires" hidden>
-<p class="tag">Atelier 4 · en binôme · 15 minutes</p><h1>Répondre, laisser ou alerter ?</h1>
+<p class="tag">Atelier 4 · individuel · 15 minutes</p><h1>Répondre, laisser ou alerter ?</h1>
 <p class="mut">Sanaboro a publié l'annonce du marché. Trois commentaires fictifs sont arrivés. Pour chacun : une étiquette de couleur et un réflexe. Vert : on note. Orange : on prépare ou on répond. Rouge : on alerte.</p>
 <div class="app"><div class="appchrome" data-tab="inbox" data-ws="Ville de Sanaboro"></div><div class="appbody">
 <div class="inbox-h"><b>Commentaires à traiter</b><span id="comScore">0 commentaire bien traité sur 3</span></div>
@@ -263,7 +272,7 @@ header b{font-size:1rem}header a{color:#111;font-weight:700;text-decoration:none
 
 <style>.res{font-size:1.8rem;font-weight:700;color:var(--ord)}#tdb input{padding:5px;text-align:right}#tdb td:nth-child(2),#tdb th:nth-child(2){text-align:left}#tdb input{min-width:40px}</style>
 <section id="v-mesure" hidden>
-<p class="tag">Cas pratique · en binôme · 10 minutes</p><h1>Maison Kalao : deux campagnes</h1>
+<p class="tag">Cas pratique · individuel · 10 minutes</p><h1>Maison Kalao : deux campagnes</h1>
 <p class="mut">Maison Kalao est une marque fictive de cosmétiques. Objectif des deux campagnes : faire lire la fiche du nouveau savon. Lisez le tableau de bord, calculez les deux taux de clic, puis décidez.</p>
 <div class="demo-row"><button type="button" class="tourbtn" data-tour="mesure">Visite guidée</button></div>
 <div class="app"><div class="appchrome" data-tab="stats" data-ws="Maison Kalao"></div><div class="appbody">
@@ -294,7 +303,7 @@ header b{font-size:1rem}header a{color:#111;font-weight:700;text-decoration:none
 
 <style>#iAns{min-height:60px}.flag{background:#F9DEDE;color:#111;border-radius:4px;padding:0 4px;margin:0 2px;display:inline-block}</style>
 <section id="v-consigne" hidden>
-<p class="tag">Atelier 5 · en binôme · 14 minutes</p><h1>Écrivez, testez, vérifiez</h1>
+<p class="tag">Atelier 5 · individuel · 14 minutes</p><h1>Écrivez, testez, vérifiez</h1>
 <p class="mut">Source unique : le communiqué fictif de la Ville de Sanaboro. Jamais de document non public dans un outil grand public.</p>
 <div class="demo-row"><button type="button" class="tourbtn" data-tour="consigne">Visite guidée</button></div>
 <div class="app ai"><div class="aibar"><span class="aidot"></span><b>Assistant IA</b><small>Environnement de démonstration</small></div><div class="appbody">
@@ -320,13 +329,13 @@ header b{font-size:1rem}header a{color:#111;font-weight:700;text-decoration:none
 </section>
 
 <section id="v-quipublie" hidden>
-<p class="tag">Quiz · par groupe, puis toute la salle · 9 minutes</p><h1>Qui publie : le Ministère ou le Ministre ?</h1>
-<p class="mut">Par groupe, sur un seul téléphone. Six situations, exemples fictifs : pour chacune, touchez le compte qui doit publier en premier : la carte ira se ranger sur le bon compte.</p>
+<p class="tag">Quiz · individuel, puis vote de la salle · 9 minutes</p><h1>Qui publie : le Ministère ou le Ministre ?</h1>
+<p class="mut">Chacun sur son téléphone. Six situations, exemples fictifs : pour chacune, touchez le compte qui doit publier en premier : la carte ira se ranger sur le bon compte.</p>
 <div class="demo-row"><button type="button" class="tourbtn" data-tour="quipublie">Visite guidée</button></div>
 <div class="trihead"><b id="triScore">0 situation classée sur 6</b><button id="triReset">Recommencer</button></div>
 <div id="tri"></div>
 <div class="accts"><div><b>Page du Ministère</b><small>Faits, chiffres, documents</small><ul id="acc0"></ul></div><div><b>Compte du Ministre</b><small>« Je », vision, rencontres</small><ul id="acc1"></ul></div><div><b>Hors des deux comptes</b><small>Ce qui relève d'un autre mandat</small><ul id="acc2"></ul></div></div>
-<h2>Le vote collectif</h2><p class="mut">Un seul vote, sur la situation qui a fait débat dans les groupes. Quand le formateur la désigne, affichez votre carton : <b>A</b>, le Ministère · <b>B</b>, le Ministre · <b>C</b>, ni l'un ni l'autre.</p>
+<h2>Le vote collectif</h2><p class="mut">Un seul vote, sur la situation qui a fait le plus hésiter la salle. Quand le formateur la désigne, affichez votre carton : <b>A</b>, le Ministère · <b>B</b>, le Ministre · <b>C</b>, ni l'un ni l'autre.</p>
 <div class="pick" data-carton="ABC" style="grid-template-columns:repeat(3,1fr)"></div><div class="cbig">?</div>
 </section>
 
@@ -806,7 +815,7 @@ const MODS=[['Pour commencer','Ce qui reste d\'une publication','citoyen',['test
 const ORDER=MODS.flatMap(m=>m[3]);const MODOF={};MODS.forEach(m=>m[3].forEach(a=>MODOF[a]=m));
 const KEEP={semaine:['Le site est la maison ; les réseaux sont les routes qui y mènent.',['Tout part du site, et tout y ramène','Un seul visage : même nom, même logo, même lien partout','Des rendez-vous fixes, que le public attend']],quipublie:['La page est le journal officiel ; le Ministre en est la voix.',['La page informe : faits, chiffres, documents','Le Ministre incarne : « je », vision, rencontres','Chacun relaie l\'autre, sans le réécrire']],publication:['Une publication, c\'est la une d\'un journal : un titre, une image, une seule idée.',['Trois questions : le fait, ce qu\'il veut dire, ce qu\'il change','Un chiffre ramené à l\'échelle humaine','Quatre temps : accroche, information, détail, action']],commentaires:['La veille est un détecteur de fumée : il ne sert que s\'il fonctionne tous les jours.',['Quinze minutes par jour, trois lignes pour la Direction','Trois couleurs : on note, on prépare, on alerte','Une question reçoit une réponse sous 24 heures']],mesure:['Compter ses publications, c\'est compter ses coups de pagaie. Mesurer, c\'est regarder si la pirogue avance.',['L\'objectif s\'écrit avant l\'action, en une phrase','Trois niveaux : productions, effets, impact','Un taux se compare ; un total, non']],consigne:['L\'IA est un stagiaire brillant qui n\'a pas lu le dossier : il écrit bien, et il faut tout relire.',['Elle assiste, vous décidez','Toujours le texte officiel ; jamais de document non public','Un agent vérifie, un nom valide, l\'usage est signalé']]};
 KEEP.quiz3=KEEP.consigne;
-const MISSION={publication:'Vous êtes l\'équipe de communication de la Ville de Sanaboro. Transformez le communiqué en information utile : trois questions, puis deux versions et un visuel.',quiz:'Répondez, puis lisez l\'explication : la correction est immédiate.'};
+const MISSION={publication:'Vous êtes chargé de communication de la Ville de Sanaboro. Transformez le communiqué en information utile : trois questions, puis deux versions et un visuel.',quiz:'Répondez, puis lisez l\'explication : la correction est immédiate.'};
 let DONE=[];try{DONE=JSON.parse(localStorage.getItem('parcours-fait')||'[]').filter(x=>ORDER.includes(x));}catch(e){}
 const save=()=>{try{localStorage.setItem('parcours-fait',JSON.stringify(DONE));}catch(e){}};
 const secOf=a=>(a in QSUB)?'quiz':a;
@@ -946,7 +955,7 @@ const TOURS={
   {sel:'#tri .tcard',t:'Six situations',x:'Pour chacune, touchez le compte qui doit publier : le Ministère, le Ministre, ou ni l\'un ni l\'autre. En cas d\'erreur, un indice vous aide à reprendre.'},
   {sel:'#v-quipublie .accts',t:'Les trois colonnes',x:'Chaque situation bien classée vient se ranger sous le bon compte : vous voyez la règle de partage se dessiner.'},
   {sel:'#v-quipublie .trihead',t:'Le compteur',x:'Il suit votre avancée. « Recommencer » remet le tri à zéro.'},
-  {sel:'#v-quipublie .pick',t:'Un seul vote, tous ensemble',x:'Quand les groupes ont fini, la salle vote une seule fois, sur la situation qui a fait débat. Choisissez votre carton ici et montrez votre écran.'}]},
+  {sel:'#v-quipublie .pick',t:'Un seul vote, tous ensemble',x:'Quand chacun a fini, la salle vote une seule fois, sur la situation qui a fait débat. Choisissez votre carton ici et montrez votre écran.'}]},
  mesure:{steps:[
   {sel:'#kpis',t:'Les chiffres des deux campagnes',x:'Maison Kalao, marque fictive, a mené deux campagnes. Objectif : faire lire la fiche produit. Regardez les chiffres avant de calculer.'},
   {sel:'#v-mesure .calc .out',t:'La formule',x:'Taux de clic = clics vers le site ÷ personnes touchées × 100. C\'est l\'indicateur qui correspond à l\'objectif.'},
@@ -975,14 +984,22 @@ function flush(){if(!API||!FILE.length||flush.busy)return;flush.busy=true;const 
 function emit(type,act,data,resume){if(!API||!ME)return;FILE.push({type,act,data,resume:String(resume||'').slice(0,500),qui:ME});if(FILE.length>200)FILE=FILE.slice(-200);LS.set('atelier-file',FILE);flush();}
 addEventListener('online',flush);setInterval(flush,15000);
 const val=s=>{const e=$(s);return e?String(e.value||'').trim():'';},txt=s=>{const e=$(s);return e?e.textContent.trim():'';};
+// choix du participant, relevés au moment du clic : on transmet les réponses, pas seulement les scores
+const REC={q:{},tri:{},err:[]};
+document.addEventListener('click',e=>{const T=e.target;if(!T||!T.closest)return;
+ const qb=T.closest('#quizBox .qz button');if(qb){const box=qb.parentElement;if(box&&!box.dataset.done){const q=box.querySelector('p b').textContent,qi=box.closest('.qz').dataset.q;setTimeout(()=>{(REC.q[qi]=REC.q[qi]||{})[q]=qb.textContent+(qb.classList.contains('ok')?' (juste)':' (faux)');},0);}return;}
+ const tb=T.closest('#tri .tcard .seg2 button');if(tb){const c=tb.closest('.tcard'),k=c.querySelector('.tl').textContent+' · '+c.querySelector('p').textContent;(REC.tri[k]=REC.tri[k]||[]).push(tb.textContent);return;}
+ if(T.closest('#triReset')){REC.tri={};return;}
+ const es=T.closest('#errTxt .seg');if(es&&!es.dataset.done){const t=es.textContent.trim();setTimeout(()=>{REC.err.push('« '+t+' »'+(es.classList.contains('hit')?' : erreur trouvée':' : ce n\'était pas une erreur'));},0);}
+},true);
 const SNAP={
- quiz1:()=>({'Score':txt('#quizScore')}),
- quiz3:()=>({'Erreurs trouvées':txt('#errScore')}),
- sanaboro:()=>({'Indices':txt('#sanScore'),'Grille':txt('#sanGridN'),'Recommandation 1':val('#r1'),'Recommandation 2':val('#r2'),'Recommandation 3':val('#r3')}),
- semaine:()=>{const o={};DAYS.forEach((d,i)=>{const P=PLAN[i];if(P)o[d[0]]=P.t+(P.c.length?' ['+P.c.join(', ')+']':'')+(P.r?' · relais : '+P.r:'')+(P.p?' · '+P.p:'');});o['Description du compte']=val('#sDesc');o['Lien unique']=val('#sLien');return o;},
- quipublie:()=>({'Tri':txt('#triScore')==='0 situation classée sur 6'?'':txt('#triScore')}),
- publication:()=>({'Le fait':val('#q1'),'La signification':val('#q2'),'L\'impact':val('#q3'),'Titre pour le site':val('#pT'),'Accroche':val('#pA'),'Information clé':val('#pB'),'Détail':val('#pC'),'Appel à l\'action':val('#pD'),'Message court':val('#pX'),'Visuel':val('#pV')}),
- commentaires:()=>({'Commentaires traités':/^0 /.test(txt('#comScore'))?'':txt('#comScore'),'Réponse au commentaire 3':val('#comRep'),'Note · quoi':val('#n1'),'Note · ampleur':val('#n3'),'Note · proposition':val('#n5')}),
+ quiz1:()=>Object.assign({},REC.q[0]||{},{'Score':REC.q[0]?Object.values(REC.q[0]).filter(v=>/\(juste\)$/.test(v)).length+' bonne(s) réponse(s) sur '+Object.keys(REC.q[0]).length:''}),
+ quiz3:()=>{const o={};REC.err.forEach(t=>{const k=t.split(' : ');o['Passage '+k[0]]=k[1]==='erreur trouvée'?'Erreur trouvée':'Touché à tort';});o['Erreurs trouvées']=REC.err.length?txt('#errScore'):'';return o;},
+ sanaboro:()=>{const o={};Object.keys(CLUE).forEach(k=>{if(found.has(k))o['Indice · '+CLUE[k]]='Trouvé';});if(found.size)o['Nombre d\'indices trouvés']=found.size+' sur 7';$$('#sanGrid .gq').forEach(g=>{const b=g.querySelector('.sel');if(b)o[g.querySelector('p').textContent]=b.textContent;});o['Recommandation 1']=val('#r1');o['Recommandation 2']=val('#r2');o['Recommandation 3']=val('#r3');return o;},
+ semaine:()=>{const o={};DAYS.forEach((d,i)=>{const P=PLAN[i];if(P)o[d[0]]=P.t+(P.c.length?' ['+P.c.join(', ')+']':'')+(P.r?' · relais : '+P.r:'')+(P.p?' · '+P.p:'');});const np=Object.keys(PLAN).length;if(np){o['Publications planifiées']=np+' sur 5';const full=Object.values(PLAN).filter(P=>tchk(P.t).every(Boolean)).length;o['Titres complets (sujet, chiffre ou date, longueur)']=full+' sur '+np;const cc={};Object.values(PLAN).forEach(P=>P.c.forEach(x=>{cc[x]=1;}));CHAN.forEach(x=>{if(cc[x])o['Canal utilisé · '+x]='Oui';});}o['Description du compte']=val('#sDesc');o['Lien unique']=val('#sLien');return o;},
+ quipublie:()=>{const o={};Object.keys(REC.tri).forEach(k=>{const a=REC.tri[k];o[k]=a.join(' → ')+(a.length>1?' ('+a.length+' essais)':'');});o['Bilan']=Object.keys(REC.tri).length?txt('#triScore'):'';return o;},
+ publication:()=>({'Le fait':val('#q1'),'La signification':val('#q2'),'L\'impact':val('#q3'),'Titre pour le site':val('#pT'),'Accroche':val('#pA'),'Information clé':val('#pB'),'Détail':val('#pC'),'Appel à l\'action':val('#pD'),'Message court':val('#pX'),'Visuel':val('#pV'),'Contrôle · chiffres conformes au communiqué':({ok:'Oui',ko:'Non'})[$('#ck1').className]||'','Contrôle · accroche lisible avant « Voir plus »':({ok:'Oui',ko:'Non'})[$('#ck2').className]||'','Contrôle · un lien vers le site':val('#pA')?($('#ck3').className==='ok'?'Oui':'Non'):''}),
+ commentaires:()=>{const o={};st.forEach((x,i)=>{if(x.c===null&&x.r===null)return;o['Commentaire '+(i+1)+' · '+COM[i][0]]='Étiquette : '+(x.c!==null?CCOL[x.c][0]:'–')+' · Réflexe : '+(x.r!==null?CH[x.r]:'–')+(x.c!==null&&x.r!==null?(x.ok?' (juste)':' (à revoir)'):'');});return Object.assign(o,{'Bilan':/^0 /.test(txt('#comScore'))?'':txt('#comScore'),'Réponse au commentaire 3':val('#comRep'),'Note · quoi':val('#n1'),'Note · ampleur':val('#n3'),'Note · proposition':val('#n5')});},
  mesure:()=>({'Taux de clic A':val('#kA'),'Taux de clic B':val('#kB'),'Décision':txt('#kDec .sel'),'Pourquoi':val('#kWhy')}),
  consigne:()=>{const ch=[['#i1','#i1v'],['#i3','#i3v'],['#i4','#i4v'],['#i5','#i5v']].some(([s])=>{const e=$(s);return e&&e.value!==e.defaultValue;});return {'Consigne':ch||val('#iAns')?txt('#iPrompt'):'','Réponse testée':val('#iAns'),'Vérification':/^Chaque nombre/.test(txt('#iRes'))?'':txt('#iRes')};}
 };
@@ -1042,10 +1059,19 @@ function fmDraw(){const R=FM.rows;const P={};R.forEach(r=>{if(!r.id||r.id==='for
  $('#fmP').textContent='';if(L.length)$('#fmP').append(av);$('#fmP').append(L.length?tb:el('p',{cls:'mut',text:'Aucun participant pour l\'instant. Ils apparaîtront ici dès qu\'ils auront saisi leur nom.'}));
  const V=$('#fmV');V.textContent='';VOTES.forEach(v=>{const box=el('div',{});const c=el('div',{cls:'card'},el('h3',{text:v[1]}),box);vbars(box,FM.votes[v[0]],v[2]);if(v[0]==='carton'){const rz=el('button',{type:'button',text:'Nouvelle question : remettre le carton libre à zéro'});rz.addEventListener('click',()=>{fetch(API,{method:'POST',headers:{'Content-Type':'text/plain;charset=utf-8'},body:JSON.stringify({code:FM.code,events:[{type:'reset',act:'carton',qui:{id:'formateur'}}]})}).then(()=>fmLoad()).catch(()=>toast('Connexion indisponible'));});c.append(rz);}V.append(c);});
  const a=$('#fmAct').value,last={};R.forEach(r=>{if(r.act===a&&(r.type==='reponse'||r.type==='fin'))last[pkey(r)]=r;});const Ls=$('#fmList');Ls.textContent='';const A=Object.values(last).sort((x,y)=>y.t-x.t);
- Ls.append(el('p',{cls:'mut',text:A.length?A.length+' réponse'+(A.length>1?'s':'')+', la plus récente en premier':'Aucune réponse reçue pour cette activité.'}));
+ if(A.length){const tr=el('div',{cls:'card fm-tr'},el('div',{cls:'fm-trh'},el('h3',{text:'Tendances de la salle'}),el('span',{cls:'fm-sp'})));const pb=el('button',{type:'button',text:'Projeter les tendances'});pb.addEventListener('click',()=>projT(A,a));tr.firstChild.append(pb);trends(tr,A);Ls.append(tr);}
+ Ls.append(el('p',{cls:'mut',text:A.length?'Réponses individuelles : '+A.length+', la plus récente en premier':'Aucune réponse reçue pour cette activité.'}));
  A.forEach(r=>{const c=el('div',{cls:'card fm-r'},el('p',{cls:'fm-who'},el('b',{text:nameOf(r)}),el('small',{text:(r.inst&&!$('#fmAnon').checked?r.inst+' · ':'')+hm(r.t)+(r.type==='fin'?' · terminé':' · en cours')})));const dl=el('dl',{});Object.keys(r.data||{}).forEach(k=>dl.append(el('dt',{text:k}),el('dd',{text:String(r.data[k])})));const pj=el('button',{type:'button',cls:'fm-pj',text:'Projeter en grand'});pj.addEventListener('click',()=>proj(A,A.indexOf(r)));c.append(dl,pj);Ls.append(c);});}
 const pjBox=el('div',{id:'pjBox',hidden:'',role:'dialog','aria-modal':'true','aria-label':'Réponse projetée'},el('div',{cls:'pj-top'},el('span',{id:'pjAct'}),el('span',{cls:'fm-sp'}),el('button',{type:'button',id:'pjPrev',text:'Précédente'}),el('span',{id:'pjN'}),el('button',{type:'button',id:'pjNext',text:'Suivante'}),el('button',{type:'button',id:'pjX',cls:'pri',text:'Fermer'})),el('div',{cls:'pj-body'},el('h2',{id:'pjWho'}),el('dl',{id:'pjDl'})));document.body.append(pjBox);let PJ={A:[],i:0};
-function proj(A,i){PJ={A,i};const r=A[i];if(!r)return;clearInterval(FM.timer);pjBox.hidden=false;document.body.classList.add('id-on');$('#pjAct').textContent=ACT[r.act]?ACT[r.act][0]+' · '+ACT[r.act][1]:'';$('#pjWho').textContent=nameOf(r)+(r.inst&&!$('#fmAnon').checked?' · '+r.inst:'');$('#pjN').textContent=(i+1)+' sur '+A.length;$('#pjPrev').disabled=i===0;$('#pjNext').disabled=i>=A.length-1;const dl=$('#pjDl');dl.textContent='';Object.keys(r.data||{}).forEach(k=>dl.append(el('dt',{text:k}),el('dd',{text:String(r.data[k])})));pjBox.scrollTop=0;}
+const FREE=/^(Recommandation \d|Lundi|Mardi|Mercredi|Jeudi|Vendredi|Description du compte|Lien unique|Le fait|La signification|L'impact|Titre pour le site|Accroche|Information clé|Détail|Appel à l'action|Message court|Visuel|Réponse au commentaire 3|Note · |Pourquoi|Consigne|Réponse testée)/;
+const tone=v=>/\(juste\)|^Trouvé$|^Erreur trouvée$|^Oui$/.test(v)?'g':(/\(faux\)|à revoir|^Touché à tort$|^Non$/.test(v)?'r':'n');
+function trends(box,A){const N=A.length,keys=[];A.forEach(r=>Object.keys(r.data||{}).forEach(k=>{if(!keys.includes(k))keys.push(k);}));let shown=0;const libres=[];
+ keys.forEach(k=>{const vs=A.map(r=>(r.data||{})[k]).filter(Boolean).map(String);if(!vs.length)return;const c={};vs.forEach(v=>{c[v]=(c[v]||0)+1;});const ds=Object.keys(c).sort((x,y)=>c[y]-c[x]);const long=Math.max.apply(null,ds.map(d=>d.length));
+  const cat=!FREE.test(k)&&long<=90&&ds.length<=10;if(!cat){libres.push(k+' ('+vs.length+')');return;}shown++;const g=el('div',{cls:'tr-q'},el('p',{cls:'tr-k'},el('b',{text:k}),el('small',{text:vs.length+' sur '+N+(N>1?' participants':' participant')})));
+  ds.forEach(d=>{g.append(el('div',{cls:'tr-r'},el('span',{cls:'tr-v',text:d}),el('div',{cls:'tr-b'},el('i',{cls:tone(d),style:'width:'+(c[d]/N*100)+'%'})),el('b',{text:c[d]+' · '+Math.round(c[d]/N*100)+' %'})));});box.append(g);});
+ if(libres.length)box.append(el('p',{cls:'mut tr-l',text:(shown?'Réponses rédigées, à lire ci-dessous : ':'Cette activité ne produit que des réponses rédigées, à lire ci-dessous : ')+libres.join(', ')+'.'}));}
+function projT(A,a){PJ={A:[],i:0};clearInterval(FM.timer);pjBox.hidden=false;document.body.classList.add('id-on');pjBox.classList.add('tr');$('#pjAct').textContent=ACT[a]?ACT[a][0]+' · '+ACT[a][1]:'';$('#pjWho').textContent='Tendances de la salle · '+A.length+(A.length>1?' participants':' participant');$('#pjN').textContent='';$('#pjPrev').disabled=true;$('#pjNext').disabled=true;const dl=$('#pjDl');dl.textContent='';trends(dl,A);pjBox.scrollTop=0;}
+function proj(A,i){pjBox.classList.remove('tr');PJ={A,i};const r=A[i];if(!r)return;clearInterval(FM.timer);pjBox.hidden=false;document.body.classList.add('id-on');$('#pjAct').textContent=ACT[r.act]?ACT[r.act][0]+' · '+ACT[r.act][1]:'';$('#pjWho').textContent=nameOf(r)+(r.inst&&!$('#fmAnon').checked?' · '+r.inst:'');$('#pjN').textContent=(i+1)+' sur '+A.length;$('#pjPrev').disabled=i===0;$('#pjNext').disabled=i>=A.length-1;const dl=$('#pjDl');dl.textContent='';Object.keys(r.data||{}).forEach(k=>dl.append(el('dt',{text:k}),el('dd',{text:String(r.data[k])})));pjBox.scrollTop=0;}
 function projOff(){pjBox.hidden=true;document.body.classList.remove('id-on');fmView();}
 $('#pjX').addEventListener('click',projOff);$('#pjPrev').addEventListener('click',()=>proj(PJ.A,PJ.i-1));$('#pjNext').addEventListener('click',()=>proj(PJ.A,PJ.i+1));
 addEventListener('keydown',e=>{if(pjBox.hidden)return;if(e.key==='Escape')projOff();else if(e.key==='ArrowRight'&&PJ.i<PJ.A.length-1)proj(PJ.A,PJ.i+1);else if(e.key==='ArrowLeft'&&PJ.i>0)proj(PJ.A,PJ.i-1);});
