@@ -140,6 +140,13 @@ window.ATELIER_API=window.ATELIER_API||"https://script.google.com/macros/s/AKfyc
 #v-tableau #tLive .coll-n{font-size:clamp(4rem,14vw,10rem)}
 @media (prefers-reduced-motion:reduce){.kd-b i,.gt{transition:none}}
 </style>
+<style id="ui14">
+#pjBox.tr .vbig{max-width:900px;margin:18px auto 0;text-align:left}#pjBox.tr .vbig .vb{grid-template-columns:64px 1fr auto;gap:18px;margin:16px 0}#pjBox.tr .vbig .vb b{width:64px;height:64px;font-size:2rem;border-radius:14px}#pjBox.tr .vbig .vb .vt{height:44px;border-radius:12px}#pjBox.tr .vbig .vb span{font-size:clamp(1.3rem,2.4vw,2.2rem);min-width:170px}#pjBox.tr .vbig p.mut{font-size:1.2rem;text-align:center}
+.pv-rev{display:block;margin:0 auto 10px;min-height:52px;border-radius:999px;padding:8px 26px;background:var(--or);border-color:var(--or);color:#111;font-weight:800;font-size:1.05rem}
+#tLiveProj{display:block;margin:0 auto 14px;min-height:44px;border-radius:999px;padding:6px 18px}
+#fmV .fm-trh h3{margin:0}
+#pjBox .coll.big.pv .coll-n{font-size:clamp(3rem,7vw,5.2rem)}#pjBox .coll.big.pv .coll-l{margin-bottom:8px}#pjBox.tr .vbig .vb{margin:10px 0}#pjBox.tr .vbig{margin-top:8px}
+</style>
 </head>
 <body>
 <style>
@@ -1214,6 +1221,16 @@ function drawC(){const box=$('#fmC');if(!box)return;const R=ranks();box.textCont
 {const rev=el('button',{type:'button',id:'tLiveRev',cls:'pri',text:'Révéler la répartition'}),cnt=el('p',{id:'tLiveN',cls:'coll-n'}),lab=el('p',{id:'tLiveL',cls:'coll-l'});$('#tLiveBars').before(cnt,lab,rev);LIVE.rev=false;
  const ld=liveDraw;liveDraw=function(){const v=VOTES.find(x=>x[0]===$('#tLiveQ').value)||VOTES[0];const c=LIVE.votes[v[0]]||{};const n=[...v[2]].reduce((s,k)=>s+(c[k]||0),0);cnt.textContent=String(n);lab.textContent=n>1?'votes reçus':'vote reçu';rev.textContent=LIVE.rev?'Masquer la répartition':'Révéler la répartition';$('#tLiveBars').hidden=!LIVE.rev;if(LIVE.rev)ld();};
  rev.addEventListener('click',()=>{LIVE.rev=!LIVE.rev;liveDraw();});$('#tLiveQ').addEventListener('change',()=>{LIVE.rev=false;liveDraw();});liveDraw();}
+
+// ---- projection en grand des votes, mise à jour en direct
+let PV={timer:0,rev:false,act:''};
+function projV(act){const v=VOTES.find(x=>x[0]===act)||VOTES[0];PV.act=v[0];PV.rev=false;clearInterval(PV.timer);
+ const n=el('p',{cls:'coll-n'}),l=el('p',{cls:'coll-l'}),bars=el('div',{cls:'vbig',hidden:''}),rev=gbtn('Révéler la répartition',()=>{PV.rev=!PV.rev;draw();},'pri pv-rev'),wrap=el('div',{cls:'coll big pv'},n,l,rev,bars);let last={};
+ const draw=()=>{const c=last[v[0]]||{};const t=[...v[2]].reduce((a,k)=>a+(c[k]||0),0);n.textContent=String(t);l.textContent=t>1?'votes reçus':'vote reçu';rev.textContent=PV.rev?'Masquer la répartition':'Révéler la répartition';bars.hidden=!PV.rev;if(PV.rev)vbars(bars,c,v[2]);};
+ const load=()=>{if(pjBox.hidden||PV.act!==v[0]){clearInterval(PV.timer);return;}fetch(API+'?action=votes&_='+Date.now()).then(r=>r.json()).then(j=>{if(j&&j.ok){last=j.votes||{};draw();}}).catch(()=>{});};
+ projX('Vote en direct',v[1],wrap);last=(FM.votes&&Object.keys(FM.votes).length?FM.votes:LIVE.votes)||{};draw();load();PV.timer=setInterval(load,4000);}
+{const fd2=fmDraw;fmDraw=function(){fd2();$$('#fmV .card').forEach((c,i)=>{const v=VOTES[i];if(!v||c.querySelector('.pv-btn'))return;const h=c.querySelector('h3');const row=el('div',{cls:'fm-trh'});h.replaceWith(row);row.append(h,el('span',{cls:'fm-sp'}),gbtn('Projeter en grand',()=>projV(v[0]),'pv-btn'));});};
+ const b=gbtn('Projeter en grand',()=>projV($('#tLiveQ').value),'pv-btn');b.id='tLiveProj';$('#tLiveRev').after(b);}
 </script>
 </body>
 </html>
