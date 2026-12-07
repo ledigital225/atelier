@@ -24,6 +24,25 @@ body.dlg-on{overflow:hidden}
 #week .day.just{outline:3px solid var(--or,#F07C00);outline-offset:3px;border-radius:14px;transition:outline-color .3s}
 .tchk-h{margin:6px 0 4px;font-size:.8rem;color:var(--mut,#6B6B6B)}
 </style>
+<style id="ui8">
+.tourbtn{background:var(--tint);border-color:var(--or);color:var(--ord);font-weight:700;display:inline-flex;align-items:center;gap:8px}
+.tourbtn::before{content:"";width:0;height:0;border-left:9px solid currentColor;border-top:6px solid transparent;border-bottom:6px solid transparent}
+#v-sanaboro .demo-row,#v-quipublie .demo-row,#v-mesure .demo-row,#v-consigne .demo-row{margin:10px 0 14px}
+#tour{position:fixed;inset:0;z-index:10000}
+#tour .t-spot{position:fixed;border-radius:12px;box-shadow:0 0 0 200vmax rgba(0,0,0,.66);outline:3px solid var(--or);outline-offset:0;pointer-events:none;transition:top .25s,left .25s,width .25s,height .25s,opacity .2s}
+#tour .t-tip{position:fixed;left:50%;transform:translateX(-50%);width:min(480px,calc(100vw - 20px));background:var(--bg);color:var(--ink);border-radius:16px;padding:14px 16px 12px;box-shadow:0 14px 44px rgba(0,0,0,.45);border-top:4px solid var(--or)}
+#tour .t-tip[data-pos=bottom]{bottom:12px}#tour .t-tip[data-pos=top]{top:12px}#tour .t-tip[data-pos=mid]{top:50%;transform:translate(-50%,-50%)}
+#tour .t-n{display:block;color:var(--ord);font-weight:700;font-size:.78rem;margin-bottom:4px}
+#tour .t-t{display:block;font-size:1.08rem;line-height:1.25}
+#tour .t-x{margin:6px 0 12px;font-size:.95rem;line-height:1.45}
+#tour .t-act{display:flex;gap:8px;align-items:center}#tour .t-sp{flex:1}
+#tour .t-act button{min-height:44px;padding:8px 14px;border-radius:999px}
+#tour .t-quit{background:none;border-color:transparent;color:var(--grey);padding-left:4px}
+#tour .t-next{background:var(--or);border-color:var(--or);color:#111;font-weight:700}
+#tour .t-prev:disabled{opacity:.35}
+body.touring dialog.fb{top:12px;transform:translateX(-50%);max-height:calc(100vh - 250px);box-shadow:0 20px 60px rgba(0,0,0,.35)}
+@media (prefers-reduced-motion:reduce){#tour .t-spot{transition:none}}
+</style>
 </head>
 <body>
 <style>
@@ -79,6 +98,7 @@ header b{font-size:1rem}header a{color:#111;font-weight:700;text-decoration:none
 <section id="v-sanaboro" hidden>
 <p class="tag">Atelier 1 · toute la salle · 5 minutes</p><h1>Le diagnostic de Sanaboro</h1>
 <p class="mut">Vous êtes consultants. Naviguez sur le site de la mairie comme un habitant et touchez chaque détail qui pose problème : sept indices du dossier y sont cachés. Puis votez avec la salle sur chaque question de la grille.</p>
+<div class="demo-row"><button type="button" class="tourbtn" data-tour="sanaboro">Visite guidée</button></div>
 <div class="audit" aria-live="polite"><div class="audit-h"><b>Rapport d'audit</b><span id="sanScore">0 indice trouvé sur 7</span></div><div class="audit-bar"><i id="sanBar"></i></div><ul id="sanFound"></ul></div>
 <div class="browser"><div class="bchrome"><span class="dots" aria-hidden="true"></span><span class="url">ville-sanaboro.example</span></div>
 <div class="site">
@@ -194,6 +214,7 @@ header b{font-size:1rem}header a{color:#111;font-weight:700;text-decoration:none
 <section id="v-mesure" hidden>
 <p class="tag">Cas pratique · en binôme · 10 minutes</p><h1>Maison Kalao : deux campagnes</h1>
 <p class="mut">Maison Kalao est une marque fictive de cosmétiques. Objectif des deux campagnes : faire lire la fiche du nouveau savon. Lisez le tableau de bord, calculez les deux taux de clic, puis décidez.</p>
+<div class="demo-row"><button type="button" class="tourbtn" data-tour="mesure">Visite guidée</button></div>
 <div class="app"><div class="appchrome" data-tab="stats" data-ws="Maison Kalao"></div><div class="appbody">
 <div class="st-h"><div><b>Campagnes « Nouveau savon »</b><small>Objectif déclaré : faire lire la fiche produit</small></div><div class="legend"><span class="la">Campagne A</span><span class="lb2">Campagne B</span></div></div>
 <div class="kpis" id="kpis"></div>
@@ -224,6 +245,7 @@ header b{font-size:1rem}header a{color:#111;font-weight:700;text-decoration:none
 <section id="v-consigne" hidden>
 <p class="tag">Atelier 5 · en binôme · 14 minutes</p><h1>Écrivez, testez, vérifiez</h1>
 <p class="mut">Source unique : le communiqué fictif de la Ville de Sanaboro. Jamais de document non public dans un outil grand public.</p>
+<div class="demo-row"><button type="button" class="tourbtn" data-tour="consigne">Visite guidée</button></div>
 <div class="app ai"><div class="aibar"><span class="aidot"></span><b>Assistant IA</b><small>Environnement de démonstration</small></div><div class="appbody">
 <h3>1 · Écrivez votre consigne en cinq blocs</h3>
 <div class="blocks"><label for="i1"><span>1</span>Rôle</label><input id="i1" value="Tu es chargé de communication d'une mairie.">
@@ -249,6 +271,7 @@ header b{font-size:1rem}header a{color:#111;font-weight:700;text-decoration:none
 <section id="v-quipublie" hidden>
 <p class="tag">Quiz · par groupe, puis toute la salle · 9 minutes</p><h1>Qui publie : le Ministère ou le Ministre ?</h1>
 <p class="mut">Par groupe, sur un seul téléphone. Six situations, exemples fictifs : pour chacune, touchez le compte qui doit publier en premier : la carte ira se ranger sur le bon compte.</p>
+<div class="demo-row"><button type="button" class="tourbtn" data-tour="quipublie">Visite guidée</button></div>
 <div class="trihead"><b id="triScore">0 situation classée sur 6</b><button id="triReset">Recommencer</button></div>
 <div id="tri"></div>
 <div class="accts"><div><b>Page du Ministère</b><small>Faits, chiffres, documents</small><ul id="acc0"></ul></div><div><b>Compte du Ministre</b><small>« Je », vision, rencontres</small><ul id="acc1"></ul></div><div><b>Hors des deux comptes</b><small>Ce qui relève d'un autre mandat</small><ul id="acc2"></ul></div></div>
@@ -633,10 +656,10 @@ function week(){const w=$('#week');w.textContent='';DAYS.forEach((dy,i)=>{const 
 function chips(){const c=$('#plC');c.textContent='';CHAN.forEach(x=>{const b=el('button',{type:'button',cls:planSel.has(x)?'sel':'',text:x});b.addEventListener('click',()=>{planSel.has(x)?planSel.delete(x):planSel.add(x);chips();});c.append(b);});}
 function tlive(){const k=tchk($('#plT').value);['#tc1','#tc2','#tc3'].forEach((s,i)=>$(s).classList.toggle('ok',k[i]));}
 function openPlan(i){planI=i;const P=PLAN[i]||{t:'',c:[],r:'',p:''};$('#planDay').textContent='Planifier la publication du '+DAYS[i][0].toLowerCase();$('#planRdv').textContent='Rendez-vous : '+DAYS[i][1]+(DAYS[i][2]?' · Agenda : '+DAYS[i][2]:'');$('#plT').value=P.t;$('#plR').value=P.r;$('#plP').value=P.p;planSel=new Set(P.c);chips();tlive();$('#plErr').hidden=true;dlgOpen($('#planDlg'));try{$('#plT').focus();}catch(e){}}
-function dlgOpen(d){try{if(d.open)return;d.showModal();}catch(e){d.setAttribute('open','');d.classList.add('fb');document.body.classList.add('dlg-on');}}
+function dlgOpen(d){try{if(d.open)return;if(window.__fb)throw 0;d.showModal();}catch(e){d.setAttribute('open','');d.classList.add('fb');document.body.classList.add('dlg-on');}}
 function dlgClose(d){try{if(typeof d.close==='function'&&d.open&&!d.classList.contains('fb'))d.close();}catch(e){}d.removeAttribute('open');d.classList.remove('fb');document.body.classList.remove('dlg-on');}
 $('#plT').addEventListener('input',tlive);
-$('#plX').addEventListener('click',()=>dlgClose($('#planDlg')));$('#planDlg').addEventListener('click',e=>{if(e.target===e.currentTarget)dlgClose(e.currentTarget);});
+$('#plX').addEventListener('click',()=>dlgClose($('#planDlg')));$('#planDlg').addEventListener('click',e=>{if(e.target===e.currentTarget&&!TR)dlgClose(e.currentTarget);});
 function planSave(e){if(e)e.preventDefault();const t=$('#plT').value.trim();if(!t){$('#plErr').hidden=false;try{$('#plT').focus();}catch(x){}return;}const i=planI;PLAN[i]={t,c:[...planSel],r:$('#plR').value.trim(),p:$('#plP').value.trim()};dlgClose($('#planDlg'));week();toast('Publication planifiée pour '+DAYS[i][0].toLowerCase());const c=$('#week').children[i];if(c){c.classList.add('just');try{c.scrollIntoView({behavior:'smooth',block:'center'});}catch(x){c.scrollIntoView();}setTimeout(()=>c.classList.remove('just'),1800);}}
 $('#planForm').addEventListener('submit',planSave);$('#plT').addEventListener('input',()=>{$('#plErr').hidden=true;});
 DEMO.forEach((D,i)=>$('#semTab').append(el('tr',{},el('td',{text:DAYS[i][0]}),el('td',{style:'text-align:left',text:D[0]}),el('td',{text:D[1].join(', ')}),el('td',{text:D[2]}))));
@@ -753,7 +776,7 @@ $$('main>section>.tag').forEach(t=>{const sec=t.parentElement,id=sec.id.slice(2)
  if(a||id==='quiz'){const hero=el('div',{cls:'ahero'},el('p',{cls:'crumb'}));t.replaceWith(hero);hero.append(h1,m);
   let p=hero.nextElementSibling;if(!(p&&p.matches('p.mut'))){p=null;if(MISSION[id]){p=el('p',{text:MISSION[id]});hero.after(p);}}if(p){const b=el('div',{cls:'brief'},el('b',{text:'Votre mission'}));p.replaceWith(b);p.className='';b.append(p);}
   const hs=id==='sanaboro'?[]:[...sec.querySelectorAll(':scope>h2, :scope .appbody h3')];if(hs.length>1){const nav=el('nav',{cls:'steps','aria-label':'Étapes de l\'activité'});hs.forEach((h,i)=>{h.id=id+'-e'+(i+1);const lab=h.textContent.replace(/^\d+\s·\s/,'');const lk=el('a',{href:'#',text:(i+1)+'. '+(lab.length>26?lab.slice(0,25)+'…':lab)});lk.addEventListener('click',e=>{e.preventDefault();h.scrollIntoView({behavior:'smooth',block:'start'});});nav.append(lk);});(sec.querySelector('.brief')||hero).after(nav);
-   if('IntersectionObserver' in window){const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){const k=hs.indexOf(e.target);[...nav.children].forEach((c,j)=>c.classList.toggle('cur',j===k));nav.children[k].scrollIntoView({block:'nearest',inline:'center'});}}),{rootMargin:'-120px 0px -65% 0px'});hs.forEach(h=>io.observe(h));}}
+   if('IntersectionObserver' in window){const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){const k=hs.indexOf(e.target);[...nav.children].forEach((c,j)=>c.classList.toggle('cur',j===k));{const c=nav.children[k];if(c&&nav.scrollWidth>nav.clientWidth)nav.scrollLeft=c.offsetLeft-(nav.clientWidth-c.offsetWidth)/2;}}}),{rootMargin:'-120px 0px -65% 0px'});hs.forEach(h=>io.observe(h));}}
   sec.append(el('div',{cls:'finish'},el('p',{}),el('button',{cls:'btn pri',text:'Marquer comme terminée'})));
  }else t.replaceWith(m);});
 function toast(t){const x=el('div',{cls:'toast',role:'status',text:t});document.body.append(x);setTimeout(()=>x.remove(),2200);}
@@ -791,6 +814,106 @@ function zero(){Object.keys(votes).forEach(k=>votes[k]=0);$('#tAns').textContent
 $('#tReset').addEventListener('click',zero);$('#tQ').addEventListener('change',zero);
 $('#tShow').addEventListener('click',()=>{const v=$('#tQ').value;$('#tAns').textContent=v===''?'Choisissez une situation pour afficher sa réponse.':'Réponse : '+O3[SIT[v][2]]+'. '+SIT[v][3];});
 bars();
+
+// ---- visites guidées
+let TR=null;
+const tourEl=el('div',{id:'tour',hidden:''},el('div',{cls:'t-spot'}),el('div',{cls:'t-tip',role:'dialog','aria-live':'polite','aria-label':'Visite guidée'},el('small',{cls:'t-n'}),el('b',{cls:'t-t'}),el('p',{cls:'t-x'}),el('div',{cls:'t-act'},el('button',{cls:'t-quit',type:'button',text:'Quitter'}),el('span',{cls:'t-sp'}),el('button',{cls:'t-prev',type:'button',text:'Précédent'}),el('button',{cls:'t-next pri',type:'button',text:'Suivant'}))));
+document.body.append(tourEl);
+function tTarget(){const s=TR.steps[TR.i];if(!s.sel)return null;const e=typeof s.sel==='function'?s.sel():document.querySelector(s.sel);if(!e)return null;const r=e.getBoundingClientRect();return (r.width||r.height)?e:null;}
+function tPlace(){if(!TR)return;const e=tTarget(),sp=tourEl.querySelector('.t-spot'),tip=tourEl.querySelector('.t-tip');if(!e){sp.style.opacity='0';tip.dataset.pos='mid';return;}
+ const r=e.getBoundingClientRect(),p=6,top=Math.max(4,r.top-p),left=Math.max(4,r.left-p),bot=Math.min(innerHeight-4,r.bottom+p),rig=Math.min(innerWidth-4,r.right+p);
+ let pos=(top+bot)/2>innerHeight*0.55?'top':'bottom',b2=bot,t2=top;const th=tip.offsetHeight+24;if(bot-top>innerHeight-th-20){pos='bottom';b2=Math.min(bot,innerHeight-th);}else if(pos==='bottom'&&bot>innerHeight-th){pos='top';}
+ if(pos==='top'&&t2<th){if(bot-th>40)t2=Math.max(t2,th);}
+ tip.dataset.pos=pos;sp.style.opacity='1';sp.style.top=t2+'px';sp.style.left=left+'px';sp.style.width=Math.max(0,rig-left)+'px';sp.style.height=Math.max(0,b2-t2)+'px';}
+function tType(f,txt,after){clearInterval(TR.timer);f.value='';let k=0;TR.timer=setInterval(()=>{k+=1;f.value=txt.slice(0,k);if(after)after();if(k>=txt.length)clearInterval(TR.timer);},38);}
+function tShow(){clearInterval(TR.timer);const s=TR.steps[TR.i],n=TR.steps.length;if(s.on)s.on();
+ const e=tTarget();if(e){if(e.closest('dialog')){try{e.scrollIntoView({block:'center'});}catch(x){e.scrollIntoView();}}else{window.scrollTo(0,Math.max(0,(window.pageYOffset||0)+e.getBoundingClientRect().top-96));}}
+ tourEl.querySelector('.t-n').textContent='Visite guidée · étape '+(TR.i+1)+' sur '+n;tourEl.querySelector('.t-t').textContent=s.t;tourEl.querySelector('.t-x').textContent=s.x;
+ tourEl.querySelector('.t-prev').disabled=TR.i===0;tourEl.querySelector('.t-next').textContent=TR.i===n-1?'Terminer : à vous':'Suivant';tPlace();setTimeout(tPlace,80);}
+function tStart(name){const T=TOURS[name];if(!T||TR)return;TR={steps:T.steps,end:T.end,i:0,timer:0};document.documentElement.style.scrollBehavior='auto';document.body.classList.add('touring');tourEl.hidden=false;if(T.start)T.start();TR.tick=setInterval(tPlace,200);tShow();try{tourEl.querySelector('.t-next').focus({preventScroll:true});}catch(x){}}
+function tEnd(done){if(!TR)return;clearInterval(TR.timer);clearInterval(TR.tick);const e=TR.end;TR=null;tourEl.hidden=true;document.body.classList.remove('touring');document.documentElement.style.scrollBehavior='';if(e)e();toast(done?'Visite terminée : à vous de jouer':'Visite fermée : vous pouvez la relancer à tout moment');}
+tourEl.querySelector('.t-next').addEventListener('click',()=>{if(TR.i>=TR.steps.length-1){tEnd(true);return;}TR.i++;tShow();});
+tourEl.querySelector('.t-prev').addEventListener('click',()=>{if(TR.i>0){TR.i--;tShow();}});
+tourEl.querySelector('.t-quit').addEventListener('click',()=>tEnd(false));
+addEventListener('keydown',e=>{if(!TR)return;if(e.key==='Escape')tEnd(false);else if(e.key==='ArrowRight')tourEl.querySelector('.t-next').click();else if(e.key==='ArrowLeft')tourEl.querySelector('.t-prev').click();});
+addEventListener('hashchange',()=>tEnd(false));addEventListener('resize',tPlace);
+
+// état du formulaire du planificateur pendant la visite
+const T_PL='Journée de l\'arbre : 500 plants distribués samedi';
+function tPlan(k,type){const d=$('#planDlg');if(!d.hasAttribute('open')){window.__fb=true;openPlan(0);window.__fb=false;try{document.activeElement.blur();}catch(x){}}
+ $('#planDay').textContent='Visite guidée : un exemple hors agenda';$('#planRdv').textContent='Rien de ce que vous voyez ici ne sera enregistré.';$('#plErr').hidden=true;
+ if(type){tType($('#plT'),T_PL,tlive);}else{$('#plT').value=k>=1?T_PL:'';tlive();}
+ planSel=new Set(k>=2?['Facebook','Site']:[]);chips();$('#plR').value=k>=3?'Les écoles':'';$('#plP').value=k>=4?'/environnement':'';}
+function tPlanOff(){dlgClose($('#planDlg'));}
+// commentaire d'exemple de la messagerie
+function tCom(k){let c=$('#comList .demo');if(!c){const mk=arr=>{const b=el('div',{cls:'seg2'});arr.forEach(t=>b.append(el('button',{text:t,type:'button',disabled:''})));return b;};
+  c=el('div',{cls:'com demo new'},el('div',{cls:'cm'},el('span',{cls:'cav',style:'background:#555',text:'EX'}),el('div',{cls:'bub'},el('b',{text:'Commentaire d\'exemple'}),el('p',{cls:'qt',text:'À quelle heure ouvre le marché le dimanche ?'}),el('small',{text:'Visite guidée'})),el('span',{cls:'state',text:'Exemple'})),el('div',{cls:'mod'},el('div',{cls:'lb',text:'Étiquette'}),mk(['Vert','Orange','Rouge']),el('div',{cls:'lb',text:'Réflexe'}),mk(CH),el('div',{cls:'fb'})));$('#comList').prepend(c);}
+ const g=c.querySelectorAll('.seg2'),fb=c.querySelector('.fb');g[0].children[1].classList.toggle('sel',k>=1);g[1].children[0].classList.toggle('sel',k>=2);fb.textContent='';if(k>=2)fb.append(el('span',{cls:'good',text:'Oui. '}),'Une question : orange, et l\'on répond avec l\'information exacte.');}
+let tMine=null;
+function tAcc(txt){tType($('#pA'),txt,pub);}
+const TOURS={
+ semaine:{steps:[
+  {sel:'#v-semaine .agenda',t:'L\'agenda de la mairie',x:'Voici les événements de la semaine prochaine à Sanaboro. Ce sont vos sujets : votre mission est d\'en tirer une publication par jour.'},
+  {sel:()=>$('#week').children[0],t:'Un jour, un rendez-vous',x:'Chaque jour porte un rendez-vous éditorial, par exemple « le chiffre ou le fait de la semaine ». Le bouton « + Planifier » ouvre la fiche de la publication.',on:tPlanOff},
+  {sel:'#plT',t:'1 · Le titre',x:'Voici un exemple hors agenda, pour ne pas faire l\'exercice à votre place. Un bon titre annonce le sujet, le fait, et donne un chiffre ou une date.',on:()=>tPlan(0,true)},
+  {sel:'#planDlg .tchk',t:'Trois repères pour le titre',x:'Ils passent au vert pendant que vous écrivez : sujet annoncé, chiffre ou date, moins de 70 caractères. Ce sont des conseils, pas des blocages.',on:()=>tPlan(1)},
+  {sel:'#plC',t:'2 · Le canal',x:'Où cette publication sera-t-elle diffusée ? Vous pouvez choisir plusieurs canaux : ici, Facebook et le site.',on:()=>tPlan(2)},
+  {sel:'#plR',t:'3 · Le relais',x:'Qui partagera la publication pour lui donner de la portée ? Ici, les écoles, puisque le sujet les concerne.',on:()=>tPlan(3)},
+  {sel:'#plP',t:'4 · La page du site',x:'Chaque publication renvoie vers une page du site de la ville : c\'est là que se trouve l\'information complète.',on:()=>tPlan(4)},
+  {sel:'#plOk',t:'5 · Planifier',x:'Ce bouton enregistre la publication : elle apparaît alors dans la semaine, et vous pouvez la modifier en la touchant. L\'exemple de la visite, lui, ne sera pas enregistré.',on:()=>tPlan(4)},
+  {sel:'#v-semaine .profile',t:'La description et le lien unique',x:'Sous le calendrier, rédigez la description du compte en 160 caractères et le lien unique affiché sur tous les comptes. L\'aperçu se met à jour pendant la saisie.',on:tPlanOff},
+  {sel:'#v-semaine .plan-top',t:'À vous',x:'Planifiez les cinq jours à partir de l\'agenda. Le compteur suit votre avancée. « Voir une version possible » s\'ouvre après trois publications planifiées.',on:tPlanOff}],
+  end:()=>{tPlanOff();week();}},
+ publication:{start:()=>{tMine=$('#pA').value;},steps:[
+  {sel:'#v-publication details.srcdoc',t:'Le communiqué, votre seule source',x:'Tout part de ce texte officiel de la Ville de Sanaboro. Vous pouvez l\'ouvrir et le refermer à tout moment pendant l\'exercice.',on:()=>{$('#v-publication details.srcdoc').open=true;}},
+  {sel:'#q1',t:'1 · Trois questions avant d\'écrire',x:'Le fait, sa signification, son impact. Répondez en une ligne à chacune : ces réponses sont la matière de votre publication.',on:()=>{$('#v-publication details.srcdoc').open=false;}},
+  {sel:'#pT',t:'2 · Le titre pour le site',x:'La version destinée au site de la ville commence par un titre qui dit le fait.'},
+  {sel:'#pA',t:'L\'accroche, version 1',x:'Premier exemple : l\'institution parle d\'elle-même, comme dans le communiqué. Le lecteur ne sait pas encore en quoi cela le concerne.',on:()=>tAcc('La Ville de Sanaboro informe les populations que…')},
+  {sel:'#pA',t:'L\'accroche, version 2',x:'Second exemple : on s\'adresse au lecteur et à son besoin. Comparez les deux : c\'est ce déplacement que l\'atelier vous demande.',on:()=>tAcc('Commerçants, cherchez-vous une place au nouveau marché ?')},
+  {sel:'#pB',t:'Les trois autres temps',x:'Après l\'accroche : l\'information clé avec sa source, un détail en deux lignes, puis l\'appel à l\'action avec un seul lien vers le site.'},
+  {sel:'#v-publication .phone',t:'L\'aperçu en direct',x:'Votre publication se compose ici comme sur un téléphone, à chaque caractère saisi. Sur petit écran, le bouton « Voir l\'aperçu » vous y amène.'},
+  {sel:'#v-publication .precheck',t:'Les contrôles avant de publier',x:'L\'outil vérifie trois points : les chiffres sont ceux du communiqué, l\'accroche se lit avant « Voir plus », et il y a un lien vers le site.'},
+  {sel:'#pubGo',t:'Publier, en démonstration',x:'Rien n\'est envoyé : votre publication est simplement gardée pour l\'atelier suivant. « Voir une version possible » s\'ouvre une fois votre titre et votre accroche rédigés.'},
+  {sel:'#pA',t:'À vous',x:'Le champ vous est rendu tel que vous l\'aviez laissé. Écrivez votre propre accroche.',on:()=>{clearInterval(TR.timer);$('#pA').value=tMine||'';pub();}}],
+  end:()=>{$('#pA').value=tMine||'';pub();}},
+ commentaires:{steps:[
+  {sel:'#v-commentaires .post.ctx',t:'Votre publication est en ligne',x:'C\'est l\'annonce du marché, celle de l\'atelier 3. Les commentaires des habitants arrivent dessous.'},
+  {sel:()=>$('#comList .demo'),t:'Un commentaire d\'exemple',x:'Il ne fait pas partie de l\'exercice et disparaîtra à la fin de la visite. Pour chaque commentaire, vous prenez deux décisions.',on:()=>tCom(0)},
+  {sel:()=>$('#comList .demo .seg2'),t:'1 · L\'étiquette',x:'Vert : tout va bien. Orange : une réponse est attendue, question ou critique. Rouge : un risque pour l\'institution. Ici, une question : orange.',on:()=>tCom(1)},
+  {sel:()=>$('#comList .demo').querySelectorAll('.seg2')[1],t:'2 · Le réflexe',x:'Répondre, remercier, masquer ou alerter. Ici, on répond avec l\'information exacte. L\'outil vous dit aussitôt si le choix est le bon, et pourquoi.',on:()=>tCom(2)},
+  {sel:'#comScore',t:'Le compteur',x:'Il suit les commentaires bien traités. Vous pouvez changer d\'avis autant de fois que nécessaire.',on:()=>tCom(2)},
+  {sel:'#v-commentaires .later',t:'Une heure plus tard…',x:'Quand les trois commentaires sont traités, un quatrième arrive seul : la situation change. Vous rédigez alors la note d\'alerte en trois lignes : quoi, ampleur, proposition.'},
+  {sel:()=>$('#comList .com:not(.demo)'),t:'À vous',x:'Commencez par le premier commentaire : une étiquette, puis un réflexe.',on:()=>{const c=$('#comList .demo');if(c)c.remove();}}],
+  end:()=>{const c=$('#comList .demo');if(c)c.remove();}},
+ sanaboro:{steps:[
+  {sel:'#v-sanaboro .browser',t:'Le site de la mairie',x:'Un site municipal fictif, tel qu\'un habitant le voit. Vous êtes consultants : votre regard doit être celui d\'un visiteur exigeant.'},
+  {sel:'#sanNav',t:'Parcourez toutes les pages',x:'Le menu fonctionne comme sur un vrai site. Les indices sont répartis sur plusieurs pages : ne restez pas sur l\'accueil.'},
+  {sel:'#v-sanaboro .site',t:'Touchez ce qui vous arrête',x:'Quand un détail vous paraît nuire à la crédibilité ou à l\'utilité du site, touchez-le. S\'il s\'agit d\'un indice, il est relevé et expliqué.'},
+  {sel:'#v-sanaboro .audit',t:'Votre rapport d\'audit',x:'Chaque indice trouvé s\'ajoute ici. Il y en a sept.'},
+  {sel:'#sanRep',t:'La grille du consultant',x:'Ce bouton ouvre le dossier complet : huit questions à trancher, point fort ou point à corriger, puis vos trois recommandations au maire.'}]},
+ quipublie:{steps:[
+  {sel:'#tri .tcard',t:'Six situations',x:'Pour chacune, touchez le compte qui doit publier : le Ministère, le Ministre, ou ni l\'un ni l\'autre. En cas d\'erreur, un indice vous aide à reprendre.'},
+  {sel:'#v-quipublie .accts',t:'Les trois colonnes',x:'Chaque situation bien classée vient se ranger sous le bon compte : vous voyez la règle de partage se dessiner.'},
+  {sel:'#v-quipublie .trihead',t:'Le compteur',x:'Il suit votre avancée. « Recommencer » remet le tri à zéro.'},
+  {sel:'#v-quipublie .pick',t:'Un seul vote, tous ensemble',x:'Quand les groupes ont fini, la salle vote une seule fois, sur la situation qui a fait débat. Choisissez votre carton ici et montrez votre écran.'}]},
+ mesure:{steps:[
+  {sel:'#kpis',t:'Les chiffres des deux campagnes',x:'Maison Kalao, marque fictive, a mené deux campagnes. Objectif : faire lire la fiche produit. Regardez les chiffres avant de calculer.'},
+  {sel:'#v-mesure .calc .out',t:'La formule',x:'Taux de clic = clics vers le site ÷ personnes touchées × 100. C\'est l\'indicateur qui correspond à l\'objectif.'},
+  {sel:'#kA',t:'1 · Votre calcul',x:'Saisissez le taux de clic de la campagne A, puis celui de la campagne B, en pourcentage. Une calculatrice de téléphone suffit.'},
+  {sel:'#kGo',t:'Vérifier',x:'L\'outil compare vos résultats aux bons taux et vous dit lequel reprendre.'},
+  {t:'2 · Décider',x:'Une fois les taux vérifiés, l\'outil vous demande quelle campagne a réussi, et pourquoi. La campagne la plus vue n\'est pas forcément celle qui atteint l\'objectif.'}]},
+ consigne:{steps:[
+  {sel:'#v-consigne .blocks',t:'Une consigne en cinq blocs',x:'Rôle, source, tâche, format, garde-fous. Les blocs sont préremplis : modifiez-les. La source est le communiqué de Sanaboro, et rien d\'autre.'},
+  {sel:'#i5',t:'Les garde-fous',x:'C\'est le bloc qui protège l\'institution : on y interdit à l\'assistant d\'ajouter un chiffre ou une citation absents de la source.'},
+  {sel:'#iPrompt',t:'Votre consigne s\'assemble',x:'Les cinq blocs se réunissent ici en un seul message, prêt à être envoyé à un assistant.'},
+  {sel:'#v-consigne .chat-act',t:'Testez-la',x:'Copiez la consigne dans l\'assistant IA de votre téléphone, ou chargez la réponse d\'exemple de la plateforme si vous n\'en avez pas.'},
+  {sel:'#iAns',t:'Collez la réponse',x:'La réponse de l\'assistant se colle ici. La réponse d\'exemple contient volontairement des erreurs.'},
+  {sel:'#iChk',t:'Vérifiez chaque chiffre',x:'L\'outil compare chaque nombre de la réponse au communiqué et signale en rouge ceux qui n\'y figurent pas. Les noms et les citations restent à vérifier par vous.'},
+  {sel:'#v-consigne .card.chk',t:'La validation humaine',x:'Dernière étape : un texte préparé avec l\'aide d\'une IA est relu, vérifié et validé par une personne, qui en reste responsable.'}]}
+};
+// boutons : les trois démonstrations deviennent des visites, et chaque activité a la sienne
+[['#semDemo','semaine'],['#pubDemo','publication'],['#comDemo','commentaires']].forEach(([s,n])=>{const b=$(s),nb=b.cloneNode(false);nb.textContent='Visite guidée';nb.classList.add('tourbtn');nb.disabled=false;b.replaceWith(nb);nb.addEventListener('click',()=>tStart(n));});
+$$('button[data-tour]').forEach(b=>b.addEventListener('click',()=>tStart(b.dataset.tour)));
 </script>
 </body>
 </html>
