@@ -959,7 +959,7 @@ const API=String(window.ATELIER_API||'').trim();
 let ME=LS.get('atelier-qui'),ME_ID='';let FILE=LS.get('atelier-file')||[];const SENT={};
 const isStaff=()=>/^#(formateur|tableau)$/.test(location.hash);
 function flush(){if(!API||!FILE.length||flush.busy)return;flush.busy=true;const lot=FILE.slice(0,20);
- fetch(API,{method:'POST',headers:{'Content-Type':'text/plain;charset=utf-8'},body:JSON.stringify({events:lot})}).then(r=>r.json()).then(j=>{if(j&&j.ok){FILE=FILE.slice(lot.length);LS.set('atelier-file',FILE);}}).catch(()=>{}).then(()=>{flush.busy=false;if(FILE.length)setTimeout(flush,FILE.length>=20?300:6000);});}
+ fetch(API,{method:'POST',headers:{'Content-Type':'text/plain;charset=utf-8'},body:JSON.stringify({events:lot})}).then(r=>r.json()).then(j=>{if(j&&j.ok){FILE=FILE.slice(lot.length);LS.set('atelier-file',FILE);return true;}return false;}).catch(()=>false).then(ok=>{flush.busy=false;if(FILE.length)setTimeout(flush,ok?250:6000);});}
 function emit(type,act,data,resume){if(!API||!ME)return;FILE.push({type,act,data,resume:String(resume||'').slice(0,500),qui:ME});if(FILE.length>200)FILE=FILE.slice(-200);LS.set('atelier-file',FILE);flush();}
 addEventListener('online',flush);setInterval(flush,15000);
 const val=s=>{const e=$(s);return e?String(e.value||'').trim():'';},txt=s=>{const e=$(s);return e?e.textContent.trim():'';};
