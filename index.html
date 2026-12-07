@@ -43,6 +43,45 @@ body.dlg-on{overflow:hidden}
 body.touring dialog.fb{top:12px;transform:translateX(-50%);max-height:calc(100vh - 250px);box-shadow:0 20px 60px rgba(0,0,0,.35)}
 @media (prefers-reduced-motion:reduce){#tour .t-spot{transition:none}}
 </style>
+<style id="ui9">
+header.bar{min-width:0}header.bar .brand{flex:0 1 auto;min-width:0}header.bar .brand>span:last-child{min-width:0}header.bar .brand b{overflow:hidden;text-overflow:ellipsis}
+header.bar .prog{flex:0 1 auto;min-width:0}header.bar .burger{flex:none}
+@media (max-width:400px){header.bar{gap:8px;padding-left:10px;padding-right:10px}header.bar .prog .pbar{display:none}header.bar #progTxt{white-space:nowrap;font-size:.8rem}}
+@media (max-width:340px){header.bar .prog{display:none}}
+#tdb{width:100%;table-layout:fixed}#tdb th:nth-child(2),#tdb td:nth-child(2){width:31%}#tdb th:nth-child(n+3),#tdb td:nth-child(n+3){width:13%}#tdb input{padding-left:2px!important;padding-right:2px!important}#tdb input{width:100%!important;min-width:0!important}#tdb td,#tdb th{overflow-wrap:break-word;hyphens:auto;-webkit-hyphens:auto;font-size:.82rem;padding-left:3px;padding-right:3px}
+.steps a{min-height:44px;display:inline-flex;align-items:center;padding:6px 14px}
+#quizAll a{display:inline-flex;align-items:center;min-height:44px;padding:6px 14px;border:1.5px solid var(--line);border-radius:999px;font-weight:700;text-decoration:none;color:var(--ink)}
+body .appbar .demo{font-size:.78rem}body .state{font-size:.78rem}body .s-hero .kick,body .msg small{font-size:.75rem}
+#pfLink{display:inline-block;padding:6px 0}
+</style>
+<style id="ui10">
+#idBox{position:fixed;inset:0;z-index:10050;background:rgba(17,17,17,.72);display:flex;align-items:flex-start;justify-content:center;overflow:auto;padding:16px}
+#idBox[hidden]{display:none!important}
+#idForm{background:var(--bg);color:var(--ink);border-radius:18px;padding:22px 20px 18px;width:min(460px,100%);margin:auto;border-top:5px solid var(--or);box-shadow:0 20px 60px rgba(0,0,0,.4)}
+#idForm h2{margin:.1em 0 .3em;font-size:1.3rem;line-height:1.2}#idForm .id-k{margin:0;color:var(--ord);font-weight:700;font-size:.8rem}
+#idForm label{display:block;font-weight:700;margin:12px 0 4px}#idForm input{width:100%;min-height:46px;padding:10px 12px;border:1.5px solid var(--line);border-radius:10px;background:var(--bg)}
+#idForm button{width:100%;min-height:48px;margin-top:16px;border-radius:999px;background:var(--or);border-color:var(--or);color:#111;font-weight:700}
+#idForm .id-info{margin:14px 0 0;font-size:.78rem;line-height:1.45;color:var(--grey)}
+body.id-on{overflow:hidden}
+.vb{display:grid;grid-template-columns:34px 1fr auto;gap:10px;align-items:center;margin:8px 0}.vb b{display:grid;place-items:center;width:34px;height:34px;border-radius:8px;color:#fff}
+.vb .vt{height:22px;background:var(--paper);border-radius:6px;overflow:hidden}.vb .vt i{display:block;height:100%;transition:width .4s}.vb span{font-weight:700;min-width:74px;text-align:right;font-variant-numeric:tabular-nums}
+.fm-top{display:flex;flex-wrap:wrap;gap:8px 12px;align-items:center;margin:10px 0}.fm-sp{flex:1}.fm-anon{display:inline-flex;gap:6px;align-items:center;font-size:.9rem}
+.fm-tabs{display:flex;gap:6px;margin:6px 0 14px;border-bottom:1.5px solid var(--line)}.fm-tabs button{border:0;background:none;border-radius:0;padding:10px 14px;font-weight:700;color:var(--grey);border-bottom:3px solid transparent;min-height:44px}.fm-tabs button.sel{color:var(--ink);border-bottom-color:var(--or)}
+.fm-t{width:100%;border-collapse:collapse}.fm-t th,.fm-t td{text-align:left;padding:8px 6px;border-bottom:1px solid var(--line);font-size:.9rem;vertical-align:top}.fm-t th{font-size:.78rem;color:var(--grey)}
+#fmP{overflow-x:auto}#fmAct,#tLiveQ{width:100%;min-height:44px;margin:4px 0 12px}
+.fm-r{margin:10px 0}.fm-who{display:flex;flex-wrap:wrap;gap:4px 10px;align-items:baseline;margin:0 0 8px}.fm-who small{color:var(--grey)}
+.fm-r dl{margin:0;display:grid;grid-template-columns:minmax(110px,30%) 1fr;gap:6px 12px}.fm-r dt{font-size:.8rem;font-weight:700;color:var(--ord)}.fm-r dd{margin:0;white-space:pre-wrap;overflow-wrap:anywhere}
+@media (max-width:520px){.fm-r dl{grid-template-columns:1fr}.fm-r dd{margin-bottom:6px}}
+#whoTag{font-size:.82rem;margin-top:8px}
+a[href="#formateur"]{margin-right:14px}
+</style>
+<script>
+/* ====== RÉGLAGE DE LA COLLECTE ======
+   Collez entre les guillemets l'adresse de l'application web de votre Google Sheet
+   (elle commence par https://script.google.com/macros/s/ et finit par /exec).
+   Laissée vide, la plateforme fonctionne comme avant, sans rien transmettre. */
+window.ATELIER_API=window.ATELIER_API||"https://script.google.com/macros/s/AKfycbwM8C0IWc85w3-Pe1kg5lnik5OzFXprWhz50-DJLKGOuT-UP5437Q38MrVwyOP_Tts_/exec";
+</script>
 </head>
 <body>
 <style>
@@ -65,7 +104,7 @@ header b{font-size:1rem}header a{color:#111;font-weight:700;text-decoration:none
 <p class="eyebrow">Atelier de la Direction de la Communication et des Relations Publiques</p>
 <h1>La communication publique à l'ère du numérique</h1>
 <p class="lead">Le parcours pratique de la formation : huit modules, dix activités à réaliser sur votre téléphone, avec correction et corrigé commenté.</p>
-<ul class="facts"><li><b>6</b> axes d'intervention</li><li><b>10</b> activités</li><li><b>100</b> minutes de pratique</li></ul>
+<ul class="facts"><li><b>6</b> axes d'intervention</li><li><b>10</b> activités</li><li><b>102</b> minutes de pratique</li></ul>
 <div class="hero-cta"><a class="btn pri" id="resume" href="#test">Commencer le parcours</a><span id="heroProg"></span></div>
 </div><div class="hero-img" aria-hidden="true"></div></div>
 <div id="doneBanner" class="donebanner" hidden><b>Parcours terminé.</b> Vous avez réalisé les dix activités. Retrouvez vos six verbes : relier, distinguer, simplifier, écouter, mesurer, vérifier.</div>
@@ -482,7 +521,7 @@ main>section h2,.appbody h3{scroll-margin-top:120px}
 .toast{position:fixed;left:50%;bottom:90px;transform:translateX(-50%);background:#151515;color:#fff;border-radius:999px;padding:10px 18px;font-size:.9rem;font-weight:700;z-index:60;box-shadow:var(--sh)}
 </style>
 <style id="ui4">
-/* Interfaces d'outils : un site municipal, puis « Pilote », un outil de gestion des réseaux fictif (planificateur, composeur, messagerie, statistiques), et un assistant IA de démonstration. */
+/* Interfaces d'outils : un site municipal, puis « Console », un outil de gestion des réseaux fictif (planificateur, composeur, messagerie, statistiques), et un assistant IA de démonstration. */
 h3{font-size:1rem;letter-spacing:-.01em;margin:1.4em 0 .5em}
 /* ---- cadre de l'outil */
 .app{border:1px solid var(--line);border-radius:18px;overflow:hidden;background:var(--bg);box-shadow:var(--sh);margin:6px 0 10px}
@@ -769,7 +808,7 @@ function paint(cur){
  // progression
  const n=DONE.length,t=ORDER.length;$('#progBar').style.width=(n/t*100)+'%';$('#progTxt').textContent=n+' sur '+t;
  const nx=ORDER.find(a=>!DONE.includes(a));const r=$('#resume');if(nx){r.href='#'+nx;r.textContent=n?'Reprendre : '+ACT[nx][1]:'Commencer le parcours';}else{r.href='#test';r.textContent='Revoir le parcours';}
- $('#heroProg').textContent=n?n+' activité'+(n>1?'s':'')+' terminée'+(n>1?'s':'')+' sur '+t:'Environ 100 minutes, à votre rythme ou avec la salle';$('#doneBanner').hidden=n<t;}
+ $('#heroProg').textContent=n?n+' activité'+(n>1?'s':'')+' terminée'+(n>1?'s':'')+' sur '+t:'Environ 102 minutes, à votre rythme ou avec la salle';$('#doneBanner').hidden=n<t;}
 // en-tête immersif, mission, à retenir, étapes, validation
 $$('main>section>.tag').forEach(t=>{const sec=t.parentElement,id=sec.id.slice(2);const parts=t.textContent.split(' · ');const m=el('div',{cls:'meta'},el('span',{cls:'kind',text:parts[0]}));parts.slice(1).forEach(x=>m.append(el('span',{cls:'chip',text:x.charAt(0).toUpperCase()+x.slice(1)})));
  const h1=sec.querySelector('h1');const a=ACT[id];
@@ -794,9 +833,9 @@ function shell(h){setTimeout(pvj,50);const isAct=h in ACT;document.body.dataset.
  const pv=$('#pgPrev');pv.href='#'+(ORDER[i-1]||'accueil');pv.textContent=ORDER[i-1]?'Précédent':'Parcours';const dn=$('#pgDone');dn.textContent=ORDER[i+1]?(done?'Activité suivante':'Terminer et continuer'):(done?'Retour au parcours':'Terminer le parcours');dn.onclick=()=>complete(h,true);}
 $('#burger').addEventListener('click',()=>{const o=$('#side').classList.toggle('open');$('#scrim').hidden=!o;$('#burger').setAttribute('aria-expanded',o);});
 $('#scrim').addEventListener('click',()=>{$('#side').classList.remove('open');$('#scrim').hidden=true;});
-// ---- outil de démonstration « Pilote » : barre et onglets communs
+// ---- outil de démonstration « Console » : barre et onglets communs
 const TABS=[['plan','Planificateur','semaine'],['compose','Créer','publication'],['inbox','Messagerie','commentaires'],['stats','Statistiques','mesure']];
-$$('.appchrome').forEach(c=>{const nav=el('nav',{cls:'apptabs','aria-label':'Modules de l\'outil'});TABS.forEach(t=>nav.append(el('a',{href:'#'+t[2],cls:t[0]===c.dataset.tab?'cur':'',text:t[1]})));c.append(el('div',{cls:'appbar'},el('span',{cls:'applogo','aria-hidden':'true'}),el('b',{text:'Pilote'}),el('span',{cls:'ws',text:c.dataset.ws}),el('span',{cls:'demo',text:'Démonstration'})),nav);});
+$$('.appchrome').forEach(c=>{const nav=el('nav',{cls:'apptabs','aria-label':'Modules de l\'outil'});TABS.forEach(t=>nav.append(el('a',{href:'#'+t[2],cls:t[0]===c.dataset.tab?'cur':'',text:t[1]})));c.append(el('div',{cls:'appbar'},el('span',{cls:'applogo','aria-hidden':'true'}),el('b',{text:'Console'}),el('span',{cls:'ws',text:c.dataset.ws}),el('span',{cls:'demo',text:'Démonstration'})),nav);});
 // ---- carton de vote
 const COL={A:'#F07D00',B:'#4A4A4A',C:'#2E7D32',D:'#C62828'};
 $$('[data-carton]').forEach(pk=>{const big=pk.nextElementSibling;[...pk.dataset.carton].forEach(k=>{const b=el('button',{text:k});b.addEventListener('click',()=>{big.textContent=k;big.style.background=COL[k];big.style.color='#fff';if(pk.dataset.res)tsRes(k);});pk.append(b);});});
@@ -914,6 +953,96 @@ const TOURS={
 // boutons : les trois démonstrations deviennent des visites, et chaque activité a la sienne
 [['#semDemo','semaine'],['#pubDemo','publication'],['#comDemo','commentaires']].forEach(([s,n])=>{const b=$(s),nb=b.cloneNode(false);nb.textContent='Visite guidée';nb.classList.add('tourbtn');nb.disabled=false;b.replaceWith(nb);nb.addEventListener('click',()=>tStart(n));});
 $$('button[data-tour]').forEach(b=>b.addEventListener('click',()=>tStart(b.dataset.tour)));
+
+// ---- collecte : identité du participant, envoi des votes et des réponses, espace formateur
+const API=String(window.ATELIER_API||'').trim();
+let ME=LS.get('atelier-qui'),ME_ID='';let FILE=LS.get('atelier-file')||[];const SENT={};
+const isStaff=()=>/^#(formateur|tableau)$/.test(location.hash);
+function flush(){if(!API||!FILE.length||flush.busy)return;flush.busy=true;const lot=FILE.slice(0,20);
+ fetch(API,{method:'POST',headers:{'Content-Type':'text/plain;charset=utf-8'},body:JSON.stringify({events:lot})}).then(r=>r.json()).then(j=>{if(j&&j.ok){FILE=FILE.slice(lot.length);LS.set('atelier-file',FILE);}}).catch(()=>{}).then(()=>{flush.busy=false;if(FILE.length)setTimeout(flush,FILE.length>=20?300:6000);});}
+function emit(type,act,data,resume){if(!API||!ME)return;FILE.push({type,act,data,resume:String(resume||'').slice(0,500),qui:ME});if(FILE.length>200)FILE=FILE.slice(-200);LS.set('atelier-file',FILE);flush();}
+addEventListener('online',flush);setInterval(flush,15000);
+const val=s=>{const e=$(s);return e?String(e.value||'').trim():'';},txt=s=>{const e=$(s);return e?e.textContent.trim():'';};
+const SNAP={
+ quiz1:()=>({'Score':txt('#quizScore')}),
+ quiz3:()=>({'Erreurs trouvées':txt('#errScore')}),
+ sanaboro:()=>({'Indices':txt('#sanScore'),'Grille':txt('#sanGridN'),'Recommandation 1':val('#r1'),'Recommandation 2':val('#r2'),'Recommandation 3':val('#r3')}),
+ semaine:()=>{const o={};DAYS.forEach((d,i)=>{const P=PLAN[i];if(P)o[d[0]]=P.t+(P.c.length?' ['+P.c.join(', ')+']':'')+(P.r?' · relais : '+P.r:'')+(P.p?' · '+P.p:'');});o['Description du compte']=val('#sDesc');o['Lien unique']=val('#sLien');return o;},
+ quipublie:()=>({'Tri':txt('#triScore')==='0 situation classée sur 6'?'':txt('#triScore')}),
+ publication:()=>({'Le fait':val('#q1'),'La signification':val('#q2'),'L\'impact':val('#q3'),'Titre pour le site':val('#pT'),'Accroche':val('#pA'),'Information clé':val('#pB'),'Détail':val('#pC'),'Appel à l\'action':val('#pD'),'Message court':val('#pX'),'Visuel':val('#pV')}),
+ commentaires:()=>({'Commentaires traités':/^0 /.test(txt('#comScore'))?'':txt('#comScore'),'Réponse au commentaire 3':val('#comRep'),'Note · quoi':val('#n1'),'Note · ampleur':val('#n3'),'Note · proposition':val('#n5')}),
+ mesure:()=>({'Taux de clic A':val('#kA'),'Taux de clic B':val('#kB'),'Décision':txt('#kDec .sel'),'Pourquoi':val('#kWhy')}),
+ consigne:()=>{const ch=[['#i1','#i1v'],['#i3','#i3v'],['#i4','#i4v'],['#i5','#i5v']].some(([s])=>{const e=$(s);return e&&e.value!==e.defaultValue;});return {'Consigne':ch||val('#iAns')?txt('#iPrompt'):'','Réponse testée':val('#iAns'),'Vérification':/^Chaque nombre/.test(txt('#iRes'))?'':txt('#iRes')};}
+};
+function snap(a,fin){if(!API||!ME||!SNAP[a])return;let d;try{d=SNAP[a]();}catch(e){return;}const o={};Object.keys(d).forEach(k=>{if(d[k])o[k]=String(d[k]).slice(0,1500);});const has=Object.keys(o).length>0;if(!has&&!fin)return;
+ const sig=JSON.stringify(o)+(fin?'|fin':'');if(SENT[a]===sig)return;if(!fin&&SENT[a]===JSON.stringify(o)+'|fin')return;SENT[a]=sig;
+ emit(fin?'fin':'reponse',a,o,Object.keys(o).map(k=>k+' : '+o[k]).join(' | '));}
+{const base=complete;complete=function(a,go){snap(a,true);base(a,go);};}
+let prevH=(location.hash||'#accueil').slice(1);addEventListener('hashchange',()=>{snap(prevH,false);prevH=(location.hash||'#accueil').slice(1);gate();});
+addEventListener('pagehide',()=>snap(prevH,false));
+// votes : cartons et décision du cas pratique
+document.addEventListener('click',e=>{const b=e.target.closest('.pick[data-carton] button');if(b){const a=(location.hash||'#accueil').slice(1);emit('vote',a,{v:b.textContent.trim()},'Vote : '+b.textContent.trim());return;}
+ const k=e.target.closest('#kDec button');if(k){const i=[...k.parentElement.children].indexOf(k);emit('vote','mesure',{v:'AB'[i]||'?'},'Vote : '+('AB'[i]||'?'));}});
+// identité
+const idBox=el('div',{id:'idBox',hidden:'',role:'dialog','aria-modal':'true','aria-labelledby':'idT'},el('form',{id:'idForm',novalidate:''},
+ el('p',{cls:'id-k',text:'Regard d\'expert · atelier pratique'}),el('h2',{id:'idT',text:'Avant de commencer, présentez-vous'}),
+ el('p',{cls:'mut',text:'Votre nom permet au formateur de retrouver vos réponses et de les commenter avec la salle.'}),
+ el('label',{for:'idN',text:'Nom'}),el('input',{id:'idN',autocomplete:'family-name',maxlength:'60'}),
+ el('label',{for:'idP',text:'Prénoms'}),el('input',{id:'idP',autocomplete:'given-name',maxlength:'80'}),
+ el('label',{for:'idI',text:'Institution ou direction (facultatif)'}),el('input',{id:'idI',autocomplete:'organization',maxlength:'100',placeholder:'Par exemple : DCRP'}),
+ el('p',{cls:'plerr',id:'idErr',hidden:'',role:'alert',text:'Indiquez votre nom et vos prénoms.'}),
+ el('button',{cls:'pri',id:'idOk',text:'Entrer dans l\'atelier'}),
+ el('p',{cls:'id-info',text:'Ces informations, vos votes et vos réponses aux exercices sont transmis au formateur et enregistrés dans un tableur qu\'il tient, pour l\'animation et le bilan de cet atelier. Les exercices portent sur des cas fictifs : n\'y saisissez aucune information confidentielle.'})));
+document.body.append(idBox);
+function gate(){const need=!!API&&!ME&&!isStaff();idBox.hidden=!need;document.body.classList.toggle('id-on',need);if(need){$('#idN').value=$('#idN').value||'';}}
+$('#idForm').addEventListener('submit',e=>{e.preventDefault();const n=val('#idN'),p=val('#idP');if(!n||!p){$('#idErr').hidden=false;return;}
+ ME={id:ME_ID||('p'+Date.now().toString(36)+Math.random().toString(36).slice(2,8)),nom:n,prenoms:p,inst:val('#idI')};LS.set('atelier-qui',ME);gate();whoTag();emit('arrivee','',{},'Arrivée');toast('Bienvenue, '+p);});
+function whoTag(){let t=$('#whoTag');if(!API)return;if(!t){t=el('p',{id:'whoTag',cls:'mut'});const f=$('#resetAll');if(f&&f.parentElement)f.parentElement.after(t);else $('main').append(t);}
+ t.textContent='';if(ME){const a=el('a',{href:'#',text:'Modifier'});a.addEventListener('click',e=>{e.preventDefault();$('#idN').value=ME.nom;$('#idP').value=ME.prenoms;$('#idI').value=ME.inst||'';ME_ID=ME.id;ME=null;gate();});t.append('Connecté : '+ME.prenoms+' '+ME.nom+(ME.inst?' ('+ME.inst+')':'')+' · ',a);}}
+// ---- espace formateur
+const VOTES=[['test','Brise-glace : de quelle publication vous souvenez-vous ?','ABCD'],['quipublie','Quiz « Qui publie ? » : la situation débattue','ABC'],['mesure','Cas pratique : quelle campagne a réussi ?','AB'],['carton','Carton libre','ABCD']];
+function vbars(box,counts,keys){box.textContent='';const tot=[...keys].reduce((s,k)=>s+((counts||{})[k]||0),0);[...keys].forEach(k=>{const n=(counts||{})[k]||0;box.append(el('div',{cls:'vb'},el('b',{text:k,style:'background:'+COL[k]}),el('div',{cls:'vt'},el('i',{style:'width:'+(tot?n/tot*100:0)+'%;background:'+COL[k]})),el('span',{text:n+(tot?' · '+Math.round(n/tot*100)+' %':'')})));});box.append(el('p',{cls:'mut',text:tot?tot+' vote'+(tot>1?'s':''):'Aucun vote pour l\'instant'}));}
+const fmSec=el('section',{id:'v-formateur',hidden:''},el('p',{cls:'tag',text:'Pour le formateur'}),el('h1',{text:'Espace formateur'}),
+ el('div',{id:'fmOff',cls:'card',hidden:''},el('p',{text:'La collecte n\'est pas encore reliée à un tableur. Tant qu\'elle ne l\'est pas, les votes et les réponses restent sur le téléphone de chaque participant.'})),
+ el('form',{id:'fmLogin',cls:'card',hidden:''},el('label',{for:'fmCode',text:'Code formateur'}),el('input',{id:'fmCode',type:'password',autocomplete:'off'}),el('p',{cls:'plerr',id:'fmErr',hidden:'',role:'alert'}),el('button',{cls:'pri',text:'Ouvrir l\'espace formateur',style:'margin-top:10px'})),
+ el('div',{id:'fmApp',hidden:''},
+  el('div',{cls:'fm-top'},el('b',{id:'fmStat',text:''}),el('span',{cls:'fm-sp'}),el('label',{cls:'fm-anon'},el('input',{type:'checkbox',id:'fmAnon'}),' Masquer les noms (projection)'),el('button',{id:'fmRef',type:'button',text:'Actualiser'}),el('button',{id:'fmOut',type:'button',text:'Fermer'})),
+  el('nav',{cls:'fm-tabs'},el('button',{type:'button','data-t':'p',cls:'sel',text:'Participants'}),el('button',{type:'button','data-t':'v',text:'Votes'}),el('button',{type:'button','data-t':'r',text:'Réponses'})),
+  el('div',{id:'fmP'}),el('div',{id:'fmV',hidden:''}),
+  el('div',{id:'fmR',hidden:''},el('label',{for:'fmAct',text:'Activité'}),el('select',{id:'fmAct'}),el('div',{id:'fmList'}))));
+$('main').append(fmSec);VIEWS.push('formateur');
+const liveBox=el('div',{id:'tLive',cls:'card',hidden:''},el('h2',{text:'Votes en direct'}),el('p',{cls:'mut',text:'Les votes saisis par les participants sur leur téléphone, sans aucun nom. Mise à jour toutes les cinq secondes.'}),el('label',{for:'tLiveQ',text:'Vote à afficher'}),el('select',{id:'tLiveQ'}),el('div',{id:'tLiveBars'}));
+{const t=$('#v-tableau');const ref=t.querySelector('label[for=tQ]');t.insertBefore(liveBox,ref);t.insertBefore(el('h2',{id:'tManT',text:'Saisie manuelle des cartons levés',hidden:''}),ref);}
+VOTES.forEach(v=>{$('#tLiveQ').append(el('option',{value:v[0],text:v[1]}));});
+['sanaboro','semaine','quipublie','publication','commentaires','mesure','consigne','quiz1','quiz3'].forEach(a=>$('#fmAct').append(el('option',{value:a,text:ACT[a][0]+' · '+ACT[a][1]})));
+let FM={code:'',rows:[],votes:{},timer:0},LIVE={votes:{},timer:0};
+try{FM.code=sessionStorage.getItem('atelier-code')||'';}catch(e){}
+const nameOf=r=>$('#fmAnon').checked?'Participant '+(FM.ids.indexOf(r.id)+1):((r.prenoms||'')+' '+(r.nom||'')).trim()||'Sans nom';
+const hm=t=>{const d=new Date(t);return String(d.getHours()).padStart(2,'0')+'h'+String(d.getMinutes()).padStart(2,'0');};
+function fmDraw(){const R=FM.rows;const P={};R.forEach(r=>{if(!r.id)return;const p=P[r.id]||(P[r.id]={id:r.id,nom:r.nom,prenoms:r.prenoms,inst:r.inst,fin:new Set(),last:0,lastAct:''});p.nom=r.nom;p.prenoms=r.prenoms;p.inst=r.inst;if(r.type==='fin')p.fin.add(r.act);if(r.t>=p.last){p.last=r.t;if(r.act)p.lastAct=r.act;}});
+ FM.ids=Object.keys(P);const L=Object.values(P).sort((a,b)=>String(a.nom).localeCompare(String(b.nom)));
+ $('#fmStat').textContent=L.length+' participant'+(L.length>1?'s':'')+' · mis à jour à '+hm(Date.now());
+ const tb=el('table',{cls:'fm-t'},el('tr',{},el('th',{text:'Participant'}),el('th',{text:'Institution ou direction'}),el('th',{text:'Activités terminées'}),el('th',{text:'Dernière activité'})));
+ L.forEach(p=>tb.append(el('tr',{},el('td',{text:nameOf(p)}),el('td',{text:p.inst||'–'}),el('td',{text:p.fin.size+' sur '+ORDER.length}),el('td',{text:(ACT[p.lastAct]?ACT[p.lastAct][1]:(p.lastAct==='carton'?'Carton libre':'Arrivée'))+' · '+hm(p.last)}))));
+ $('#fmP').textContent='';$('#fmP').append(L.length?tb:el('p',{cls:'mut',text:'Aucun participant pour l\'instant. Ils apparaîtront ici dès qu\'ils auront saisi leur nom.'}));
+ const V=$('#fmV');V.textContent='';VOTES.forEach(v=>{const box=el('div',{});const c=el('div',{cls:'card'},el('h3',{text:v[1]}),box);vbars(box,FM.votes[v[0]],v[2]);if(v[0]==='carton'){const rz=el('button',{type:'button',text:'Nouvelle question : remettre le carton libre à zéro'});rz.addEventListener('click',()=>{fetch(API,{method:'POST',headers:{'Content-Type':'text/plain;charset=utf-8'},body:JSON.stringify({code:FM.code,events:[{type:'reset',act:'carton',qui:{id:'formateur'}}]})}).then(()=>fmLoad()).catch(()=>toast('Connexion indisponible'));});c.append(rz);}V.append(c);});
+ const a=$('#fmAct').value,last={};R.forEach(r=>{if(r.act===a&&(r.type==='reponse'||r.type==='fin'))last[r.id]=r;});const Ls=$('#fmList');Ls.textContent='';const A=Object.values(last).sort((x,y)=>y.t-x.t);
+ Ls.append(el('p',{cls:'mut',text:A.length?A.length+' réponse'+(A.length>1?'s':'')+', la plus récente en premier':'Aucune réponse reçue pour cette activité.'}));
+ A.forEach(r=>{const c=el('div',{cls:'card fm-r'},el('p',{cls:'fm-who'},el('b',{text:nameOf(r)}),el('small',{text:(r.inst&&!$('#fmAnon').checked?r.inst+' · ':'')+hm(r.t)+(r.type==='fin'?' · terminé':' · en cours')})));const dl=el('dl',{});Object.keys(r.data||{}).forEach(k=>dl.append(el('dt',{text:k}),el('dd',{text:String(r.data[k])})));c.append(dl);Ls.append(c);});}
+function fmLoad(){if(!API||!FM.code)return Promise.resolve();return fetch(API+'?action=data&code='+encodeURIComponent(FM.code)+'&_='+Date.now()).then(r=>r.json()).then(j=>{if(!j.ok){FM.code='';try{sessionStorage.removeItem('atelier-code');}catch(e){}$('#fmErr').textContent='Code incorrect.';$('#fmErr').hidden=false;fmView();return;}FM.rows=j.rows||[];FM.votes=j.votes||{};try{sessionStorage.setItem('atelier-code',FM.code);}catch(e){}fmView();fmDraw();}).catch(()=>{$('#fmStat').textContent='Connexion indisponible : nouvelle tentative dans quelques secondes';});}
+function fmView(){const on=location.hash==='#formateur';$('#fmOff').hidden=!!API;$('#fmLogin').hidden=!API||!!FM.code;$('#fmApp').hidden=!API||!FM.code;clearInterval(FM.timer);if(on&&API&&FM.code)FM.timer=setInterval(fmLoad,8000);}
+$('#fmLogin').addEventListener('submit',e=>{e.preventDefault();$('#fmErr').hidden=true;FM.code=val('#fmCode');if(!FM.code)return;fmLoad();});
+$('#fmRef').addEventListener('click',fmLoad);$('#fmAnon').addEventListener('change',fmDraw);$('#fmAct').addEventListener('change',fmDraw);
+$('#fmOut').addEventListener('click',()=>{FM.code='';FM.rows=[];try{sessionStorage.removeItem('atelier-code');}catch(e){}$('#fmCode').value='';fmView();});
+$$('.fm-tabs button').forEach(b=>b.addEventListener('click',()=>{$$('.fm-tabs button').forEach(x=>x.classList.toggle('sel',x===b));$('#fmP').hidden=b.dataset.t!=='p';$('#fmV').hidden=b.dataset.t!=='v';$('#fmR').hidden=b.dataset.t!=='r';}));
+function liveLoad(){if(!API)return;fetch(API+'?action=votes&_='+Date.now()).then(r=>r.json()).then(j=>{if(j&&j.ok){LIVE.votes=j.votes||{};liveDraw();}}).catch(()=>{});}
+function liveDraw(){const v=VOTES.find(x=>x[0]===$('#tLiveQ').value)||VOTES[0];vbars($('#tLiveBars'),LIVE.votes[v[0]],v[2]);}
+$('#tLiveQ').addEventListener('change',liveDraw);
+function staff(){fmView();const onT=location.hash==='#tableau';$('#tLive').hidden=!API;$('#tManT').hidden=!API;clearInterval(LIVE.timer);if(onT&&API){liveLoad();LIVE.timer=setInterval(liveLoad,5000);}if(location.hash==='#formateur'&&API&&FM.code)fmLoad();}
+addEventListener('hashchange',staff);
+function fmLink(){const f=$('#resetAll');if(f&&!$('a[href="#formateur"]'))f.before(el('a',{href:'#formateur',text:'Espace formateur'}));}
+addEventListener('hashchange',()=>setTimeout(()=>{fmLink();whoTag();},60));
+route();gate();fmLink();whoTag();staff();flush();
 </script>
 </body>
 </html>
