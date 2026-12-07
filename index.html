@@ -22,6 +22,7 @@ dialog.fb{position:fixed;left:50%;top:50%;transform:translate(-50%,-50%);z-index
 body.dlg-on{overflow:hidden}
 .plerr{margin:10px 0 0;padding:8px 12px;border-radius:10px;background:#FDECEA;color:#B3261E;font-weight:600;font-size:.9rem}
 #week .day.just{outline:3px solid var(--or,#F07C00);outline-offset:3px;border-radius:14px;transition:outline-color .3s}
+.tchk-h{margin:6px 0 4px;font-size:.8rem;color:var(--mut,#6B6B6B)}
 </style>
 </head>
 <body>
@@ -123,7 +124,7 @@ header b{font-size:1rem}header a{color:#111;font-weight:700;text-decoration:none
 </div></div>
 <dialog id="planDlg"><form id="planForm" novalidate><h3 id="planDay">Planifier</h3><p class="mut" id="planRdv"></p>
 <label for="plT">Titre de la publication</label><input id="plT" autocomplete="off" placeholder="Sujet : fait, chiffre ou date">
-<div class="tchk"><span id="tc1">Sujet annoncé</span><span id="tc2">Chiffre ou date</span><span id="tc3">Moins de 70 caractères</span></div>
+<p class="tchk-h">Un bon titre coche ces trois repères. Ce sont des conseils : vous pouvez planifier sans les cocher tous.</p><div class="tchk"><span id="tc1">Sujet annoncé</span><span id="tc2">Chiffre ou date</span><span id="tc3">Moins de 70 caractères</span></div>
 <label>Canal</label><div class="chips" id="plC"></div>
 <label for="plR">Relais (qui partage ?)</label><input id="plR" autocomplete="off" placeholder="Par exemple : le maire, les associations">
 <label for="plP">Page du site vers laquelle on renvoie</label><input id="plP" autocomplete="off" placeholder="Par exemple : /marche">
@@ -518,7 +519,7 @@ h3{font-size:1rem;letter-spacing:-.01em;margin:1.4em 0 .5em}
 .slot.filled{border:1.5px solid var(--line);border-left:4px solid var(--or);text-align:left;padding:10px;display:flex;flex-direction:column;gap:6px;border-radius:var(--rs);min-height:0;font-weight:400}
 .slot.filled b{font-size:.9rem;line-height:1.25;color:var(--ink)}.slot.filled small{color:var(--grey);font-size:.74rem}
 .slot .ch{display:flex;flex-wrap:wrap;gap:4px}.slot .ch i{font-style:normal;font-size:.68rem;font-weight:700;background:var(--ink);color:var(--bg);border-radius:999px;padding:2px 7px}
-.slot .q{font-size:.7rem;font-weight:700;color:var(--ko)}.slot .q.ok{color:var(--ok)}
+.slot .q{font-size:.72rem;font-weight:700;color:#B25E00}.slot .q.ok{color:var(--ok)}
 .profile{display:grid;gap:14px;margin-top:16px;padding-top:16px;border-top:1px solid var(--line)}@media(min-width:760px){.profile{grid-template-columns:1fr 1fr}}
 .pf-prev{border:1px solid var(--line);border-radius:var(--r);overflow:hidden;align-self:start}.pf-cover{height:70px;background:linear-gradient(90deg,rgba(14,77,107,.75),rgba(14,77,107,.2)),var(--img-mairie) center/cover}
 .pf-row{display:flex;gap:10px;padding:0 12px 12px}.pf-row .av{width:52px;height:52px;border:3px solid var(--bg);margin-top:-22px;flex:none}.pf-row b{display:block;margin-top:6px}.pf-row small{display:block;color:var(--g1);font-size:.84rem;word-break:break-word}.pf-row a{color:var(--ord);font-size:.82rem;font-weight:700;word-break:break-all}
@@ -623,9 +624,10 @@ let gridN=0;['Le site renvoie-t-il vers tous les comptes officiels ?','Un seul c
 const DAYS=[['Lundi','Le chiffre ou le fait de la semaine','Conseil municipal'],['Mardi','L\'actualité',''],['Mercredi','La donnée d\'un partenaire','Vaccination'],['Jeudi','La vidéo courte','Inscriptions au marché'],['Vendredi','L\'annonce du week-end','Samedi : propreté']];
 const CHAN=['Facebook','Site','Instagram','Vidéo','LinkedIn'];const LS={get(k){try{return JSON.parse(localStorage.getItem(k)||'null');}catch(e){return null;}},set(k,v){try{localStorage.setItem(k,JSON.stringify(v));}catch(e){}}};const PLAN=LS.get('pilote-plan')||{};let planI=0,planSel=new Set();
 const DEMO=[['Budget 2027 : le conseil municipal vote ce soir',['Facebook','Site'],'Le maire','/budget'],['Budget voté : les trois priorités de l\'année',['Facebook'],'Les élus','/budget'],['Vaccination : douze centres ouverts dès aujourd\'hui',['Facebook','Vidéo'],'Centres de santé','/sante'],['Marché central : les inscriptions ouvrent ce matin',['Facebook','Site'],'Commerçants','/marche'],['Samedi, on nettoie ensemble : rendez-vous à 7 h',['Facebook','Instagram'],'Associations','/proprete']];
-const tchk=t=>[/[:,]/.test(t)&&t.trim().length>8,/\d/.test(t),t.trim().length>0&&t.length<=70];
+const tchk=t=>[t.trim().split(/\s+/).filter(w=>w.length>1).length>=3,/\d/.test(t),t.trim().length>0&&t.length<=70];
+const TIPS=['annoncez le sujet en quelques mots','ajoutez un chiffre ou une date','raccourcissez à 70 caractères'];const tip=k=>{const i=k.indexOf(false);return i<0?'Titre complet':'Conseil : '+TIPS[i];};
 function week(){const w=$('#week');w.textContent='';DAYS.forEach((dy,i)=>{const col=el('div',{cls:'day'},el('div',{cls:'day-h'},el('b',{text:dy[0]}),el('small',{text:dy[1]})));if(dy[2])col.append(el('span',{cls:'evt',text:dy[2]}));const P=PLAN[i];
-  if(P){const k=tchk(P.t);const c=el('button',{cls:'slot filled','aria-label':'Modifier la publication du '+dy[0]},el('b',{text:P.t}),el('span',{cls:'ch'},...P.c.map(x=>el('i',{text:x}))),el('small',{text:(P.r?'Relais : '+P.r:'Relais à désigner')+(P.p?' · '+P.p:'')}),el('span',{cls:'q '+(k.every(Boolean)?'ok':'')},k.every(Boolean)?'Titre complet':'Titre à préciser'));c.addEventListener('click',()=>openPlan(i));col.append(c);}
+  if(P){const k=tchk(P.t);const c=el('button',{cls:'slot filled','aria-label':'Modifier la publication du '+dy[0]},el('b',{text:P.t}),el('span',{cls:'ch'},...P.c.map(x=>el('i',{text:x}))),el('small',{text:(P.r?'Relais : '+P.r:'Relais à désigner')+(P.p?' · '+P.p:'')}),el('span',{cls:'q '+(k.every(Boolean)?'ok':'')},tip(k)));c.addEventListener('click',()=>openPlan(i));col.append(c);}
   else{const b=el('button',{cls:'slot',text:'+ Planifier'});b.addEventListener('click',()=>openPlan(i));col.append(b);}w.append(col);});
  LS.set('pilote-plan',PLAN);const n=Object.keys(PLAN).length;$('#planN').textContent=n+' publication'+(n>1?'s':'')+' planifiée'+(n>1?'s':'')+' sur 5';}
 function chips(){const c=$('#plC');c.textContent='';CHAN.forEach(x=>{const b=el('button',{type:'button',cls:planSel.has(x)?'sel':'',text:x});b.addEventListener('click',()=>{planSel.has(x)?planSel.delete(x):planSel.add(x);chips();});c.append(b);});}
