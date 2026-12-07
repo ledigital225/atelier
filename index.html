@@ -147,6 +147,11 @@ window.ATELIER_API=window.ATELIER_API||"https://script.google.com/macros/s/AKfyc
 #fmV .fm-trh h3{margin:0}
 #pjBox .coll.big.pv .coll-n{font-size:clamp(3rem,7vw,5.2rem)}#pjBox .coll.big.pv .coll-l{margin-bottom:8px}#pjBox.tr .vbig .vb{margin:10px 0}#pjBox.tr .vbig{margin-top:8px}
 </style>
+<style id="ui15">
+#tLiveStats{margin-top:10px;text-align:left}.st-node .tr-q:first-child{border-top:0}
+#pjBox.tr .vbig.st{max-width:1100px}#pjBox.tr .vbig.st .tr-q{padding:12px 0}
+#v-tableau [hidden]{display:none!important}
+</style>
 </head>
 <body>
 <style>
@@ -177,7 +182,7 @@ header b{font-size:1rem}header a{color:#111;font-weight:700;text-decoration:none
 <p class="mut">Les cas travaillés, la Ville de Sanaboro et la marque Maison Kalao, sont fictifs : ils ont été inventés pour s'exercer. Les photos sont des illustrations générées par IA.</p>
 <div class="mods" id="mods"></div>
 <h2 class="sec">Les outils de la salle</h2>
-<div class="tools"><a href="#carton"><b>Carton de vote</b><span>Affichez votre réponse en grand, puis levez votre téléphone.</span></a><a href="#tableau"><b>Tableau des votes</b><span>Pour le formateur : les totaux de la salle, à projeter.</span></a><a href="#quiz"><b>Les trois quiz</b><span>Pour s'entraîner seul, avec correction.</span></a></div>
+<div class="tools"><a href="#carton"><b>Carton de vote</b><span>Un vote libre, sur une question posée par le formateur.</span></a><a href="#tableau"><b>Tableau des votes</b><span>Pour le formateur : les totaux de la salle, à projeter.</span></a><a href="#quiz"><b>Les trois quiz</b><span>Pour s'entraîner seul, avec correction.</span></a></div>
 </section>
 
 <style>#tsCard{min-height:300px}.cbig{display:grid;place-items:center;min-height:38vh;border-radius:16px;font-size:8rem;font-weight:700;color:#111;background:var(--paper)}#tsCard .big{background:var(--or);color:#111;font-weight:700;font-size:2rem;border-radius:8px;padding:34px 10px;text-align:center;margin-top:14px}#tsLet{font-size:2.2rem;font-weight:700;color:var(--ord)}</style>
@@ -373,19 +378,18 @@ header b{font-size:1rem}header a{color:#111;font-weight:700;text-decoration:none
 </section>
 
 <section id="v-quipublie" hidden>
-<p class="tag">Quiz · individuel, puis vote de la salle · 9 minutes</p><h1>Qui publie : le Ministère ou le Ministre ?</h1>
+<p class="tag">Quiz · individuel · 9 minutes</p><h1>Qui publie : le Ministère ou le Ministre ?</h1>
 <p class="mut">Chacun sur son téléphone. Six situations, exemples fictifs, une à la fois : touchez le compte qui doit publier en premier. Une bonne réponse du premier coup rapporte le plus de points.</p>
 <div class="demo-row"><button type="button" class="tourbtn" data-tour="quipublie">Visite guidée</button></div>
 <div class="trihead"><b id="triScore">0 situation classée sur 6</b><button id="triReset">Recommencer</button></div>
 <div id="tri"></div>
 <div class="accts"><div><b>Page du Ministère</b><small>Faits, chiffres, documents</small><ul id="acc0"></ul></div><div><b>Compte du Ministre</b><small>« Je », vision, rencontres</small><ul id="acc1"></ul></div><div><b>Hors des deux comptes</b><small>Ce qui relève d'un autre mandat</small><ul id="acc2"></ul></div></div>
-<h2>Le vote collectif</h2><p class="mut">Un seul vote, sur la situation qui a fait le plus hésiter la salle. Quand le formateur la désigne, votez : <b>A</b>, le Ministère · <b>B</b>, le Ministre · <b>C</b>, ni l'un ni l'autre. Le résultat de la salle s'affiche ensuite.</p>
-<div class="pick" data-carton="ABC" style="grid-template-columns:repeat(3,1fr)"></div><div class="cbig">?</div>
+<h2>Les réponses de la salle</h2><p class="mut">Vos réponses sont transmises une à une. Le formateur affiche ensuite celles de la salle, situation par situation, sans aucun nom.</p>
 </section>
 
 <style>.cbig,#cartonBig{display:grid;place-items:center;min-height:50vh;border-radius:16px;font-size:9rem;font-weight:700;color:#111;background:var(--paper)}.cbig{margin-top:12px}.pick{display:grid;grid-template-columns:repeat(4,1fr);gap:8px}.pick button{font-size:1.4rem;font-weight:700;padding:14px 0}</style>
 <section id="v-carton" hidden>
-<p class="tag">Vote collectif</p><h1>Votre carton de vote</h1><p class="mut">Choisissez votre réponse, puis levez votre téléphone vers le formateur.</p>
+<p class="tag">Vote individuel</p><h1>Votre carton de vote</h1><p class="mut">Choisissez votre réponse : elle est transmise au formateur, et le résultat de la salle s'affiche sur son écran.</p>
 <p class="mut">Carton libre, pour toute question posée par le formateur.</p>
 <div class="pick" data-carton="ABCD"></div><div class="cbig">?</div>
 </section>
@@ -999,7 +1003,7 @@ const TOURS={
   {sel:'#tri .tcard',t:'Six situations',x:'Pour chacune, touchez le compte qui doit publier : le Ministère, le Ministre, ou ni l\'un ni l\'autre. En cas d\'erreur, un indice vous aide à reprendre.'},
   {sel:'#v-quipublie .accts',t:'Les trois colonnes',x:'Chaque situation bien classée vient se ranger sous le bon compte : vous voyez la règle de partage se dessiner.'},
   {sel:'#v-quipublie .trihead',t:'Le compteur',x:'Il suit votre avancée. « Recommencer » remet le tri à zéro.'},
-  {sel:'#v-quipublie .pick',t:'Un seul vote, tous ensemble',x:'Quand chacun a fini, la salle vote une seule fois, sur la situation qui a fait débat. Choisissez votre carton ici et montrez votre écran.'}]},
+  {sel:'#v-quipublie .trihead',t:'Vos réponses comptent une à une',x:'Chaque réponse est transmise au formateur. Après chaque situation, vous voyez la part de la salle qui a trouvé du premier coup.'}]},
  mesure:{steps:[
   {sel:'#kpis',t:'Les chiffres des deux campagnes',x:'Maison Kalao, marque fictive, a mené deux campagnes. Objectif : faire lire la fiche produit. Regardez les chiffres avant de calculer.'},
   {sel:'#v-mesure .calc .out',t:'La formule',x:'Taux de clic = clics vers le site ÷ personnes touchées × 100. C\'est l\'indicateur qui correspond à l\'objectif.'},
@@ -1073,7 +1077,7 @@ $('#idForm').addEventListener('submit',e=>{e.preventDefault();const n=val('#idN'
 function whoTag(){let t=$('#whoTag');if(!API)return;if(!t){t=el('p',{id:'whoTag',cls:'mut'});const f=$('#resetAll');if(f&&f.parentElement)f.parentElement.after(t);else $('main').append(t);}
  t.textContent='';if(ME){const a=el('a',{href:'#',text:'Modifier'});a.addEventListener('click',e=>{e.preventDefault();$('#idN').value=ME.nom;$('#idP').value=ME.prenoms;$('#idI').value=ME.inst||'';ME_ID=ME.id;ME=null;gate();});t.append('Connecté : '+ME.prenoms+' '+ME.nom+(ME.inst?' ('+ME.inst+')':'')+' · ',a);}}
 // ---- espace formateur
-const VOTES=[['test','Brise-glace : de quelle publication vous souvenez-vous ?','ABCD'],['quipublie','Quiz « Qui publie ? » : la situation débattue','ABC'],['mesure','Cas pratique : quelle campagne a réussi ?','AB'],['carton','Carton libre','ABCD']];
+const VOTES=[['test','Brise-glace : de quelle publication vous souvenez-vous ?','ABCD'],['mesure','Cas pratique : quelle campagne a réussi ?','AB'],['carton','Carton libre','ABCD']];
 function vbars(box,counts,keys){box.textContent='';const tot=[...keys].reduce((s,k)=>s+((counts||{})[k]||0),0);[...keys].forEach(k=>{const n=(counts||{})[k]||0;box.append(el('div',{cls:'vb'},el('b',{text:k,style:'background:'+COL[k]}),el('div',{cls:'vt'},el('i',{style:'width:'+(tot?n/tot*100:0)+'%;background:'+COL[k]})),el('span',{text:n+(tot?' · '+Math.round(n/tot*100)+' %':'')})));});box.append(el('p',{cls:'mut',text:tot?tot+' vote'+(tot>1?'s':''):'Aucun vote pour l\'instant'}));}
 const fmSec=el('section',{id:'v-formateur',hidden:''},el('p',{cls:'tag',text:'Pour le formateur'}),el('h1',{text:'Espace formateur'}),
  el('div',{id:'fmOff',cls:'card',hidden:''},el('p',{text:'La collecte n\'est pas encore reliée à un tableur. Tant qu\'elle ne l\'est pas, les votes et les réponses restent sur le téléphone de chaque participant.'})),
@@ -1231,6 +1235,27 @@ function projV(act){const v=VOTES.find(x=>x[0]===act)||VOTES[0];PV.act=v[0];PV.r
  projX('Vote en direct',v[1],wrap);last=(FM.votes&&Object.keys(FM.votes).length?FM.votes:LIVE.votes)||{};draw();load();PV.timer=setInterval(load,4000);}
 {const fd2=fmDraw;fmDraw=function(){fd2();$$('#fmV .card').forEach((c,i)=>{const v=VOTES[i];if(!v||c.querySelector('.pv-btn'))return;const h=c.querySelector('h3');const row=el('div',{cls:'fm-trh'});h.replaceWith(row);row.append(h,el('span',{cls:'fm-sp'}),gbtn('Projeter en grand',()=>projV(v[0]),'pv-btn'));});};
  const b=gbtn('Projeter en grand',()=>projV($('#tLiveQ').value),'pv-btn');b.id='tLiveProj';$('#tLiveRev').after(b);}
+
+// ---- écran de salle : réponses individuelles aux quiz, à côté des votes
+const QUIZV=[['quiz1','Quiz « À votre avis ? » : réponses de la salle'],['quipublie','Quiz « Qui publie ? » : réponses de la salle'],['quiz3','Quiz « Trouvez les erreurs » : réponses de la salle']];
+const SKIPK=/^(Score|Bilan|Réussite|Erreurs trouvées|Points)$/;
+function statsNode(j){const box=el('div',{cls:'st-node'});Object.keys(j.stats||{}).filter(k=>!SKIPK.test(k)).forEach(k=>{const c=j.stats[k],tot=Object.values(c).reduce((a,b)=>a+b,0);const g=el('div',{cls:'tr-q'},el('p',{cls:'tr-k'},el('b',{text:k}),el('small',{text:tot+' sur '+j.n+(j.n>1?' participants':' participant')})));
+  Object.keys(c).sort((x,y)=>c[y]-c[x]).forEach(v=>{g.append(el('div',{cls:'tr-r'},el('span',{cls:'tr-v',text:v.replace(/ \((juste|faux)\)$/,'')}),el('div',{cls:'tr-b'},el('i',{cls:tone(v)==='n'?(/ → /.test(v)?'r':'g'):tone(v),style:'width:'+(c[v]/j.n*100)+'%'})),el('b',{text:c[v]+' · '+Math.round(c[v]/j.n*100)+' %'})));});box.append(g);});
+ if(!box.children.length)box.append(el('p',{cls:'mut',text:'Aucune réponse pour l\'instant.'}));return box;}
+{QUIZV.forEach(q=>$('#tLiveQ').append(el('option',{value:'q:'+q[0],text:q[1]})));LIVE.stats={};const stBox=el('div',{id:'tLiveStats',hidden:''});$('#tLiveBars').after(stBox);
+ const isQ=()=>$('#tLiveQ').value.indexOf('q:')===0,qa=()=>$('#tLiveQ').value.slice(2);
+ const ld3=liveDraw;liveDraw=function(){if(!isQ()){stBox.hidden=true;ld3();return;}const j=LIVE.stats[qa()]||{n:0,stats:{}};$('#tLiveN').textContent=String(j.n);$('#tLiveL').textContent=j.n>1?'participants ont répondu':'participant a répondu';$('#tLiveRev').textContent=LIVE.rev?'Masquer les réponses':'Révéler les réponses';$('#tLiveBars').hidden=true;stBox.hidden=!LIVE.rev;if(LIVE.rev){stBox.textContent='';stBox.append(statsNode(j));}};
+ const ll=liveLoad;liveLoad=function(){if(!API)return;if(!isQ()){ll();return;}const a=qa();fetch(API+'?action=stats&act='+a+'&_='+Date.now()).then(r=>r.json()).then(j=>{if(j&&j.ok&&j.stats){LIVE.stats[a]=j;liveDraw();}else{$('#tLiveL').textContent='Mettez à jour le script du tableur (version 4) pour afficher les quiz';}}).catch(()=>{});};
+ $('#tLiveQ').addEventListener('change',()=>{LIVE.rev=false;liveDraw();liveLoad();});
+ const pv0=projV;projV=function(act){if(String(act).indexOf('q:')!==0){pv0(act);return;}const a=act.slice(2),q=QUIZV.find(x=>x[0]===a);PV.act=act;PV.rev=false;clearInterval(PV.timer);let last=LIVE.stats[a]||{n:0,stats:{}};
+  const n=el('p',{cls:'coll-n'}),l=el('p',{cls:'coll-l'}),body=el('div',{cls:'vbig st',hidden:''}),rev=gbtn('',()=>{PV.rev=!PV.rev;draw();},'pri pv-rev'),wrap=el('div',{cls:'coll big pv'},n,l,rev,body);
+  const draw=()=>{n.textContent=String(last.n);l.textContent=last.n>1?'participants ont répondu':'participant a répondu';rev.textContent=PV.rev?'Masquer les réponses':'Révéler les réponses';body.hidden=!PV.rev;if(PV.rev){body.textContent='';body.append(statsNode(last));}};
+  const load=()=>{if(pjBox.hidden||PV.act!==act){clearInterval(PV.timer);return;}fetch(API+'?action=stats&act='+a+'&_='+Date.now()).then(r=>r.json()).then(j=>{if(j&&j.ok&&j.stats){last=j;draw();}}).catch(()=>{});};
+  projX('Réponses de la salle',q?q[1]:'',wrap);draw();load();PV.timer=setInterval(load,5000);};
+ if(API){const t=$('#v-tableau');const h=t.querySelector('#tLive h2');if(h)h.textContent='Résultats de la salle, en direct';const d=t.querySelector('#tLive p.mut');if(d)d.textContent='Les votes et les réponses aux quiz de chaque participant, regroupés sans aucun nom. Mise à jour toutes les cinq secondes.';const lb=t.querySelector('label[for=tLiveQ]');if(lb)lb.textContent='Résultat à afficher';
+  const intro=t.querySelector(':scope>p.mut')||t.querySelector('.brief p');if(intro)intro.textContent='Chaque participant répond sur son téléphone. Les résultats de la salle s\'affichent ici en direct, sans aucun nom : choisissez un vote ou un quiz, puis révélez.';
+  ['#tManT','label[for=tQ]','#tQ','#tBars','#tAns','#tShow','#tReset'].forEach(x=>{const e=t.querySelector(x);if(e)e.hidden=true;});const tt=t.querySelector('#tTot');if(tt&&tt.parentElement)tt.parentElement.hidden=true;}
+ liveDraw();}
 </script>
 </body>
 </html>
