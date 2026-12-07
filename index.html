@@ -82,6 +82,18 @@ a[href="#formateur"]{margin-right:14px}
    Laissée vide, la plateforme fonctionne comme avant, sans rien transmettre. */
 window.ATELIER_API=window.ATELIER_API||"https://script.google.com/macros/s/AKfycbwM8C0IWc85w3-Pe1kg5lnik5OzFXprWhz50-DJLKGOuT-UP5437Q38MrVwyOP_Tts_/exec";
 </script>
+<style id="ui11">
+.fm-av h3{margin:0 0 8px}.av-r{display:grid;grid-template-columns:minmax(150px,34%) 1fr auto;gap:6px 12px;align-items:center;padding:6px 0;border-top:1px solid var(--line)}
+.av-n{font-size:.88rem}.av-b{height:14px;background:var(--bg);border-radius:7px;overflow:hidden;display:flex;border:1px solid var(--line)}.av-b i{display:block;height:100%}.av-b .f{background:var(--ok)}.av-b .c{background:var(--or);opacity:.55}
+.av-r b{font-size:.85rem;white-space:nowrap;font-variant-numeric:tabular-nums}
+@media (max-width:640px){.av-r{grid-template-columns:1fr auto}.av-b{grid-column:1/-1;order:3}}
+.fm-pj{margin-top:10px}.fm-new{border:2px solid var(--or)}.fm-new button{margin:8px 8px 0 0;min-height:44px}
+#pjBox{position:fixed;inset:0;z-index:10040;background:var(--bg);color:var(--ink);overflow:auto;padding:0 0 40px}#pjBox[hidden]{display:none!important}
+.pj-top{position:sticky;top:0;display:flex;flex-wrap:wrap;gap:8px;align-items:center;padding:12px 24px;background:var(--paper);border-bottom:1px solid var(--line)}#pjAct{font-weight:700;color:var(--ord)}#pjN{font-variant-numeric:tabular-nums;font-weight:700}
+.pj-top button{min-height:44px;border-radius:999px;padding:6px 16px}.pj-top button:disabled{opacity:.35}#pjX{background:var(--or);border-color:var(--or);color:#111;font-weight:700}
+.pj-body{max-width:1100px;margin:0 auto;padding:28px 32px}#pjWho{font-size:clamp(1.3rem,2.2vw,2rem);margin:0 0 22px}
+#pjDl{margin:0}#pjDl dt{font-size:clamp(.95rem,1.3vw,1.2rem);font-weight:700;color:var(--ord);margin-top:20px}#pjDl dd{margin:6px 0 0;font-size:clamp(1.3rem,2.6vw,2.3rem);line-height:1.3;white-space:pre-wrap;overflow-wrap:anywhere}
+</style>
 </head>
 <body>
 <style>
@@ -979,7 +991,7 @@ function snap(a,fin){if(!API||!ME||!SNAP[a])return;let d;try{d=SNAP[a]();}catch(
  emit(fin?'fin':'reponse',a,o,Object.keys(o).map(k=>k+' : '+o[k]).join(' | '));}
 {const base=complete;complete=function(a,go){snap(a,true);base(a,go);};}
 let prevH=(location.hash||'#accueil').slice(1);addEventListener('hashchange',()=>{snap(prevH,false);prevH=(location.hash||'#accueil').slice(1);gate();});
-addEventListener('pagehide',()=>snap(prevH,false));
+addEventListener('pagehide',()=>snap(prevH,false));setInterval(()=>{if(!document.hidden)snap((location.hash||'#accueil').slice(1),false);},45000);
 // votes : cartons et décision du cas pratique
 document.addEventListener('click',e=>{const b=e.target.closest('.pick[data-carton] button');if(b){const a=(location.hash||'#accueil').slice(1);emit('vote',a,{v:b.textContent.trim()},'Vote : '+b.textContent.trim());return;}
  const k=e.target.closest('#kDec button');if(k){const i=[...k.parentElement.children].indexOf(k);emit('vote','mesure',{v:'AB'[i]||'?'},'Vote : '+('AB'[i]||'?'));}});
@@ -1006,7 +1018,8 @@ const fmSec=el('section',{id:'v-formateur',hidden:''},el('p',{cls:'tag',text:'Po
  el('div',{id:'fmOff',cls:'card',hidden:''},el('p',{text:'La collecte n\'est pas encore reliée à un tableur. Tant qu\'elle ne l\'est pas, les votes et les réponses restent sur le téléphone de chaque participant.'})),
  el('form',{id:'fmLogin',cls:'card',hidden:''},el('label',{for:'fmCode',text:'Code formateur'}),el('input',{id:'fmCode',type:'password',autocomplete:'off'}),el('p',{cls:'plerr',id:'fmErr',hidden:'',role:'alert'}),el('button',{cls:'pri',text:'Ouvrir l\'espace formateur',style:'margin-top:10px'})),
  el('div',{id:'fmApp',hidden:''},
-  el('div',{cls:'fm-top'},el('b',{id:'fmStat',text:''}),el('span',{cls:'fm-sp'}),el('label',{cls:'fm-anon'},el('input',{type:'checkbox',id:'fmAnon'}),' Masquer les noms (projection)'),el('button',{id:'fmRef',type:'button',text:'Actualiser'}),el('button',{id:'fmOut',type:'button',text:'Fermer'})),
+  el('div',{cls:'fm-top'},el('b',{id:'fmStat',text:''}),el('span',{cls:'fm-sp'}),el('label',{cls:'fm-anon'},el('input',{type:'checkbox',id:'fmAnon'}),' Masquer les noms (projection)'),el('button',{id:'fmRef',type:'button',text:'Actualiser'}),el('button',{id:'fmNewBtn',type:'button',text:'Nouvelle séance'}),el('button',{id:'fmOut',type:'button',text:'Fermer'})),
+  el('div',{cls:'card fm-new',id:'fmNew',hidden:''},el('p',{},el('b',{text:'Commencer une nouvelle séance ?'}),' Les votes et les réponses actuels sont déplacés dans un onglet « Archive » de votre tableur, où vous les retrouvez. Les écrans repartent de zéro. Les participants déjà identifiés le restent.'),el('button',{type:'button',id:'fmNewOk',cls:'pri',text:'Oui, archiver et repartir de zéro'}),el('button',{type:'button',id:'fmNewNo',text:'Annuler'})),
   el('nav',{cls:'fm-tabs'},el('button',{type:'button','data-t':'p',cls:'sel',text:'Participants'}),el('button',{type:'button','data-t':'v',text:'Votes'}),el('button',{type:'button','data-t':'r',text:'Réponses'})),
   el('div',{id:'fmP'}),el('div',{id:'fmV',hidden:''}),
   el('div',{id:'fmR',hidden:''},el('label',{for:'fmAct',text:'Activité'}),el('select',{id:'fmAct'}),el('div',{id:'fmList'}))));
@@ -1017,22 +1030,30 @@ VOTES.forEach(v=>{$('#tLiveQ').append(el('option',{value:v[0],text:v[1]}));});
 ['sanaboro','semaine','quipublie','publication','commentaires','mesure','consigne','quiz1','quiz3'].forEach(a=>$('#fmAct').append(el('option',{value:a,text:ACT[a][0]+' · '+ACT[a][1]})));
 let FM={code:'',rows:[],votes:{},timer:0},LIVE={votes:{},timer:0};
 try{FM.code=sessionStorage.getItem('atelier-code')||'';}catch(e){}
-const nameOf=r=>$('#fmAnon').checked?'Participant '+(FM.ids.indexOf(r.id)+1):((r.prenoms||'')+' '+(r.nom||'')).trim()||'Sans nom';
+const pkey=r=>{const k=((r.nom||'')+'|'+(r.prenoms||'')).toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,'').replace(/\s+/g,' ').trim();return k.length>1?k:String(r.id||'');};
+const nameOf=r=>$('#fmAnon').checked?'Participant '+(FM.ids.indexOf(r.k||pkey(r))+1):((r.prenoms||'')+' '+(r.nom||'')).trim()||'Sans nom';
 const hm=t=>{const d=new Date(t);return String(d.getHours()).padStart(2,'0')+'h'+String(d.getMinutes()).padStart(2,'0');};
-function fmDraw(){const R=FM.rows;const P={};R.forEach(r=>{if(!r.id)return;const p=P[r.id]||(P[r.id]={id:r.id,nom:r.nom,prenoms:r.prenoms,inst:r.inst,fin:new Set(),last:0,lastAct:''});p.nom=r.nom;p.prenoms=r.prenoms;p.inst=r.inst;if(r.type==='fin')p.fin.add(r.act);if(r.t>=p.last){p.last=r.t;if(r.act)p.lastAct=r.act;}});
+function fmDraw(){const R=FM.rows;const P={};R.forEach(r=>{if(!r.id||r.id==='formateur')return;const k=pkey(r);const p=P[k]||(P[k]={k,id:r.id,nom:r.nom,prenoms:r.prenoms,inst:r.inst,fin:new Set(),cours:new Set(),last:0,lastAct:''});p.nom=r.nom;p.prenoms=r.prenoms;if(r.inst)p.inst=r.inst;if(r.type==='fin')p.fin.add(r.act);if(r.type==='reponse'||r.type==='vote')p.cours.add(r.act);if(r.t>=p.last){p.last=r.t;if(r.act)p.lastAct=r.act;}});
  FM.ids=Object.keys(P);const L=Object.values(P).sort((a,b)=>String(a.nom).localeCompare(String(b.nom)));
  $('#fmStat').textContent=L.length+' participant'+(L.length>1?'s':'')+' · mis à jour à '+hm(Date.now());
  const tb=el('table',{cls:'fm-t'},el('tr',{},el('th',{text:'Participant'}),el('th',{text:'Institution ou direction'}),el('th',{text:'Activités terminées'}),el('th',{text:'Dernière activité'})));
  L.forEach(p=>tb.append(el('tr',{},el('td',{text:nameOf(p)}),el('td',{text:p.inst||'–'}),el('td',{text:p.fin.size+' sur '+ORDER.length}),el('td',{text:(ACT[p.lastAct]?ACT[p.lastAct][1]:(p.lastAct==='carton'?'Carton libre':'Arrivée'))+' · '+hm(p.last)}))));
- $('#fmP').textContent='';$('#fmP').append(L.length?tb:el('p',{cls:'mut',text:'Aucun participant pour l\'instant. Ils apparaîtront ici dès qu\'ils auront saisi leur nom.'}));
+ const av=el('div',{cls:'card fm-av'},el('h3',{text:'Avancement de la salle'}));ORDER.forEach(a=>{const f=L.filter(p=>p.fin.has(a)).length,c=L.filter(p=>!p.fin.has(a)&&p.cours.has(a)).length,N=L.length||1;av.append(el('div',{cls:'av-r'},el('span',{cls:'av-n',text:ACT[a][0]+' · '+ACT[a][1]}),el('div',{cls:'av-b'},el('i',{cls:'f',style:'width:'+(f/N*100)+'%'}),el('i',{cls:'c',style:'width:'+(c/N*100)+'%'})),el('b',{text:'Terminé : '+f+' sur '+L.length+(c?' · en cours : '+c:'')})));});
+ $('#fmP').textContent='';if(L.length)$('#fmP').append(av);$('#fmP').append(L.length?tb:el('p',{cls:'mut',text:'Aucun participant pour l\'instant. Ils apparaîtront ici dès qu\'ils auront saisi leur nom.'}));
  const V=$('#fmV');V.textContent='';VOTES.forEach(v=>{const box=el('div',{});const c=el('div',{cls:'card'},el('h3',{text:v[1]}),box);vbars(box,FM.votes[v[0]],v[2]);if(v[0]==='carton'){const rz=el('button',{type:'button',text:'Nouvelle question : remettre le carton libre à zéro'});rz.addEventListener('click',()=>{fetch(API,{method:'POST',headers:{'Content-Type':'text/plain;charset=utf-8'},body:JSON.stringify({code:FM.code,events:[{type:'reset',act:'carton',qui:{id:'formateur'}}]})}).then(()=>fmLoad()).catch(()=>toast('Connexion indisponible'));});c.append(rz);}V.append(c);});
- const a=$('#fmAct').value,last={};R.forEach(r=>{if(r.act===a&&(r.type==='reponse'||r.type==='fin'))last[r.id]=r;});const Ls=$('#fmList');Ls.textContent='';const A=Object.values(last).sort((x,y)=>y.t-x.t);
+ const a=$('#fmAct').value,last={};R.forEach(r=>{if(r.act===a&&(r.type==='reponse'||r.type==='fin'))last[pkey(r)]=r;});const Ls=$('#fmList');Ls.textContent='';const A=Object.values(last).sort((x,y)=>y.t-x.t);
  Ls.append(el('p',{cls:'mut',text:A.length?A.length+' réponse'+(A.length>1?'s':'')+', la plus récente en premier':'Aucune réponse reçue pour cette activité.'}));
- A.forEach(r=>{const c=el('div',{cls:'card fm-r'},el('p',{cls:'fm-who'},el('b',{text:nameOf(r)}),el('small',{text:(r.inst&&!$('#fmAnon').checked?r.inst+' · ':'')+hm(r.t)+(r.type==='fin'?' · terminé':' · en cours')})));const dl=el('dl',{});Object.keys(r.data||{}).forEach(k=>dl.append(el('dt',{text:k}),el('dd',{text:String(r.data[k])})));c.append(dl);Ls.append(c);});}
+ A.forEach(r=>{const c=el('div',{cls:'card fm-r'},el('p',{cls:'fm-who'},el('b',{text:nameOf(r)}),el('small',{text:(r.inst&&!$('#fmAnon').checked?r.inst+' · ':'')+hm(r.t)+(r.type==='fin'?' · terminé':' · en cours')})));const dl=el('dl',{});Object.keys(r.data||{}).forEach(k=>dl.append(el('dt',{text:k}),el('dd',{text:String(r.data[k])})));const pj=el('button',{type:'button',cls:'fm-pj',text:'Projeter en grand'});pj.addEventListener('click',()=>proj(A,A.indexOf(r)));c.append(dl,pj);Ls.append(c);});}
+const pjBox=el('div',{id:'pjBox',hidden:'',role:'dialog','aria-modal':'true','aria-label':'Réponse projetée'},el('div',{cls:'pj-top'},el('span',{id:'pjAct'}),el('span',{cls:'fm-sp'}),el('button',{type:'button',id:'pjPrev',text:'Précédente'}),el('span',{id:'pjN'}),el('button',{type:'button',id:'pjNext',text:'Suivante'}),el('button',{type:'button',id:'pjX',cls:'pri',text:'Fermer'})),el('div',{cls:'pj-body'},el('h2',{id:'pjWho'}),el('dl',{id:'pjDl'})));document.body.append(pjBox);let PJ={A:[],i:0};
+function proj(A,i){PJ={A,i};const r=A[i];if(!r)return;clearInterval(FM.timer);pjBox.hidden=false;document.body.classList.add('id-on');$('#pjAct').textContent=ACT[r.act]?ACT[r.act][0]+' · '+ACT[r.act][1]:'';$('#pjWho').textContent=nameOf(r)+(r.inst&&!$('#fmAnon').checked?' · '+r.inst:'');$('#pjN').textContent=(i+1)+' sur '+A.length;$('#pjPrev').disabled=i===0;$('#pjNext').disabled=i>=A.length-1;const dl=$('#pjDl');dl.textContent='';Object.keys(r.data||{}).forEach(k=>dl.append(el('dt',{text:k}),el('dd',{text:String(r.data[k])})));pjBox.scrollTop=0;}
+function projOff(){pjBox.hidden=true;document.body.classList.remove('id-on');fmView();}
+$('#pjX').addEventListener('click',projOff);$('#pjPrev').addEventListener('click',()=>proj(PJ.A,PJ.i-1));$('#pjNext').addEventListener('click',()=>proj(PJ.A,PJ.i+1));
+addEventListener('keydown',e=>{if(pjBox.hidden)return;if(e.key==='Escape')projOff();else if(e.key==='ArrowRight'&&PJ.i<PJ.A.length-1)proj(PJ.A,PJ.i+1);else if(e.key==='ArrowLeft'&&PJ.i>0)proj(PJ.A,PJ.i-1);});
 function fmLoad(){if(!API||!FM.code)return Promise.resolve();return fetch(API+'?action=data&code='+encodeURIComponent(FM.code)+'&_='+Date.now()).then(r=>r.json()).then(j=>{if(!j.ok){FM.code='';try{sessionStorage.removeItem('atelier-code');}catch(e){}$('#fmErr').textContent='Code incorrect.';$('#fmErr').hidden=false;fmView();return;}FM.rows=j.rows||[];FM.votes=j.votes||{};try{sessionStorage.setItem('atelier-code',FM.code);}catch(e){}fmView();fmDraw();}).catch(()=>{$('#fmStat').textContent='Connexion indisponible : nouvelle tentative dans quelques secondes';});}
 function fmView(){const on=location.hash==='#formateur';$('#fmOff').hidden=!!API;$('#fmLogin').hidden=!API||!!FM.code;$('#fmApp').hidden=!API||!FM.code;clearInterval(FM.timer);if(on&&API&&FM.code)FM.timer=setInterval(fmLoad,8000);}
 $('#fmLogin').addEventListener('submit',e=>{e.preventDefault();$('#fmErr').hidden=true;FM.code=val('#fmCode');if(!FM.code)return;fmLoad();});
-$('#fmRef').addEventListener('click',fmLoad);$('#fmAnon').addEventListener('change',fmDraw);$('#fmAct').addEventListener('change',fmDraw);
+$('#fmRef').addEventListener('click',fmLoad);$('#fmNewBtn').addEventListener('click',()=>{$('#fmNew').hidden=false;});$('#fmNewNo').addEventListener('click',()=>{$('#fmNew').hidden=true;});
+$('#fmNewOk').addEventListener('click',()=>{const b=$('#fmNewOk');b.disabled=true;fetch(API,{method:'POST',headers:{'Content-Type':'text/plain;charset=utf-8'},body:JSON.stringify({action:'archive',code:FM.code})}).then(r=>r.json()).then(j=>{b.disabled=false;if(j&&j.archive){$('#fmNew').hidden=true;toast(j.archive==='vide'?'Rien à archiver : le tableur est déjà vide':'Séance archivée dans l\'onglet « '+j.archive+' »');fmLoad();}else{toast('Le script de votre tableur doit être mis à jour pour archiver (version 2)');}}).catch(()=>{b.disabled=false;toast('Connexion indisponible');});});$('#fmAnon').addEventListener('change',fmDraw);$('#fmAct').addEventListener('change',fmDraw);
 $('#fmOut').addEventListener('click',()=>{FM.code='';FM.rows=[];try{sessionStorage.removeItem('atelier-code');}catch(e){}$('#fmCode').value='';fmView();});
 $$('.fm-tabs button').forEach(b=>b.addEventListener('click',()=>{$$('.fm-tabs button').forEach(x=>x.classList.toggle('sel',x===b));$('#fmP').hidden=b.dataset.t!=='p';$('#fmV').hidden=b.dataset.t!=='v';$('#fmR').hidden=b.dataset.t!=='r';}));
 function liveLoad(){if(!API)return;fetch(API+'?action=votes&_='+Date.now()).then(r=>r.json()).then(j=>{if(j&&j.ok){LIVE.votes=j.votes||{};liveDraw();}}).catch(()=>{});}
