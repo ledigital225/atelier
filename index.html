@@ -16,6 +16,13 @@ button,input,select,textarea{font:inherit;color:inherit}button{cursor:pointer;bo
 input,textarea,select{width:100%;border:1px solid var(--line);border-radius:8px;padding:9px;background:var(--bg)}label{display:block;font-weight:700;margin:.7em 0 .25em;font-size:.92rem}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
 </style>
+<style id="ui7">
+dialog:not([open]){display:none}
+dialog.fb{position:fixed;left:50%;top:50%;transform:translate(-50%,-50%);z-index:9999;max-height:92vh;overflow:auto;display:block;box-shadow:0 0 0 100vmax rgba(0,0,0,.5),0 20px 60px rgba(0,0,0,.35)}
+body.dlg-on{overflow:hidden}
+.plerr{margin:10px 0 0;padding:8px 12px;border-radius:10px;background:#FDECEA;color:#B3261E;font-weight:600;font-size:.9rem}
+#week .day.just{outline:3px solid var(--or,#F07C00);outline-offset:3px;border-radius:14px;transition:outline-color .3s}
+</style>
 </head>
 <body>
 <style>
@@ -114,13 +121,13 @@ header b{font-size:1rem}header a{color:#111;font-weight:700;text-decoration:none
 <div class="profile"><div class="pf-prev"><div class="pf-cover"></div><div class="pf-row"><span class="av"></span><div><b>Ville de Sanaboro</b><small id="pfDesc">Votre description apparaîtra ici.</small><a id="pfLink">votre lien</a></div></div></div>
 <div class="pf-form"><b>Profil des comptes de la ville</b><label for="sDesc">La description unique (moins de 160 caractères)</label><textarea id="sDesc" rows="2"></textarea><p><span class="cnt" id="sLen">0 / 160</span></p><label for="sLien">Le lien unique affiché sur tous les comptes</label><input id="sLien" placeholder="Par exemple : ville-sanaboro.example"></div></div>
 </div></div>
-<dialog id="planDlg"><form method="dialog" id="planForm"><h3 id="planDay">Planifier</h3><p class="mut" id="planRdv"></p>
+<dialog id="planDlg"><form id="planForm" novalidate><h3 id="planDay">Planifier</h3><p class="mut" id="planRdv"></p>
 <label for="plT">Titre de la publication</label><input id="plT" autocomplete="off" placeholder="Sujet : fait, chiffre ou date">
 <div class="tchk"><span id="tc1">Sujet annoncé</span><span id="tc2">Chiffre ou date</span><span id="tc3">Moins de 70 caractères</span></div>
 <label>Canal</label><div class="chips" id="plC"></div>
 <label for="plR">Relais (qui partage ?)</label><input id="plR" autocomplete="off" placeholder="Par exemple : le maire, les associations">
 <label for="plP">Page du site vers laquelle on renvoie</label><input id="plP" autocomplete="off" placeholder="Par exemple : /marche">
-<div class="dlg-act"><button value="cancel" type="button" id="plX">Annuler</button><button class="pri" value="ok" id="plOk">Planifier</button></div></form></dialog>
+<p class="plerr" id="plErr" hidden role="alert">Écrivez d'abord le titre de la publication.</p><div class="dlg-act"><button value="cancel" type="button" id="plX">Annuler</button><button class="pri" value="ok" id="plOk">Planifier</button></div></form></dialog>
 <div class="card" id="semModel" hidden><p><b>Une version possible</b>, à comparer avec la vôtre.</p><table><tr><th>Jour</th><th style="text-align:left">Titre</th><th>Canal</th><th>Relais</th></tr><tbody id="semTab"></tbody></table><p class="mut">Proposée par le formateur. Le vendredi, sans événement, sert à annoncer le samedi.</p><div id="semLecon"></div></div>
 </section>
 
@@ -623,13 +630,16 @@ function week(){const w=$('#week');w.textContent='';DAYS.forEach((dy,i)=>{const 
  LS.set('pilote-plan',PLAN);const n=Object.keys(PLAN).length;$('#planN').textContent=n+' publication'+(n>1?'s':'')+' planifiée'+(n>1?'s':'')+' sur 5';}
 function chips(){const c=$('#plC');c.textContent='';CHAN.forEach(x=>{const b=el('button',{type:'button',cls:planSel.has(x)?'sel':'',text:x});b.addEventListener('click',()=>{planSel.has(x)?planSel.delete(x):planSel.add(x);chips();});c.append(b);});}
 function tlive(){const k=tchk($('#plT').value);['#tc1','#tc2','#tc3'].forEach((s,i)=>$(s).classList.toggle('ok',k[i]));}
-function openPlan(i){planI=i;const P=PLAN[i]||{t:'',c:[],r:'',p:''};$('#planDay').textContent='Planifier la publication du '+DAYS[i][0].toLowerCase();$('#planRdv').textContent='Rendez-vous : '+DAYS[i][1]+(DAYS[i][2]?' · Agenda : '+DAYS[i][2]:'');$('#plT').value=P.t;$('#plR').value=P.r;$('#plP').value=P.p;planSel=new Set(P.c);chips();tlive();const dl=$('#planDlg');dl.showModal?dl.showModal():dl.setAttribute('open','');$('#plT').focus();}
+function openPlan(i){planI=i;const P=PLAN[i]||{t:'',c:[],r:'',p:''};$('#planDay').textContent='Planifier la publication du '+DAYS[i][0].toLowerCase();$('#planRdv').textContent='Rendez-vous : '+DAYS[i][1]+(DAYS[i][2]?' · Agenda : '+DAYS[i][2]:'');$('#plT').value=P.t;$('#plR').value=P.r;$('#plP').value=P.p;planSel=new Set(P.c);chips();tlive();$('#plErr').hidden=true;dlgOpen($('#planDlg'));try{$('#plT').focus();}catch(e){}}
+function dlgOpen(d){try{if(d.open)return;d.showModal();}catch(e){d.setAttribute('open','');d.classList.add('fb');document.body.classList.add('dlg-on');}}
+function dlgClose(d){try{if(typeof d.close==='function'&&d.open&&!d.classList.contains('fb'))d.close();}catch(e){}d.removeAttribute('open');d.classList.remove('fb');document.body.classList.remove('dlg-on');}
 $('#plT').addEventListener('input',tlive);
-$('#plX').addEventListener('click',()=>$('#planDlg').close());
-$('#planForm').addEventListener('submit',e=>{e.preventDefault();const t=$('#plT').value.trim();if(!t){$('#plT').focus();return;}PLAN[planI]={t,c:[...planSel],r:$('#plR').value.trim(),p:$('#plP').value.trim()};$('#planDlg').close();week();toast('Publication planifiée pour '+DAYS[planI][0].toLowerCase());});
+$('#plX').addEventListener('click',()=>dlgClose($('#planDlg')));$('#planDlg').addEventListener('click',e=>{if(e.target===e.currentTarget)dlgClose(e.currentTarget);});
+function planSave(e){if(e)e.preventDefault();const t=$('#plT').value.trim();if(!t){$('#plErr').hidden=false;try{$('#plT').focus();}catch(x){}return;}const i=planI;PLAN[i]={t,c:[...planSel],r:$('#plR').value.trim(),p:$('#plP').value.trim()};dlgClose($('#planDlg'));week();toast('Publication planifiée pour '+DAYS[i][0].toLowerCase());const c=$('#week').children[i];if(c){c.classList.add('just');try{c.scrollIntoView({behavior:'smooth',block:'center'});}catch(x){c.scrollIntoView();}setTimeout(()=>c.classList.remove('just'),1800);}}
+$('#planForm').addEventListener('submit',planSave);$('#plT').addEventListener('input',()=>{$('#plErr').hidden=true;});
 DEMO.forEach((D,i)=>$('#semTab').append(el('tr',{},el('td',{text:DAYS[i][0]}),el('td',{style:'text-align:left',text:D[0]}),el('td',{text:D[1].join(', ')}),el('td',{text:D[2]}))));
 $('#semMod').addEventListener('click',()=>{const n=Object.keys(PLAN).length;if(n<3){toast('Planifiez d\'abord trois publications : il vous en reste '+(3-n));return;}$('#semModel').hidden=false;$('#semModel').scrollIntoView({behavior:'smooth',block:'start'});});
-$('#semDemo').addEventListener('click',()=>{const keep=PLAN[0];openPlan(0);$('#planDay').textContent='Démonstration : un exemple hors agenda';$('#plT').value='';const T='Journée de l\'arbre : 500 plants distribués samedi';let k=0;const t=setInterval(()=>{k+=2;$('#plT').value=T.slice(0,k);tlive();if(k>=T.length){clearInterval(t);setTimeout(()=>{planSel=new Set(['Facebook','Site']);chips();},500);setTimeout(()=>{$('#plR').value='Les écoles';},1100);setTimeout(()=>{$('#plP').value='/environnement';},1600);setTimeout(()=>{$('#planDlg').close();if(keep)PLAN[0]=keep;week();toast('Exemple refermé sans être enregistré : à vous, avec l\'agenda de la mairie');},3200);}},40);});
+$('#semDemo').addEventListener('click',()=>{const keep=PLAN[0];openPlan(0);$('#planDay').textContent='Démonstration : un exemple hors agenda';$('#plT').value='';const T='Journée de l\'arbre : 500 plants distribués samedi';let k=0;const t=setInterval(()=>{k+=2;$('#plT').value=T.slice(0,k);tlive();if(k>=T.length){clearInterval(t);setTimeout(()=>{planSel=new Set(['Facebook','Site']);chips();},500);setTimeout(()=>{$('#plR').value='Les écoles';},1100);setTimeout(()=>{$('#plP').value='/environnement';},1600);setTimeout(()=>{dlgClose($('#planDlg'));if(keep)PLAN[0]=keep;week();toast('Exemple refermé sans être enregistré : à vous, avec l\'agenda de la mairie');},3200);}},40);});
 function prof(){const v=$('#sDesc').value,n=v.length;$('#sLen').textContent=n+' / 160';$('#sLen').classList.toggle('bad',n>160);$('#pfDesc').textContent=v||'Votre description apparaîtra ici.';$('#pfLink').textContent=$('#sLien').value||'votre lien';}
 $('#sDesc').addEventListener('input',prof);$('#sLien').addEventListener('input',prof);week();
 // ---- atelier 3
