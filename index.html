@@ -177,6 +177,10 @@ window.ATELIER_API=window.ATELIER_API||"https://script.google.com/macros/s/AKfyc
 .fm-tabs{overflow-x:auto;-webkit-overflow-scrolling:touch;scrollbar-width:none}.fm-tabs::-webkit-scrollbar{display:none}.fm-tabs button{flex:none}
 #fmC .card,#fmV .card,#fmList .card{max-width:100%;overflow-x:auto}#fmC .rk{min-width:560px}
 </style>
+<style id="ui20">
+#pgDone.isdone{background:var(--paper);border-color:var(--line);color:var(--grey)}
+.finish button[hidden]{display:none}
+</style>
 </head>
 <body>
 <style>
@@ -414,7 +418,7 @@ header b{font-size:1rem}header a{color:#111;font-weight:700;text-decoration:none
 
 <style>.cbig,#cartonBig{display:grid;place-items:center;min-height:50vh;border-radius:16px;font-size:9rem;font-weight:700;color:#111;background:var(--paper)}.cbig{margin-top:12px}.pick{display:grid;grid-template-columns:repeat(4,1fr);gap:8px}.pick button{font-size:1.4rem;font-weight:700;padding:14px 0}</style>
 <section id="v-carton" hidden>
-<p class="tag">Vote individuel</p><h1>Votre carton de vote</h1><p class="mut">Choisissez votre réponse : elle est transmise au formateur, et le résultat de la salle s'affiche sur son écran.</p>
+<p class="tag">Vote individuel</p><h1>Votre carton de vote</h1><p class="mut">Choisissez votre réponse : elle est transmise au formateur, et le résultat de la salle s'affiche juste en dessous.</p>
 <p class="mut">Carton libre, pour toute question posée par le formateur.</p>
 <div class="pick" data-carton="ABCD"></div><div class="cbig">?</div>
 </section>
@@ -428,7 +432,7 @@ header b{font-size:1rem}header a{color:#111;font-weight:700;text-decoration:none
 </section>
 
 <button id="pvJump" class="pvjump" hidden>Voir l'aperçu</button>
-<nav class="pager" id="pager" hidden><a id="pgPrev" class="btn">Précédent</a><button id="pgDone" class="btn pri">Terminer et continuer</button></nav>
+<nav class="pager" id="pager" hidden><a id="pgPrev" class="btn">Précédent</a><button id="pgDone" class="btn pri">Terminer l'activité</button></nav>
 </main></div>
 <style id="ui2">
 /* Système visuel : un programme de matinée. Orange pour l'action et l'état courant, gris pour la structure, blanc pour le fond, noir pour le texte, vert pour le juste. */
@@ -913,7 +917,7 @@ $$('main>section>.tag').forEach(t=>{const sec=t.parentElement,id=sec.id.slice(2)
   sec.append(el('div',{cls:'finish'},el('p',{}),el('button',{cls:'btn pri',text:'Marquer comme terminée'})));
  }else t.replaceWith(m);});
 function toast(t){const x=el('div',{cls:'toast',role:'status',text:t});document.body.append(x);setTimeout(()=>x.remove(),2200);}
-function complete(a,go){if(!DONE.includes(a)){DONE.push(a);save();toast('Activité terminée : '+DONE.length+' sur '+ORDER.length);}const i=ORDER.indexOf(a);location.hash='#'+(go?(ORDER[i+1]||'accueil'):a);if(!go)shell(a);}
+function complete(a,go){if(!DONE.includes(a)){DONE.push(a);save();toast('Activité terminée ('+DONE.length+' sur '+ORDER.length+'). Attendez le signal du formateur.');}const i=ORDER.indexOf(a);location.hash='#'+(go?(ORDER[i+1]||'accueil'):a);if(!go)shell(a);}
 function pvj(){const b=$('#pvJump');const on=location.hash==='#publication'&&innerWidth<900;b.hidden=!on;if(!on)return;const r=$('.cprev').getBoundingClientRect();const seen=r.top<innerHeight*0.6&&r.bottom>120;b.textContent=seen?'Revenir à l\'éditeur':'Voir l\'aperçu';b.dataset.to=seen?'edit':'prev';}
 addEventListener('scroll',pvj,{passive:true});addEventListener('resize',pvj);
 $('#pvJump').addEventListener('click',()=>{($('#pvJump').dataset.to==='edit'?$('#pA'):$('.ptabs')).scrollIntoView({behavior:'smooth',block:'center'});});
@@ -923,8 +927,8 @@ function shell(h){setTimeout(pvj,50);const isAct=h in ACT;document.body.dataset.
  const hero=sec.querySelector('.ahero');hero.style.backgroundImage='var(--img-'+A[3]+')';hero.querySelector('.crumb').textContent=M[0]+' : '+M[1];
  const k0=hero.querySelector('.kind');if(k0)k0.textContent=A[0];
  let kp=sec.querySelector('details.keep');if(kp)kp.remove();if(KEEP[h]){kp=el('details',{cls:'keep'},el('summary',{text:'À retenir avant de commencer'}),el('blockquote',{text:KEEP[h][0]}));const ol=el('ol');KEEP[h][1].forEach(x=>ol.append(el('li',{text:x})));kp.append(ol);(sec.querySelector('.brief')||hero).after(kp);}
- const f=sec.querySelector('.finish'),done=DONE.includes(h);f.classList.toggle('done',done);f.querySelector('p').textContent=done?'Activité terminée. Vous pouvez la refaire à tout moment.':'Vous avez fini ? Validez pour suivre votre progression.';const fb=f.querySelector('button');fb.textContent=done?(ORDER[i+1]?'Activité suivante':'Retour au parcours'):'Marquer comme terminée';fb.onclick=()=>complete(h,done);
- const pv=$('#pgPrev');pv.href='#'+(ORDER[i-1]||'accueil');pv.textContent=ORDER[i-1]?'Précédent':'Parcours';const dn=$('#pgDone');dn.textContent=ORDER[i+1]?(done?'Activité suivante':'Terminer et continuer'):(done?'Retour au parcours':'Terminer le parcours');dn.onclick=()=>complete(h,true);}
+ const f=sec.querySelector('.finish'),done=DONE.includes(h);f.classList.toggle('done',done);f.querySelector('p').textContent=done?'Activité terminée. Attendez le signal du formateur pour passer à la suivante.':'Vous avez fini ? Validez pour suivre votre progression.';const fb=f.querySelector('button');fb.hidden=done;fb.textContent='Marquer comme terminée';fb.onclick=()=>complete(h,false);
+ const pv=$('#pgPrev');pv.href='#accueil';pv.textContent='Parcours';const dn=$('#pgDone');dn.textContent=done?'Activité terminée':'Terminer l\'activité';dn.classList.toggle('isdone',done);dn.onclick=()=>{if(DONE.includes(h)){toast('Activité déjà terminée : attendez le signal du formateur pour la suivante');return;}complete(h,false);};}
 $('#burger').addEventListener('click',()=>{const o=$('#side').classList.toggle('open');$('#scrim').hidden=!o;$('#burger').setAttribute('aria-expanded',o);});
 $('#scrim').addEventListener('click',()=>{$('#side').classList.remove('open');$('#scrim').hidden=true;});
 // ---- outil de démonstration « Console » : barre et onglets communs
@@ -1188,7 +1192,7 @@ function quizGame(host,act,items,secs,O){O=O||{};const keyOf=O.key||(it=>it[0]),
   S[keyOf(it)]=(k<0?'Sans réponse':it[1][k])+(ok?' (juste)':' (faux)');log.push([it[0],it[1][it[2]],ok]);i++;if(O.onAnswer)O.onAnswer(it,ok,i,good);host.textContent='';snap(act,false);const room=el('div',{cls:'g-roomq',hidden:''});roomStats(act,3200,j=>roomQ(room,j,keyOf(it)));
   host.append(el('div',{cls:'g-fb '+(ok?'ok':'ko')},el('p',{cls:'g-fbt',text:ok?'Juste !':(k<0?'Temps écoulé':'Pas tout à fait')}),el('p',{cls:'g-pts',text:ok?'+ '+g+' points'+(streak>1?' · série de '+streak:''):'0 point'}),el('p',{cls:'g-good',text:'Bonne réponse : '+it[1][it[2]]}),el('p',{text:it[3]}),room,gbtn(i<items.length?unit+' suivante':'Voir mon score',i<items.length?ask:end,'pri g-go')));};
  const end=()=>{PTS[act]=pts;RES[act]={ok:good,tot:items.length};host.textContent='';const ul=el('ul',{cls:'g-rev'});log.forEach(l=>ul.append(el('li',{cls:l[2]?'ok':'ko'},el('b',{text:l[0]}),el('span',{text:l[1]}))));
-  host.append(el('div',{cls:'g-card g-end'},el('p',{cls:'g-k',text:'Votre score'}),el('p',{cls:'g-big',text:good+' sur '+items.length}),el('p',{cls:'g-pts',text:pts+' points'}),ul,el('p',{cls:'mut',text:O.endText||'Vos réponses sont transmises au formateur. Touchez « Terminer et continuer ».'})));if(O.onEnd)O.onEnd(good,pts);snap(act,false);};
+  host.append(el('div',{cls:'g-card g-end'},el('p',{cls:'g-k',text:'Votre score'}),el('p',{cls:'g-big',text:good+' sur '+items.length}),el('p',{cls:'g-pts',text:pts+' points'}),ul,el('p',{cls:'mut',text:O.endText||'Vos réponses sont transmises au formateur. Touchez « Terminer l\'activité », puis attendez le signal du formateur.'})));if(O.onEnd)O.onEnd(good,pts);snap(act,false);};
  intro();}
 // chasse aux erreurs chronométrée
 function errGame(host,secs){let found=0,lives=3,pts=0,T=null,over=false;REC.err=[];const nb=ERR.filter(p=>p[1]).length;
@@ -1218,8 +1222,8 @@ function tri2(){REC.qp={};delete PTS.quipublie;delete RES.quipublie;['#acc0','#a
 function roomBox(after,act,keys){if(!API)return;let box=after.parentElement.querySelector('.g-room[data-a="'+act+'"]');if(!box){box=el('div',{cls:'card g-room','data-a':act},el('p',{cls:'g-k',text:'La salle, en direct'}),el('div',{cls:'g-rb'},el('p',{cls:'mut',text:'Votre vote est envoyé…'})));after.after(box);}
  setTimeout(()=>{fetch(API+'?action=votes&_='+Date.now()).then(r=>r.json()).then(j=>{if(j&&j.ok)vbars(box.querySelector('.g-rb'),(j.votes||{})[act],keys);}).catch(()=>{box.querySelector('.g-rb').textContent='Résultat indisponible pour l\'instant.';});},3500);}
 $$('.pick[data-carton]').forEach(pk=>{const sec=pk.closest('section'),act=sec?sec.id.replace('v-',''):'';pk.classList.add('g-tiles');if(pk.dataset.carton.length===3)pk.classList.add('g3');pk.removeAttribute('style');
- [...pk.children].forEach((b,i)=>{b.classList.add('gt','gt'+i);const L=b.textContent;b.textContent='';b.append(shp(i),el('span',{text:L}));b.addEventListener('click',()=>{[...pk.children].forEach(x=>{x.classList.toggle('sel',x===b);x.classList.toggle('dim',x!==b);});const big=pk.nextElementSibling;if(act!=='carton')roomBox(big&&big.classList.contains('cbig')?big:pk,act,pk.dataset.carton);});});
- if(act!=='carton'){const big=pk.nextElementSibling;if(big&&big.classList.contains('cbig'))big.classList.add('g-mini');}});
+ [...pk.children].forEach((b,i)=>{b.classList.add('gt','gt'+i);const L=b.textContent;b.textContent='';b.append(shp(i),el('span',{text:L}));b.addEventListener('click',()=>{[...pk.children].forEach(x=>{x.classList.toggle('sel',x===b);x.classList.toggle('dim',x!==b);});const big=pk.nextElementSibling;roomBox(big&&big.classList.contains('cbig')?big:pk,act,pk.dataset.carton);});});
+ if(API||act!=='carton'){const big=pk.nextElementSibling;if(big&&big.classList.contains('cbig'))big.classList.add('g-mini');}});
 // cas pratique : duel A contre B
 {const kd=$('#kDec');kd.classList.remove('seg2');kd.classList.add('g-tiles','g2');[...kd.children].forEach((b,i)=>{b.classList.add('gt','gt'+i);const L=b.textContent;b.textContent='';b.append(shp(i),el('span',{text:L}));});
  const duel=el('div',{id:'kDuel',hidden:''});$('#kDecOut').after(duel);
