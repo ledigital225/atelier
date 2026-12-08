@@ -153,8 +153,8 @@ window.ATELIER_API=window.ATELIER_API||"https://script.google.com/macros/s/AKfyc
 #v-tableau [hidden]{display:none!important}
 </style>
 <style id="ui16">
-#badges{margin-top:14px}.bd-pts{margin:0 0 8px;font-size:.95rem}.bd-pts b{font-size:1.25rem;font-variant-numeric:tabular-nums}
-.bd-row{display:flex;flex-wrap:wrap;gap:6px}.bd{display:inline-flex;align-items:center;gap:6px;padding:4px 10px;border-radius:999px;font-size:.78rem;font-weight:700;border:1.5px solid rgba(255,255,255,.35);opacity:.6}.bd i{width:10px;height:10px;border-radius:50%;border:2px solid currentColor}.bd.ok{opacity:1;background:#F07D00;border-color:#F07D00;color:#111}.bd.ok i{background:#111;border-color:#111}
+#badges{margin-top:14px}.bdg-pts{margin:0 0 8px;font-size:.95rem}.bdg-pts b{font-size:1.25rem;font-variant-numeric:tabular-nums}
+.bdg-row{display:flex;flex-wrap:wrap;gap:6px}.bdg{display:inline-flex;align-items:center;gap:6px;padding:4px 10px;border-radius:999px;font-size:.78rem;font-weight:700;border:1.5px solid rgba(255,255,255,.35);opacity:.6}.bdg i{width:10px;height:10px;border-radius:50%;border:2px solid currentColor}.bdg.ok{opacity:1;background:#F07D00;border-color:#F07D00;color:#111}.bdg.ok i{background:#111;border-color:#111}
 .pick.g-lock{display:none!important}#tsAsk{text-align:center;margin:14px 0}#tsStage{margin:12px 0}
 .g-skip{display:block;margin:12px auto 0;background:none;border:0;text-decoration:underline;color:var(--grey);font-weight:700;min-height:44px}
 .g-fb.nt{background:var(--tint);color:var(--ink)}
@@ -166,6 +166,16 @@ window.ATELIER_API=window.ATELIER_API||"https://script.google.com/macros/s/AKfyc
 .gal-fm .gal-i{grid-template-columns:34px 1fr auto auto}
 #pjBox.tr .gal-pj .gal-i{grid-template-columns:56px 1fr auto;padding:16px 18px;margin:12px 0}#pjBox.tr .gal-pj .gal-i>b{width:56px;height:56px;font-size:1.6rem}#pjBox.tr .gal-pj .gal-i span{font-size:clamp(1.2rem,2.2vw,2rem)}#pjBox.tr .gal-pj .gal-n{font-size:clamp(1rem,1.6vw,1.5rem)}
 .fm-det{margin:10px 0}.fm-det>summary{cursor:pointer;font-weight:800;padding:12px 14px;border:1.5px solid var(--line);border-radius:12px;min-height:44px;list-style-position:inside}.fm-det[open]>summary{margin-bottom:10px}.fm-sc{border:1.5px solid var(--ok)}
+</style>
+<style id="ui17">
+#v-publication .cgrid>*{min-width:0}#v-publication .cedit,#v-publication .cprev{min-width:0;max-width:100%}#v-publication .cedit textarea,#v-publication .cedit input{max-width:100%}
+@media (max-width:899px){#v-publication .cgrid{grid-template-columns:minmax(0,1fr)}}
+</style>
+<style id="ui18">
+.ptabs{overflow-x:auto;-webkit-overflow-scrolling:touch;scrollbar-width:none}.ptabs::-webkit-scrollbar{display:none}.ptabs button{flex:none}
+#tsAgain[hidden]{display:none}
+.fm-tabs{overflow-x:auto;-webkit-overflow-scrolling:touch;scrollbar-width:none}.fm-tabs::-webkit-scrollbar{display:none}.fm-tabs button{flex:none}
+#fmC .card,#fmV .card,#fmList .card{max-width:100%;overflow-x:auto}#fmC .rk{min-width:560px}
 </style>
 </head>
 <body>
@@ -221,7 +231,7 @@ header b{font-size:1rem}header a{color:#111;font-weight:700;text-decoration:none
 </style>
 <section id="v-sanaboro" hidden>
 <p class="tag">Atelier 1 · individuel · 5 minutes</p><h1>Le diagnostic de Sanaboro</h1>
-<p class="mut">Vous êtes consultants. Naviguez sur le site de la mairie comme un habitant et touchez chaque détail qui pose problème : sept indices du dossier y sont cachés. Puis votez avec la salle sur chaque question de la grille.</p>
+<p class="mut">Vous êtes consultants. Naviguez sur le site de la mairie comme un habitant et touchez chaque détail qui pose problème : sept indices du dossier y sont cachés. Puis tranchez chaque question de la grille : après chaque choix, vous verrez l'avis de la salle.</p>
 <div class="demo-row"><button type="button" class="tourbtn" data-tour="sanaboro">Visite guidée</button></div>
 <div class="audit" aria-live="polite"><div class="audit-h"><b>Rapport d'audit</b><span id="sanScore">0 indice trouvé sur 7</span></div><div class="audit-bar"><i id="sanBar"></i></div><ul id="sanFound"></ul></div>
 <div class="browser"><div class="bchrome"><span class="dots" aria-hidden="true"></span><span class="url">ville-sanaboro.example</span></div>
@@ -1276,8 +1286,8 @@ TOURS.quipublie.steps=[{sel:'#tri .g-card',t:'Un vrai quiz, six situations',x:'U
 // ---- points conservés, badges de l'accueil
 {const p0=LS.get('atelier-pts')||{};Object.keys(p0).forEach(k=>{if(PTS[k]==null)PTS[k]=p0[k];});}
 function badges(){const hero=$('#heroProg');if(!hero)return;let b=$('#badges');if(!b){b=el('div',{id:'badges'});const cta=hero.closest('.hero-cta')||hero;cta.after(b);}b.textContent='';const tot=Object.values(PTS).reduce((s,x)=>s+(parseInt(x,10)||0),0);
- b.append(el('p',{cls:'bd-pts'},el('b',{text:String(tot)}),' point'+(tot>1?'s':'')+' · '+(n=>n+' badge'+(n>1?'s':'')+' sur '+MODS.length)(MODS.filter(m=>m[3].every(a=>DONE.includes(a))).length)));const row=el('div',{cls:'bd-row'});
- MODS.forEach(m=>{const ok=m[3].every(a=>DONE.includes(a));row.append(el('span',{cls:'bd'+(ok?' ok':''),title:m[1]},el('i',{'aria-hidden':'true'}),el('span',{text:m[0]})));});b.append(row);}
+ b.append(el('p',{cls:'bdg-pts'},el('b',{text:String(tot)}),' point'+(tot>1?'s':'')+' · '+(n=>n+' badge'+(n>1?'s':'')+' sur '+MODS.length)(MODS.filter(m=>m[3].every(a=>DONE.includes(a))).length)));const row=el('div',{cls:'bdg-row'});
+ MODS.forEach(m=>{const ok=m[3].every(a=>DONE.includes(a));row.append(el('span',{cls:'bdg'+(ok?' ok':''),title:m[1]},el('i',{'aria-hidden':'true'}),el('span',{text:m[0]})));});b.append(row);}
 {const sn=snap;snap=function(a,f){sn(a,f);LS.set('atelier-pts',PTS);badges();};const cp=complete;complete=function(a,go){cp(a,go);LS.set('atelier-pts',PTS);setTimeout(badges,80);};
  addEventListener('hashchange',()=>setTimeout(badges,90));document.addEventListener('click',e=>{if(e.target.closest&&e.target.closest('#resetAll')){try{localStorage.removeItem('atelier-pts');}catch(x){}}},true);badges();}
 // ---- atelier 1 : indices à points, grille question par question avec l'avis de la salle
@@ -1294,7 +1304,7 @@ REC.grid={};
  const start=el('div',{cls:'g-card g-intro',id:'tsStart'},el('p',{cls:'g-k',text:'Quatre publications · trois secondes chacune'}),el('h2',{text:'Prêt ?'}),el('p',{cls:'mut',text:'Regardez sans rien noter, comme lorsque vous faites défiler votre fil d\'actualité. Le vote arrive juste après.'}));
  const run=again=>{start.hidden=true;pk.classList.add('g-lock');stage.hidden=false;stage.scrollIntoView({block:'center'});tsShow(0);setTimeout(()=>{go.hidden=true;stage.hidden=true;pk.classList.remove('g-lock');ask.hidden=false;pk.scrollIntoView({block:'center'});},TS.length*3000+150);};
  const ask=el('p',{cls:'g-sit',id:'tsAsk',hidden:'',text:'De laquelle vous souvenez-vous ?'});start.append(gbtn('Lancer le test',()=>run(false),'pri g-go'),gbtn('Le défilement a eu lieu à l\'écran de la salle : voter directement',()=>{start.hidden=true;pk.classList.remove('g-lock');ask.hidden=false;},'g-skip'));
- pk.before(start,stage,ask);pk.classList.add('g-lock');const re=gbtn('Revoir le défilement',()=>run(true),'g-skip');re.id='tsAgain';$('#tsRes').after(re);
+ pk.before(start,stage,ask);pk.classList.add('g-lock');const re=gbtn('Revoir le défilement',()=>run(true),'g-skip');re.id='tsAgain';re.hidden=true;$('#tsRes').after(re);pk.addEventListener('click',()=>{re.hidden=false;});
  const m=sec.querySelector('.brief p')||sec.querySelector('p.mut');if(m)m.textContent='Lancez le test : quatre publications fictives de la Ville de Sanaboro défilent sur votre téléphone, trois secondes chacune. Ne notez rien. Puis votez : de laquelle vous souvenez-vous ?';}
 // ---- atelier 4 : points par commentaire bien traité, réponses de la salle après chaque décision
 {const seen={};$('#comList').addEventListener('click',()=>setTimeout(()=>{let ok=0;st.forEach((x,i)=>{if(x.ok)ok++;if(x.c===null||x.r===null||!CTRL[i])return;const sig=x.c+'/'+x.r;if(seen[i]===sig)return;seen[i]=sig;const card=CTRL[i].cs.closest('.com');if(!card)return;let rb=card.querySelector('.g-roomq');if(!rb){rb=el('div',{cls:'g-roomq',hidden:''});card.querySelector('.mod').append(rb);}
