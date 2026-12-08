@@ -1339,6 +1339,9 @@ function galFm(a,host){const code=FM.code;const box=el('div',{cls:'card gal-fm'}
 {const fd3=fmDraw;fmDraw=function(){fd3();const a=$('#fmAct').value,Ls=$('#fmList'),tr=Ls.querySelector('.fm-tr');if(tr){const last={};FM.rows.forEach(r=>{if(r.act===a&&(r.type==='reponse'||r.type==='fin'))last[pkey(r)]=r;});const A=Object.values(last),sc=scoreCard(A,a);
    if(sc){const det=el('details',{cls:'fm-det'},el('summary',{text:'Afficher les tendances de réponses'}));if(FM.trOpen[a])det.setAttribute('open','');det.addEventListener('toggle',()=>{FM.trOpen[a]=det.open;});tr.before(sc,det);det.append(tr);}}
   if(GALS[a]&&API)galFm(a,Ls);};}
+
+// le changement d'activité ou d'anonymat redessine aussitôt tout l'espace formateur (score global, galerie, boutons de projection)
+$('#fmAct').addEventListener('change',()=>fmDraw());$('#fmAnon').addEventListener('change',()=>fmDraw());
 </script>
 </body>
 </html>
