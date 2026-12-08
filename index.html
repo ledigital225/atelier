@@ -152,6 +152,21 @@ window.ATELIER_API=window.ATELIER_API||"https://script.google.com/macros/s/AKfyc
 #pjBox.tr .vbig.st{max-width:1100px}#pjBox.tr .vbig.st .tr-q{padding:12px 0}
 #v-tableau [hidden]{display:none!important}
 </style>
+<style id="ui16">
+#badges{margin-top:14px}.bd-pts{margin:0 0 8px;font-size:.95rem}.bd-pts b{font-size:1.25rem;font-variant-numeric:tabular-nums}
+.bd-row{display:flex;flex-wrap:wrap;gap:6px}.bd{display:inline-flex;align-items:center;gap:6px;padding:4px 10px;border-radius:999px;font-size:.78rem;font-weight:700;border:1.5px solid rgba(255,255,255,.35);opacity:.6}.bd i{width:10px;height:10px;border-radius:50%;border:2px solid currentColor}.bd.ok{opacity:1;background:#F07D00;border-color:#F07D00;color:#111}.bd.ok i{background:#111;border-color:#111}
+.pick.g-lock{display:none!important}#tsAsk{text-align:center;margin:14px 0}#tsStage{margin:12px 0}
+.g-skip{display:block;margin:12px auto 0;background:none;border:0;text-decoration:underline;color:var(--grey);font-weight:700;min-height:44px}
+.g-fb.nt{background:var(--tint);color:var(--ink)}
+#kTiles .g-ask{margin:12px 0 8px}#kTiles .gt{min-height:64px;justify-content:center}#kTiles .gt span{flex:none}
+#iHunt .g-txt{line-height:2.1}.hn{display:inline;border:1.5px solid var(--line);background:var(--bg);border-radius:8px;padding:2px 7px;font-weight:800;min-height:32px}.hn.on{background:#111;color:#fff;border-color:#111}.hn.hit{background:#E4F3E5;color:#12351A;border-color:var(--ok)}.hn.rev{background:#FFF1E0;color:#111;border-color:var(--or)}.hn.miss{background:#F9DEDE;color:#4A1010;border-color:var(--ko)}.hn.okn{opacity:.6}
+.gal{margin-top:18px;border:1.5px solid var(--or)}.gal h2{margin-top:0}
+.gal-i{display:grid;grid-template-columns:34px 1fr auto;gap:10px;align-items:center;width:100%;text-align:left;background:var(--bg);border:1.5px solid var(--line);border-radius:12px;padding:10px 12px;margin:8px 0;min-height:56px;color:var(--ink)}.gal-i>b{display:grid;place-items:center;width:34px;height:34px;border-radius:8px;background:var(--ink);color:var(--bg)}.gal-i span{overflow-wrap:anywhere;font-weight:650}
+.gal-i.sel{border-color:var(--or);box-shadow:0 0 0 2px var(--or)}.gal-i.moi{opacity:.75}.gal-i:disabled{cursor:default}.gal-i.off{opacity:.45;text-decoration:line-through}.gal-n{font-weight:800;white-space:nowrap}.gal-h{min-height:36px;padding:4px 10px;font-size:.8rem}
+.gal-fm .gal-i{grid-template-columns:34px 1fr auto auto}
+#pjBox.tr .gal-pj .gal-i{grid-template-columns:56px 1fr auto;padding:16px 18px;margin:12px 0}#pjBox.tr .gal-pj .gal-i>b{width:56px;height:56px;font-size:1.6rem}#pjBox.tr .gal-pj .gal-i span{font-size:clamp(1.2rem,2.2vw,2rem)}#pjBox.tr .gal-pj .gal-n{font-size:clamp(1rem,1.6vw,1.5rem)}
+.fm-det{margin:10px 0}.fm-det>summary{cursor:pointer;font-weight:800;padding:12px 14px;border:1.5px solid var(--line);border-radius:12px;min-height:44px;list-style-position:inside}.fm-det[open]>summary{margin-bottom:10px}.fm-sc{border:1.5px solid var(--ok)}
+</style>
 </head>
 <body>
 <style>
@@ -379,7 +394,7 @@ header b{font-size:1rem}header a{color:#111;font-weight:700;text-decoration:none
 
 <section id="v-quipublie" hidden>
 <p class="tag">Quiz · individuel · 9 minutes</p><h1>Qui publie : le Ministère ou le Ministre ?</h1>
-<p class="mut">Chacun sur son téléphone. Six situations, exemples fictifs, une à la fois : touchez le compte qui doit publier en premier. Une bonne réponse du premier coup rapporte le plus de points.</p>
+<p class="mut">Chacun sur son téléphone. Six situations, exemples fictifs : une par écran, 20 secondes chacune, une seule réponse. Touchez le compte qui doit publier en premier ; la bonne réponse, l'explication et les réponses de la salle s'affichent aussitôt.</p>
 <div class="demo-row"><button type="button" class="tourbtn" data-tour="quipublie">Visite guidée</button></div>
 <div class="trihead"><b id="triScore">0 situation classée sur 6</b><button id="triReset">Recommencer</button></div>
 <div id="tri"></div>
@@ -1003,7 +1018,7 @@ const TOURS={
   {sel:'#tri .tcard',t:'Six situations',x:'Pour chacune, touchez le compte qui doit publier : le Ministère, le Ministre, ou ni l\'un ni l\'autre. En cas d\'erreur, un indice vous aide à reprendre.'},
   {sel:'#v-quipublie .accts',t:'Les trois colonnes',x:'Chaque situation bien classée vient se ranger sous le bon compte : vous voyez la règle de partage se dessiner.'},
   {sel:'#v-quipublie .trihead',t:'Le compteur',x:'Il suit votre avancée. « Recommencer » remet le tri à zéro.'},
-  {sel:'#v-quipublie .trihead',t:'Vos réponses comptent une à une',x:'Chaque réponse est transmise au formateur. Après chaque situation, vous voyez la part de la salle qui a trouvé du premier coup.'}]},
+  {sel:'#v-quipublie .accts',t:'Après chaque réponse',x:'La bonne réponse et son explication s\'affichent, puis les réponses de la salle. La situation vient se ranger ci-dessous, sous le bon compte.'}]},
  mesure:{steps:[
   {sel:'#kpis',t:'Les chiffres des deux campagnes',x:'Maison Kalao, marque fictive, a mené deux campagnes. Objectif : faire lire la fiche produit. Regardez les chiffres avant de calculer.'},
   {sel:'#v-mesure .calc .out',t:'La formule',x:'Taux de clic = clics vers le site ÷ personnes touchées × 100. C\'est l\'indicateur qui correspond à l\'objectif.'},
@@ -1033,7 +1048,7 @@ function emit(type,act,data,resume){if(!API||!ME)return;FILE.push({type,act,data
 addEventListener('online',flush);setInterval(flush,15000);
 const val=s=>{const e=$(s);return e?String(e.value||'').trim():'';},txt=s=>{const e=$(s);return e?e.textContent.trim():'';};
 // choix du participant, relevés au moment du clic : on transmet les réponses, pas seulement les scores
-const REC={q:{},tri:{},err:[]};
+const REC={q:{},tri:{},err:[],qp:{}};
 document.addEventListener('click',e=>{const T=e.target;if(!T||!T.closest)return;
  const qb=T.closest('#quizBox .qz button');if(qb){const box=qb.parentElement;if(box&&!box.dataset.done){const q=box.querySelector('p b').textContent,qi=box.closest('.qz').dataset.q;setTimeout(()=>{(REC.q[qi]=REC.q[qi]||{})[q]=qb.textContent+(qb.classList.contains('ok')?' (juste)':' (faux)');},0);}return;}
  const tb=T.closest('#tri .tcard .seg2 button');if(tb){const c=tb.closest('.tcard'),k=c.querySelector('.tl').textContent+' · '+c.querySelector('p').textContent;(REC.tri[k]=REC.tri[k]||[]).push(tb.textContent);return;}
@@ -1045,7 +1060,7 @@ const SNAP={
  quiz3:()=>{const o={};REC.err.forEach(t=>{const k=t.split(' : ');o['Passage '+k[0]]=k[1]==='erreur trouvée'?'Erreur trouvée':'Touché à tort';});o['Erreurs trouvées']=REC.err.length?txt('#errScore'):'';return o;},
  sanaboro:()=>{const o={};Object.keys(CLUE).forEach(k=>{if(found.has(k))o['Indice · '+CLUE[k]]='Trouvé';});if(found.size)o['Nombre d\'indices trouvés']=found.size+' sur 7';$$('#sanGrid .gq').forEach(g=>{const b=g.querySelector('.sel');if(b)o[g.querySelector('p').textContent]=b.textContent;});o['Recommandation 1']=val('#r1');o['Recommandation 2']=val('#r2');o['Recommandation 3']=val('#r3');return o;},
  semaine:()=>{const o={};DAYS.forEach((d,i)=>{const P=PLAN[i];if(P)o[d[0]]=P.t+(P.c.length?' ['+P.c.join(', ')+']':'')+(P.r?' · relais : '+P.r:'')+(P.p?' · '+P.p:'');});const np=Object.keys(PLAN).length;if(np){o['Publications planifiées']=np+' sur 5';const full=Object.values(PLAN).filter(P=>tchk(P.t).every(Boolean)).length;o['Titres complets (sujet, chiffre ou date, longueur)']=full+' sur '+np;const cc={};Object.values(PLAN).forEach(P=>P.c.forEach(x=>{cc[x]=1;}));CHAN.forEach(x=>{if(cc[x])o['Canal utilisé · '+x]='Oui';});}o['Description du compte']=val('#sDesc');o['Lien unique']=val('#sLien');return o;},
- quipublie:()=>{const o={};Object.keys(REC.tri).forEach(k=>{const a=REC.tri[k];o[k]=a.join(' → ')+(a.length>1?' ('+a.length+' essais)':'');});o['Bilan']=Object.keys(REC.tri).length?txt('#triScore'):'';return o;},
+ quipublie:()=>{const o=Object.assign({},REC.qp||{});o['Bilan']=Object.keys(o).length?txt('#triScore'):'';return o;},
  publication:()=>({'Le fait':val('#q1'),'La signification':val('#q2'),'L\'impact':val('#q3'),'Titre pour le site':val('#pT'),'Accroche':val('#pA'),'Information clé':val('#pB'),'Détail':val('#pC'),'Appel à l\'action':val('#pD'),'Message court':val('#pX'),'Visuel':val('#pV'),'Contrôle · chiffres conformes au communiqué':({ok:'Oui',ko:'Non'})[$('#ck1').className]||'','Contrôle · accroche lisible avant « Voir plus »':({ok:'Oui',ko:'Non'})[$('#ck2').className]||'','Contrôle · un lien vers le site':val('#pA')?($('#ck3').className==='ok'?'Oui':'Non'):''}),
  commentaires:()=>{const o={};st.forEach((x,i)=>{if(x.c===null&&x.r===null)return;o['Commentaire '+(i+1)+' · '+COM[i][0]]='Étiquette : '+(x.c!==null?CCOL[x.c][0]:'–')+' · Réflexe : '+(x.r!==null?CH[x.r]:'–')+(x.c!==null&&x.r!==null?(x.ok?' (juste)':' (à revoir)'):'');});return Object.assign(o,{'Bilan':/^0 /.test(txt('#comScore'))?'':txt('#comScore'),'Réponse au commentaire 3':val('#comRep'),'Note · quoi':val('#n1'),'Note · ampleur':val('#n3'),'Note · proposition':val('#n5')});},
  mesure:()=>({'Taux de clic A':val('#kA'),'Taux de clic B':val('#kB'),'Décision':txt('#kDec .sel'),'Pourquoi':val('#kWhy')}),
@@ -1152,18 +1167,18 @@ function gTimer(secs,onEnd){const bar=el('div',{cls:'g-timer',role:'timer','aria
 // réponses de la salle à un quiz, sans aucun nom (demande la version 4 du script du tableur)
 function roomStats(act,delay,cb){if(!API)return;setTimeout(()=>{fetch(API+'?action=stats&act='+act+'&_='+Date.now()).then(r=>r.json()).then(j=>{if(j&&j.ok&&j.stats)cb(j);}).catch(()=>{});},delay);}
 function roomQ(box,j,key){const c=(j.stats||{})[key];if(!c||!box.isConnected)return;const tot=Object.values(c).reduce((a,b)=>a+b,0);box.textContent='';box.append(el('p',{cls:'g-k',text:'La salle, en direct · '+tot+(tot>1?' réponses':' réponse')}));
- Object.keys(c).sort((x,y)=>c[y]-c[x]).forEach(v=>{const lab=v.replace(/ \((juste|faux)\)$/,'');box.append(el('div',{cls:'tr-r'},el('span',{cls:'tr-v',text:lab}),el('div',{cls:'tr-b'},el('i',{cls:tone(v),style:'width:'+(c[v]/tot*100)+'%'})),el('b',{text:Math.round(c[v]/tot*100)+' %'})));});box.hidden=false;}
+ Object.keys(c).sort((x,y)=>c[y]-c[x]).forEach(v=>{const lab=v.replace(/ \((juste|faux|à revoir)\)$/,'');box.append(el('div',{cls:'tr-r'},el('span',{cls:'tr-v',text:lab}),el('div',{cls:'tr-b'},el('i',{cls:tone(v),style:'width:'+(c[v]/tot*100)+'%'})),el('b',{text:Math.round(c[v]/tot*100)+' %'})));});box.hidden=false;}
 // quiz chronométré, une question par écran
-function quizGame(host,act,items,secs){let i=0,pts=0,streak=0,good=0,T=null;const log=[];REC.q[0]={};
- const intro=()=>{host.textContent='';host.append(el('div',{cls:'g-card g-intro'},el('p',{cls:'g-k',text:items.length+' questions · '+secs+' secondes chacune'}),el('h2',{text:'Prêt ?'}),el('p',{cls:'mut',text:'Une question par écran. Une réponse juste rapporte des points ; plus elle est rapide, plus elle en rapporte.'}),gbtn('Commencer',ask,'pri g-go')));};
+function quizGame(host,act,items,secs,O){O=O||{};const keyOf=O.key||(it=>it[0]),unit=O.unit||'Question',S=(O.reset||(()=>(REC.q[0]={})))();let i=0,pts=0,streak=0,good=0,T=null;const log=[];
+ const intro=()=>{host.textContent='';host.append(el('div',{cls:'g-card g-intro'},el('p',{cls:'g-k',text:items.length+' '+unit.toLowerCase()+'s · '+secs+' secondes chacune'}),el('h2',{text:'Prêt ?'}),el('p',{cls:'mut',text:O.intro||'Une question par écran. Une réponse juste rapporte des points ; plus elle est rapide, plus elle en rapporte.'}),gbtn('Commencer',ask,'pri g-go')));};
  const ask=()=>{const it=items[i];host.textContent='';const tiles=el('div',{cls:'g-tiles'+(it[1].length===3?' g3':'')});T=gTimer(secs,()=>answer(-1));
   it[1].forEach((o,k)=>{const b=tile(k,o);b.addEventListener('click',()=>answer(k));tiles.append(b);});
-  host.append(el('div',{cls:'g-card'},el('div',{cls:'g-head'},el('span',{text:'Question '+(i+1)+' sur '+items.length}),dots(items.length,i),el('b',{text:pts+' pts'})),el('div',{cls:'g-trow'},T.bar,T.lab),el('p',{cls:'g-sit',text:it[0]}),tiles));host.scrollIntoView({block:'nearest'});};
+  host.append(el('div',{cls:'g-card'},el('div',{cls:'g-head'},el('span',{text:unit+' '+(i+1)+' sur '+items.length}),dots(items.length,i),el('b',{text:pts+' pts'})),el('div',{cls:'g-trow'},T.bar,T.lab),el('p',{cls:'g-sit',text:it[0]}),O.ask?el('p',{cls:'g-ask',text:O.ask}):'',tiles));host.scrollIntoView({block:'nearest'});};
  const answer=k=>{const it=items[i],left=T.stop(),ok=k===it[2];let g=0;if(ok){g=600+Math.round(400*left/secs)+(streak>=1?100*Math.min(streak,3):0);streak++;good++;pts+=g;}else streak=0;
-  REC.q[0][it[0]]=(k<0?'Sans réponse':it[1][k])+(ok?' (juste)':' (faux)');log.push([it[0],it[1][it[2]],ok]);i++;host.textContent='';snap(act,false);const room=el('div',{cls:'g-roomq',hidden:''});roomStats(act,3200,j=>roomQ(room,j,it[0]));
-  host.append(el('div',{cls:'g-fb '+(ok?'ok':'ko')},el('p',{cls:'g-fbt',text:ok?'Juste !':(k<0?'Temps écoulé':'Pas tout à fait')}),el('p',{cls:'g-pts',text:ok?'+ '+g+' points'+(streak>1?' · série de '+streak:''):'0 point'}),el('p',{cls:'g-good',text:'Bonne réponse : '+it[1][it[2]]}),el('p',{text:it[3]}),room,gbtn(i<items.length?'Question suivante':'Voir mon score',i<items.length?ask:end,'pri g-go')));};
+  S[keyOf(it)]=(k<0?'Sans réponse':it[1][k])+(ok?' (juste)':' (faux)');log.push([it[0],it[1][it[2]],ok]);i++;if(O.onAnswer)O.onAnswer(it,ok,i,good);host.textContent='';snap(act,false);const room=el('div',{cls:'g-roomq',hidden:''});roomStats(act,3200,j=>roomQ(room,j,keyOf(it)));
+  host.append(el('div',{cls:'g-fb '+(ok?'ok':'ko')},el('p',{cls:'g-fbt',text:ok?'Juste !':(k<0?'Temps écoulé':'Pas tout à fait')}),el('p',{cls:'g-pts',text:ok?'+ '+g+' points'+(streak>1?' · série de '+streak:''):'0 point'}),el('p',{cls:'g-good',text:'Bonne réponse : '+it[1][it[2]]}),el('p',{text:it[3]}),room,gbtn(i<items.length?unit+' suivante':'Voir mon score',i<items.length?ask:end,'pri g-go')));};
  const end=()=>{PTS[act]=pts;RES[act]={ok:good,tot:items.length};host.textContent='';const ul=el('ul',{cls:'g-rev'});log.forEach(l=>ul.append(el('li',{cls:l[2]?'ok':'ko'},el('b',{text:l[0]}),el('span',{text:l[1]}))));
-  host.append(el('div',{cls:'g-card g-end'},el('p',{cls:'g-k',text:'Votre score'}),el('p',{cls:'g-big',text:good+' sur '+items.length}),el('p',{cls:'g-pts',text:pts+' points'}),ul,el('p',{cls:'mut',text:'Vos réponses sont transmises au formateur. Touchez « Terminer et continuer ».'})));snap(act,false);};
+  host.append(el('div',{cls:'g-card g-end'},el('p',{cls:'g-k',text:'Votre score'}),el('p',{cls:'g-big',text:good+' sur '+items.length}),el('p',{cls:'g-pts',text:pts+' points'}),ul,el('p',{cls:'mut',text:O.endText||'Vos réponses sont transmises au formateur. Touchez « Terminer et continuer ».'})));if(O.onEnd)O.onEnd(good,pts);snap(act,false);};
  intro();}
 // chasse aux erreurs chronométrée
 function errGame(host,secs){let found=0,lives=3,pts=0,T=null,over=false;REC.err=[];const nb=ERR.filter(p=>p[1]).length;
@@ -1176,17 +1191,14 @@ function errGame(host,secs){let found=0,lives=3,pts=0,T=null,over=false;REC.err=
   s.addEventListener('click',()=>{if(over||!T||s.dataset.done)return;s.dataset.done='1';const t=p[0].trim();if(p[1]){s.classList.add('hit');found++;pts+=250;REC.err.push('« '+t+' » : erreur trouvée');exp.append(el('div',{text:'« '+t+' » → '+p[2]}));}else{s.classList.add('miss');lives--;REC.err.push('« '+t+' » : ce n\'était pas une erreur');}upd();if(found===nb)finish('w');else if(lives<=0)finish('l');});txtp.append(s);});
  txtp.classList.add('wait');host.textContent='';foot.append(el('div',{cls:'g-intro'},el('p',{cls:'g-k',text:nb+' erreurs à trouver · '+secs+' secondes · 3 essais ratés autorisés'}),gbtn('Commencer la chasse',start,'pri g-go')));
  host.append(el('div',{cls:'g-card'},head,trow,txtp,exp,foot));upd();}
-// tri carte par carte
-function tri2(){let i=0,first=0,pts=0,streak=0,tries=0;REC.tri={};delete PTS.quipublie;delete RES.quipublie;['#acc0','#acc1','#acc2'].forEach(s=>$(s).textContent='');const host=$('#tri');
- const upd=()=>{$('#triScore').textContent=i+' situation'+(i>1?'s':'')+' classée'+(i>1?'s':'')+' sur 6'+(i===6?' · '+first+' du premier coup':'');};
- const end=()=>{PTS.quipublie=pts;RES.quipublie={ok:first,tot:SIT.length};host.textContent='';host.append(el('div',{cls:'g-card g-end'},el('p',{cls:'g-k',text:'Votre bilan'}),el('p',{cls:'g-big',text:first+' sur '+SIT.length}),el('p',{cls:'g-pts',text:'du premier coup · '+pts+' points'}),el('p',{cls:'mut',text:'La règle de partage se lit ci-dessous, compte par compte. Reste le vote de la salle.'})));snap('quipublie',false);toast('Les six situations sont classées');};
- const show=()=>{host.textContent='';if(i>=SIT.length){end();return;}const s=SIT[i];tries=0;const key='Situation '+s[0]+' · '+s[1];const hint=el('p',{cls:'g-hint',role:'status'});const tiles=el('div',{cls:'g-tiles g3'});
-  ['Le Ministère','Le Ministre','Ni l\'un ni l\'autre'].forEach((t,k)=>{const b=tile(k,t);b.addEventListener('click',()=>{tries++;(REC.tri[key]=REC.tri[key]||[]).push(t);if(k!==s[2]){b.classList.add('ko');b.disabled=true;streak=0;hint.textContent='Pas tout à fait. Demandez-vous : qui parle, l\'institution ou la personne ?';return;}
-    const g=tries===1?500+(streak>=1?100*Math.min(streak,3):0):(tries===2?200:0);if(tries===1){first++;streak++;}pts+=g;i++;upd();$('#acc'+k).append(el('li',{},el('b',{text:s[1]}),el('span',{text:s[3]})));host.textContent='';snap('quipublie',false);const room=el('p',{cls:'g-roomline',hidden:''});roomStats('quipublie',3200,j=>{const c=(j.stats||{})[key];if(!c||!room.isConnected)return;const tot=Object.values(c).reduce((a,b)=>a+b,0);room.textContent='La salle : '+Math.round((c[t]||0)/tot*100)+' % du premier coup, sur '+tot+(tot>1?' réponses':' réponse');room.hidden=false;});
-    host.append(el('div',{cls:'g-fb ok'},el('p',{cls:'g-fbt',text:tries===1?'Bien vu !':'C\'est bien cela'}),el('p',{cls:'g-pts',text:g?'+ '+g+' points'+(streak>1?' · série de '+streak:''):'Trouvé au troisième essai'}),el('p',{cls:'g-good',text:t}),el('p',{text:s[3]}),room,gbtn(i<SIT.length?'Situation suivante':'Voir mon bilan',show,'pri g-go')));});tiles.append(b);});
-  host.append(el('div',{cls:'g-card'},el('div',{cls:'g-head'},el('span',{text:'Situation '+(i+1)+' sur '+SIT.length}),dots(SIT.length,i),el('b',{text:pts+' pts'})),el('p',{cls:'g-sit',text:s[1]}),el('p',{cls:'g-ask',text:'Qui publie en premier ?'}),tiles,hint));};
- upd();show();}
-{const b=$('#triReset'),nb=b.cloneNode(true);b.replaceWith(nb);nb.addEventListener('click',tri2);tri2();}
+// « Qui publie ? » : quiz chronométré, une seule réponse par situation, réponses de la salle après chaque choix
+function tri2(){REC.qp={};delete PTS.quipublie;delete RES.quipublie;['#acc0','#acc1','#acc2'].forEach(x=>$(x).textContent='');const L3=['Le Ministère','Le Ministre','Ni l\'un ni l\'autre'];
+ const upd=(n,g)=>{$('#triScore').textContent=n?n+' situation'+(n>1?'s':'')+' sur '+SIT.length+' · '+g+' bonne'+(g>1?'s':'')+' réponse'+(g>1?'s':''):'';};upd(0,0);
+ quizGame($('#tri'),'quipublie',SIT.map(x=>[x[1],L3,x[2],x[3],'Situation '+x[0]]),20,{unit:'Situation',ask:'Qui publie en premier ?',key:it=>it[4]+' · '+it[0],reset:()=>REC.qp,
+  intro:'Une situation par écran, une seule réponse possible. La bonne réponse, l\'explication et les réponses de la salle s\'affichent aussitôt.',
+  onAnswer:(it,ok,n,g)=>{upd(n,g);$('#acc'+it[2]).append(el('li',{},el('b',{text:it[0]}),el('span',{text:it[3]})));},
+  endText:'La règle de partage se lit ci-dessous, compte par compte. Vos réponses sont transmises au formateur.'});}
+{const b=$('#triReset');if(b)b.remove();tri2();}
 // quiz 1 et chasse aux erreurs : les anciens blocs laissent la place aux jeux
 {const old=$('#quizBox .qz[data-q="0"]');const host=el('div',{cls:'g-host','data-q':'0'});old.replaceWith(host);quizGame(host,'quiz1',QZ[0][1],20);
  const c3=$('#v-quiz .card[data-q="2"]');['#errTxt','#errScore','#errExp'].forEach(s=>{const e=$(s);if(e){const p=e.closest('p')||e;p.hidden=true;}});const h3=el('div',{cls:'g-host'});c3.append(h3);errGame(h3,60);
@@ -1205,7 +1217,7 @@ $$('.pick[data-carton]').forEach(pk=>{const sec=pk.closest('section'),act=sec?se
   duel.textContent='';duel.hidden=false;const row=(lab,a,b2,ua,ub,mx)=>{const A=el('i'),B=el('i');const r=el('div',{cls:'kd-r'},el('b',{text:lab}),el('div',{cls:'kd-b a'},A,el('span',{text:'A · '+ua})),el('div',{cls:'kd-b b'},B,el('span',{text:'B · '+ub})));requestAnimationFrame(()=>requestAnimationFrame(()=>{A.style.width=(a/mx*100)+'%';B.style.width=(b2/mx*100)+'%';}));return r;};
   duel.append(el('p',{cls:'g-k',text:'Le verdict des chiffres'}),row('Personnes touchées',420000,150000,'420 000','150 000',420000),row('Clics pour 100 personnes touchées',0.5,4,'0,5','4,0',4),row('Fiches produit consultées',1500,4800,'1 500','4 800',4800));roomBox(duel,'mesure','AB');});}
 // visite guidée du tri : nouvelles cibles
-TOURS.quipublie.steps[0]={sel:'#tri .g-card',t:'Une situation à la fois',x:'Lisez la situation, puis touchez le compte qui doit publier en premier. En cas d\'erreur, un indice vous aide à reprendre. Une bonne réponse du premier coup rapporte le plus de points.'};
+TOURS.quipublie.steps[0]={sel:'#tri .g-card',t:'Un vrai quiz, six situations',x:'Une situation par écran, 20 secondes, une seule réponse : touchez le compte qui doit publier en premier. Plus la réponse est juste et rapide, plus elle rapporte de points.'};
 TOURS.quipublie.steps[1]={sel:'#v-quipublie .accts',t:'La règle se construit',x:'Chaque situation bien classée vient se ranger sous le bon compte, avec son explication : vous voyez la règle de partage se dessiner.'};
 // ---- espace formateur : score collectif et classement
 const GAMES=[['quiz1','Quiz « À votre avis ? »'],['quipublie','Quiz « Qui publie ? »'],['mesure','Cas pratique'],['quiz3','Quiz « Trouvez les erreurs »']];
@@ -1244,7 +1256,7 @@ function statsNode(j){const box=el('div',{cls:'st-node'});Object.keys(j.stats||{
  if(!box.children.length)box.append(el('p',{cls:'mut',text:'Aucune réponse pour l\'instant.'}));return box;}
 {QUIZV.forEach(q=>$('#tLiveQ').append(el('option',{value:'q:'+q[0],text:q[1]})));LIVE.stats={};const stBox=el('div',{id:'tLiveStats',hidden:''});$('#tLiveBars').after(stBox);
  const isQ=()=>$('#tLiveQ').value.indexOf('q:')===0,qa=()=>$('#tLiveQ').value.slice(2);
- const ld3=liveDraw;liveDraw=function(){if(!isQ()){stBox.hidden=true;ld3();return;}const j=LIVE.stats[qa()]||{n:0,stats:{}};$('#tLiveN').textContent=String(j.n);$('#tLiveL').textContent=j.n>1?'participants ont répondu':'participant a répondu';$('#tLiveRev').textContent=LIVE.rev?'Masquer les réponses':'Révéler les réponses';$('#tLiveBars').hidden=true;stBox.hidden=!LIVE.rev;if(LIVE.rev){stBox.textContent='';stBox.append(statsNode(j));}};
+ const ld3=liveDraw;liveDraw=function(){if(!isQ()){stBox.hidden=true;ld3();return;}const known=!!LIVE.stats[qa()],j=LIVE.stats[qa()]||{n:0,stats:{}};$('#tLiveN').textContent=known?String(j.n):'…';$('#tLiveL').textContent=!known?'Chargement des réponses…':(j.n>1?'participants ont répondu':'participant a répondu');$('#tLiveRev').textContent=LIVE.rev?'Masquer les réponses':'Révéler les réponses';$('#tLiveBars').hidden=true;stBox.hidden=!LIVE.rev;if(LIVE.rev){stBox.textContent='';stBox.append(statsNode(j));}};
  const ll=liveLoad;liveLoad=function(){if(!API)return;if(!isQ()){ll();return;}const a=qa();fetch(API+'?action=stats&act='+a+'&_='+Date.now()).then(r=>r.json()).then(j=>{if(j&&j.ok&&j.stats){LIVE.stats[a]=j;liveDraw();}else{$('#tLiveL').textContent='Mettez à jour le script du tableur (version 4) pour afficher les quiz';}}).catch(()=>{});};
  $('#tLiveQ').addEventListener('change',()=>{LIVE.rev=false;liveDraw();liveLoad();});
  const pv0=projV;projV=function(act){if(String(act).indexOf('q:')!==0){pv0(act);return;}const a=act.slice(2),q=QUIZV.find(x=>x[0]===a);PV.act=act;PV.rev=false;clearInterval(PV.timer);let last=LIVE.stats[a]||{n:0,stats:{}};
@@ -1256,6 +1268,77 @@ function statsNode(j){const box=el('div',{cls:'st-node'});Object.keys(j.stats||{
   const intro=t.querySelector(':scope>p.mut')||t.querySelector('.brief p');if(intro)intro.textContent='Chaque participant répond sur son téléphone. Les résultats de la salle s\'affichent ici en direct, sans aucun nom : choisissez un vote ou un quiz, puis révélez.';
   ['#tManT','label[for=tQ]','#tQ','#tBars','#tAns','#tShow','#tReset'].forEach(x=>{const e=t.querySelector(x);if(e)e.hidden=true;});const tt=t.querySelector('#tTot');if(tt&&tt.parentElement)tt.parentElement.hidden=true;}
  liveDraw();}
+
+TOURS.quipublie.steps=[{sel:'#tri .g-card',t:'Un vrai quiz, six situations',x:'Une situation par écran, 20 secondes, une seule réponse : touchez le compte qui doit publier en premier. Plus la réponse est juste et rapide, plus elle rapporte de points.'},
+ {sel:'#v-quipublie .accts',t:'Après chaque réponse',x:'La bonne réponse et son explication s\'affichent, puis les réponses de la salle. La situation vient ensuite se ranger ici, sous le bon compte : la règle de partage se dessine.'},
+ {sel:'#v-quipublie .trihead',t:'Votre avancée',x:'Le compteur suit vos bonnes réponses. À la fin, vous voyez votre score et vos points.'}];
+
+// ---- points conservés, badges de l'accueil
+{const p0=LS.get('atelier-pts')||{};Object.keys(p0).forEach(k=>{if(PTS[k]==null)PTS[k]=p0[k];});}
+function badges(){const hero=$('#heroProg');if(!hero)return;let b=$('#badges');if(!b){b=el('div',{id:'badges'});const cta=hero.closest('.hero-cta')||hero;cta.after(b);}b.textContent='';const tot=Object.values(PTS).reduce((s,x)=>s+(parseInt(x,10)||0),0);
+ b.append(el('p',{cls:'bd-pts'},el('b',{text:String(tot)}),' point'+(tot>1?'s':'')+' · '+(n=>n+' badge'+(n>1?'s':'')+' sur '+MODS.length)(MODS.filter(m=>m[3].every(a=>DONE.includes(a))).length)));const row=el('div',{cls:'bd-row'});
+ MODS.forEach(m=>{const ok=m[3].every(a=>DONE.includes(a));row.append(el('span',{cls:'bd'+(ok?' ok':''),title:m[1]},el('i',{'aria-hidden':'true'}),el('span',{text:m[0]})));});b.append(row);}
+{const sn=snap;snap=function(a,f){sn(a,f);LS.set('atelier-pts',PTS);badges();};const cp=complete;complete=function(a,go){cp(a,go);LS.set('atelier-pts',PTS);setTimeout(badges,80);};
+ addEventListener('hashchange',()=>setTimeout(badges,90));document.addEventListener('click',e=>{if(e.target.closest&&e.target.closest('#resetAll')){try{localStorage.removeItem('atelier-pts');}catch(x){}}},true);badges();}
+// ---- atelier 1 : indices à points, grille question par question avec l'avis de la salle
+document.addEventListener('click',e=>{if(e.target.closest&&e.target.closest('#v-sanaboro .d'))setTimeout(()=>{PTS.sanaboro=found.size*150;RES.sanaboro={ok:found.size,tot:7};snap('sanaboro',false);},0);},true);
+REC.grid={};
+{const GQ=[...$$('#sanGrid .gq p')].map(p=>p.textContent),host=$('#sanGrid');let gi=0;
+ const show=()=>{host.textContent='';$('#sanGridN').textContent=gi+' sur '+GQ.length;if(gi>=GQ.length){host.append(el('div',{cls:'g-card g-end'},el('p',{cls:'g-k',text:'Grille terminée'}),el('p',{cls:'g-good',text:'Vos huit avis sont transmis.'}),el('p',{cls:'mut',text:'Il vous reste à rédiger vos trois recommandations au maire, ci-dessous.'})));return;}
+  const q=GQ[gi],tiles=el('div',{cls:'g-tiles g2'});['Point fort','À corriger'].forEach((t,k)=>{const b=tile(k?3:2,t);b.addEventListener('click',()=>{REC.grid[q]=t;gi++;$('#sanGridN').textContent=gi+' sur '+GQ.length;snap('sanaboro',false);host.textContent='';const room=el('div',{cls:'g-roomq',hidden:''});roomStats('sanaboro',3200,j=>roomQ(room,j,q));
+    host.append(el('div',{cls:'g-fb nt'},el('p',{cls:'g-good',text:'Votre avis : '+t.toLowerCase()}),el('p',{text:'L\'avis de la salle s\'affiche dans un instant.'}),room,gbtn(gi<GQ.length?'Question suivante':'Passer aux recommandations',show,'pri g-go')));});tiles.append(b);});
+  host.append(el('div',{cls:'g-card'},el('div',{cls:'g-head'},el('span',{text:'Question '+(gi+1)+' sur '+GQ.length}),dots(GQ.length,gi)),el('p',{cls:'g-sit',text:q.replace(/^\d+\.\s/,'')}),el('p',{cls:'g-ask',text:'Pour Sanaboro : point fort ou point à corriger ?'}),tiles));};show();
+ const f=SNAP.sanaboro;SNAP.sanaboro=()=>Object.assign(f(),REC.grid);}
+// ---- brise-glace : le défilement se joue sur le téléphone, le vote suit
+{const sec=$('#v-test'),pk=sec.querySelector('.pick'),stage=$('#tsStage'),go=$('#tsGo');const h2=go.previousElementSibling&&go.previousElementSibling.previousElementSibling,pm=go.previousElementSibling;[h2,pm,go].forEach(x=>{if(x)x.hidden=true;});
+ const start=el('div',{cls:'g-card g-intro',id:'tsStart'},el('p',{cls:'g-k',text:'Quatre publications · trois secondes chacune'}),el('h2',{text:'Prêt ?'}),el('p',{cls:'mut',text:'Regardez sans rien noter, comme lorsque vous faites défiler votre fil d\'actualité. Le vote arrive juste après.'}));
+ const run=again=>{start.hidden=true;pk.classList.add('g-lock');stage.hidden=false;stage.scrollIntoView({block:'center'});tsShow(0);setTimeout(()=>{go.hidden=true;stage.hidden=true;pk.classList.remove('g-lock');ask.hidden=false;pk.scrollIntoView({block:'center'});},TS.length*3000+150);};
+ const ask=el('p',{cls:'g-sit',id:'tsAsk',hidden:'',text:'De laquelle vous souvenez-vous ?'});start.append(gbtn('Lancer le test',()=>run(false),'pri g-go'),gbtn('Le défilement a eu lieu à l\'écran de la salle : voter directement',()=>{start.hidden=true;pk.classList.remove('g-lock');ask.hidden=false;},'g-skip'));
+ pk.before(start,stage,ask);pk.classList.add('g-lock');const re=gbtn('Revoir le défilement',()=>run(true),'g-skip');re.id='tsAgain';$('#tsRes').after(re);
+ const m=sec.querySelector('.brief p')||sec.querySelector('p.mut');if(m)m.textContent='Lancez le test : quatre publications fictives de la Ville de Sanaboro défilent sur votre téléphone, trois secondes chacune. Ne notez rien. Puis votez : de laquelle vous souvenez-vous ?';}
+// ---- atelier 4 : points par commentaire bien traité, réponses de la salle après chaque décision
+{const seen={};$('#comList').addEventListener('click',()=>setTimeout(()=>{let ok=0;st.forEach((x,i)=>{if(x.ok)ok++;if(x.c===null||x.r===null||!CTRL[i])return;const sig=x.c+'/'+x.r;if(seen[i]===sig)return;seen[i]=sig;const card=CTRL[i].cs.closest('.com');if(!card)return;let rb=card.querySelector('.g-roomq');if(!rb){rb=el('div',{cls:'g-roomq',hidden:''});card.querySelector('.mod').append(rb);}
+   PTS.commentaires=st.filter(y=>y.ok).length*300;RES.commentaires={ok:st.filter(y=>y.ok).length,tot:st.length};snap('commentaires',false);roomStats('commentaires',3200,j=>roomQ(rb,j,'Commentaire '+(i+1)+' · '+COM[i][0]));});PTS.commentaires=ok*300;RES.commentaires={ok,tot:st.length};},0));}
+// ---- cas pratique : le calcul se choisit sur des tuiles
+{const row=$('#kA').closest('.row2'),opts={A:['0,05 %','0,5 %','5 %','20 %'],B:['0,4 %','4 %','25 %','40 %']},box=el('div',{id:'kTiles'});
+ ['A','B'].forEach(c=>{const g=el('div',{cls:'g-tiles'});opts[c].forEach((o,i)=>{const b=tile(i,o);b.addEventListener('click',()=>{[...g.children].forEach(x=>{x.classList.toggle('sel',x===b);x.classList.toggle('dim',x!==b);});$('#k'+c).value=o.replace(' %','');if($('#kA').value&&$('#kB').value)$('#kGo').click();});g.append(b);});box.append(el('p',{cls:'g-ask',text:'Taux de clic de la campagne '+c+' ?'}),g);});
+ row.hidden=true;$('#kGo').hidden=true;row.before(box);TOURS.mesure.steps[2]={sel:'#kTiles',t:'1 · Votre calcul',x:'Pour chaque campagne, touchez le taux de clic que vous avez calculé. Une calculatrice de téléphone suffit. Dès que les deux sont choisis, l\'outil vérifie.'};TOURS.mesure.steps[3]={sel:'#kOut',t:'La vérification',x:'L\'outil vous dit aussitôt si les deux taux sont exacts, et lequel reprendre sinon.'};}
+// ---- atelier 5 : repérer soi-même les chiffres inventés
+{const hunt=el('div',{id:'iHunt',cls:'card',hidden:''}),sel=new Set(),RX=/\d[\d\s  .,]*\d|\d/g;$('#iChk').before(hunt);
+ const draw=()=>{const ans=$('#iAns').value;sel.clear();hunt.textContent='';if(!ans.trim()){hunt.hidden=true;return;}hunt.hidden=false;hunt.append(el('p',{cls:'g-k',text:'Avant de vérifier : touchez les chiffres que l\'IA a ajoutés'}));const p=el('p',{cls:'g-txt'});let last=0,m;RX.lastIndex=0;
+  while((m=RX.exec(ans))){p.append(ans.slice(last,m.index));const raw=m[0].replace(/[.,]$/,''),n=raw.replace(/[\s  ]/g,'');const b=el('button',{type:'button',cls:'hn',text:raw,'data-n':n});b.addEventListener('click',()=>{b.classList.toggle('on');b.classList.contains('on')?sel.add(n):sel.delete(n);});p.append(b);last=m.index+raw.length;RX.lastIndex=last;}p.append(ans.slice(last));hunt.append(p,el('p',{id:'iHuntOut',cls:'mut',text:'Chaque chiffre absent du communiqué que vous repérez rapporte 200 points.'}));};
+ $('#iAns').addEventListener('input',draw);$('#iDemo').addEventListener('click',()=>setTimeout(draw,0));
+ $('#iChk').addEventListener('click',()=>setTimeout(()=>{const ans=$('#iAns').value;if(!ans.trim())return;const src=nums($('#i2').value),bad=[...new Set(nums(ans).filter(n=>!src.includes(n)))];const hits=bad.filter(n=>sel.has(n)).length,fp=[...sel].filter(n=>!bad.includes(n)).length;RES.consigne={ok:hits,tot:bad.length};PTS.consigne=Math.max(0,hits*200-fp*50);
+   hunt.querySelectorAll('.hn').forEach(b=>{const isBad=bad.includes(b.dataset.n);b.disabled=true;b.classList.add(isBad?(b.classList.contains('on')?'hit':'rev'):(b.classList.contains('on')?'miss':'okn'));});
+   const o=$('#iHuntOut');if(o){o.className='';o.textContent=bad.length?'Vous avez repéré '+hits+' sur '+bad.length+' chiffre'+(bad.length>1?'s':'')+' absent'+(bad.length>1?'s':'')+' du communiqué'+(fp?', et signalé '+fp+' chiffre'+(fp>1?'s':'')+' pourtant exact'+(fp>1?'s':''):'')+' · '+PTS.consigne+' points':'Aucun chiffre ajouté dans cette réponse.';}snap('consigne',false);},0));
+ ['consigne','sanaboro','commentaires'].forEach(a=>{const f=SNAP[a];SNAP[a]=()=>{const o=f();if(RES[a])o['Réussite']=RES[a].ok+' sur '+RES[a].tot;if(PTS[a]!=null)o['Points']=String(PTS[a]);return o;};});}
+GAMES.push(['sanaboro','Atelier 1'],['commentaires','Atelier 4'],['consigne','Atelier 5']);
+// ---- galerie anonyme de la salle (ateliers 2 et 3)
+const GALS={semaine:['Lundi','Les titres du lundi'],publication:['Accroche','Les accroches']};
+function galPost(body){return fetch(API,{method:'POST',headers:{'Content-Type':'text/plain;charset=utf-8'},body:JSON.stringify(body)}).then(r=>r.json());}
+function galGet(act,code){return fetch(API+'?action=galerie&act='+act+'&moi='+encodeURIComponent(ME?pkey(ME):'')+(code?'&code='+encodeURIComponent(code):'')+'&_='+Date.now()).then(r=>r.json());}
+if(API)Object.keys(GALS).forEach(act=>{const body=el('div',{cls:'gal-b'}),box=el('div',{cls:'card gal'},el('h2',{text:'La galerie de la salle'}),body);$('#v-'+act).append(box);let voted='';
+ const draw=j=>{body.textContent='';if(!j||!j.ok||j.items===undefined){body.append(el('p',{cls:'mut',text:'La galerie n\'est pas disponible pour l\'instant.'}));return;}
+  if(!j.ouverte){body.append(el('p',{cls:'mut',text:'À la fin de l\'atelier, le formateur ouvre la galerie : vous y lirez '+GALS[act][1].toLowerCase()+' de la salle, sans aucun nom, et vous voterez pour le plus clair.'}),gbtn('Actualiser',load,'g-skip'));return;}
+  const its=j.items||[];if(!its.length){body.append(el('p',{cls:'mut',text:'Aucune proposition pour l\'instant.'}),gbtn('Actualiser',load,'g-skip'));return;}
+  const tot=Object.values(j.votes||{}).reduce((a,b)=>a+b,0);body.append(el('p',{cls:'g-ask',text:voted?'Merci. Voici le choix de la salle ('+tot+' vote'+(tot>1?'s':'')+').':'Votez pour la proposition la plus claire. Aucun nom n\'est affiché.'}));
+  its.forEach(it=>{const n=(j.votes||{})[it.l]||0;const b=el('button',{type:'button',cls:'gal-i'+(it.moi?' moi':'')+(voted===it.l?' sel':'')},el('b',{text:it.l}),el('span',{text:it.t}),it.moi?el('small',{text:'La vôtre'}):'',voted?el('small',{cls:'gal-n',text:n+' vote'+(n>1?'s':'')}):'');
+   if(it.moi||voted)b.disabled=true;else b.addEventListener('click',()=>{voted=it.l;emit('vote','g-'+act,{v:it.l},'Galerie : '+it.l);draw(j);setTimeout(load,3600);});body.append(b);});body.append(gbtn('Actualiser',load,'g-skip'));};
+ const load=()=>{galGet(act).then(draw).catch(()=>{});};addEventListener('hashchange',()=>{if(location.hash==='#'+act)load();});setInterval(()=>{if(location.hash==='#'+act&&!document.hidden)load();},15000);if(location.hash==='#'+act)load();else draw({ok:true,ouverte:false,items:[]});});
+// ---- espace formateur : score global d'abord, tendances ensuite ; galerie
+FM.trOpen={};FM.gal={};
+function scoreCard(A,a){const sc=A.map(r=>String((r.data||{})['Réussite']||'')).filter(v=>/ sur /.test(v));if(!sc.length)return null;let o=0,t=0;sc.forEach(v=>{const p=v.split(' sur ');o+=parseInt(p[0],10)||0;t+=parseInt(p[1],10)||0;});const pct=t?Math.round(o/t*100):0,moy=(o/sc.length).toFixed(1).replace('.',','),sur=Math.round(t/sc.length);
+ const mk=big=>{const b=el('div',{cls:'coll'+(big?' big':'')},el('p',{cls:'coll-n',text:pct+' %'}),el('p',{cls:'coll-l',text:'de réussite dans la salle · moyenne de '+moy+' sur '+sur+' · '+sc.length+(sc.length>1?' participants':' participant')}));const c={};sc.forEach(v=>{c[v]=(c[v]||0)+1;});Object.keys(c).sort((x,y)=>parseInt(y,10)-parseInt(x,10)).forEach(v=>b.append(el('div',{cls:'tr-r'},el('span',{cls:'tr-v',text:v}),el('div',{cls:'tr-b'},el('i',{cls:'g',style:'width:'+(c[v]/sc.length*100)+'%'})),el('b',{text:c[v]+' · '+Math.round(c[v]/sc.length*100)+' %'}))));return b;};
+ return el('div',{cls:'card fm-sc'},el('div',{cls:'fm-trh'},el('h3',{text:'Score global de la salle'}),el('span',{cls:'fm-sp'}),gbtn('Projeter le score global',()=>projX(ACT[a]?ACT[a][0]+' · '+ACT[a][1]:'','Score global de la salle',mk(true)))),mk(false));}
+function galFm(a,host){const code=FM.code;const box=el('div',{cls:'card gal-fm'},el('div',{cls:'fm-trh'},el('h3',{text:'Galerie anonyme · '+GALS[a][1].toLowerCase()}),el('span',{cls:'fm-sp'})),el('div',{cls:'gal-b'}));host.prepend(box);const body=box.querySelector('.gal-b'),head=box.querySelector('.fm-trh');
+ const draw=j=>{FM.gal[a]=j;body.textContent='';[...head.querySelectorAll('button')].forEach(b=>b.remove());if(!j||!j.ok||j.items===undefined){body.append(el('p',{cls:'mut',text:'Mettez à jour le script du tableur (version 5) pour utiliser la galerie.'}));return;}
+  head.append(gbtn(j.ouverte?'Fermer la galerie':'Ouvrir la galerie aux participants',()=>{galPost({code,events:[{type:'galerie',act:a,data:{o:!j.ouverte},qui:{id:'formateur'}}]}).then(()=>galGet(a,code).then(draw));},j.ouverte?'':'pri'),gbtn('Projeter la galerie',()=>{const n=el('div',{cls:'gal-pj'});(FM.gal[a].items||[]).filter(x=>!x.masque).forEach(it=>{const v=(FM.gal[a].votes||{})[it.l]||0;n.append(el('div',{cls:'gal-i'},el('b',{text:it.l}),el('span',{text:it.t}),el('small',{cls:'gal-n',text:v+' vote'+(v>1?'s':'')})));});projX(ACT[a][0]+' · '+ACT[a][1],'Galerie de la salle, sans aucun nom',n);}));
+  body.append(el('p',{cls:'mut',text:(j.ouverte?'Galerie ouverte : les participants lisent les propositions sans aucun nom et votent. ':'Galerie fermée : les participants ne voient rien. ')+'Relisez les propositions avant d\'ouvrir ; « Masquer » retire celle qui ne doit pas être affichée.'}));
+  (j.items||[]).forEach(it=>{const v=(j.votes||{})[it.l]||0;const r=el('div',{cls:'gal-i'+(it.masque?' off':'')},el('b',{text:it.l}),el('span',{text:it.t}),el('small',{cls:'gal-n',text:it.masque?'Masquée':v+' vote'+(v>1?'s':'')}));if(!it.masque)r.append(gbtn('Masquer',()=>{galPost({code,events:[{type:'masque',act:a,data:{l:it.l},qui:{id:'formateur'}}]}).then(()=>galGet(a,code).then(draw));},'gal-h'));body.append(r);});if(!(j.items||[]).length)body.append(el('p',{cls:'mut',text:'Aucune proposition reçue pour l\'instant.'}));};
+ if(FM.gal[a])draw(FM.gal[a]);galGet(a,code).then(draw).catch(()=>{});}
+{const fd3=fmDraw;fmDraw=function(){fd3();const a=$('#fmAct').value,Ls=$('#fmList'),tr=Ls.querySelector('.fm-tr');if(tr){const last={};FM.rows.forEach(r=>{if(r.act===a&&(r.type==='reponse'||r.type==='fin'))last[pkey(r)]=r;});const A=Object.values(last),sc=scoreCard(A,a);
+   if(sc){const det=el('details',{cls:'fm-det'},el('summary',{text:'Afficher les tendances de réponses'}));if(FM.trOpen[a])det.setAttribute('open','');det.addEventListener('toggle',()=>{FM.trOpen[a]=det.open;});tr.before(sc,det);det.append(tr);}}
+  if(GALS[a]&&API)galFm(a,Ls);};}
 </script>
 </body>
 </html>
